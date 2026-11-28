@@ -64,7 +64,7 @@
 <title>Interactive Demo — AI Retirement Income Planner</title>
 <meta name="description" content="A private, single-file retirement income planner: project multi-phase income, taxes and account balances, learn as you plan, and pressure-test with Monte Carlo and historical backtesting. Runs entirely in your browser — no account, nothing uploaded. Not financial advice."/>
 <meta name="robots" content="noindex,follow"/>
-<!-- DEMO BUILD: forked from _fork-v655.html on 2026-11-17. Calc engine stripped; frozen sample plan (single, retire@62, $10k Phase-2 lump). Rebuild: tools/demo-build/ in the desktop repo. -->
+<!-- DEMO BUILD: forked from _fork-v657.html on 2026-11-28. Calc engine stripped; frozen sample plan (single, retire@62, $10k Phase-2 lump). Rebuild: tools/demo-build/ in the desktop repo. -->
 <!-- Defense-in-depth Content-Security-Policy. 'unsafe-inline' is required (single inline app script +
      inline event handlers + inline styles), so the high-value directive here is connect-src, which
      confines all network egress to the supported AI providers and the exchange-rate API — blocking data
@@ -3417,7 +3417,7 @@ document.body.appendChild(d);});
       <p class="replan-info"><strong>First time using Replan?</strong> Enter today's reality — your <em>actual</em> current age, current account balances, and current SS / UKP payment amounts (the amounts you receive now, after any COLA / triple-lock growth that has already happened — those two boxes start at the plan’s own projection for the age you type, so replace them with your actual payment if it differs), and how much of your equity balance is unrealized gain (the box starts at the plan’s projection; a brokerage’s “+150%” gain on what you paid is 60% of the balance). Only the gain in each sale is taxed. If the earnings test has withheld Social Security for part-time work before full retirement age, Replan keeps those months so SSA’s recalculation at FRA still repays them — past FRA the SS box already includes it. Phases you've already lived through will be trimmed (a one-time event in the phase you are in now is paid at today’s age — delete any that has already happened, since your balances include it) and the rest of the plan re-anchored from your real situation. Nothing changes until you Apply. Afterwards, <em>Reset to original plan</em> puts back your Social Security and pension amounts and the gain share from before the replan, and keeps the balances you entered; to undo a replan completely, use Ctrl+Z (each press steps back one change).</p>
       <div class="replan-grid">
         <div class="irow" style="margin:0;" id="rp-age-row"><label>Current age</label><input id="rp-age" type="number" step="0.5" placeholder="e.g. 63"/></div>
-        <div class="irow" style="margin:0;"><label id="rp-lbl-401k">Actual 401k balance</label><input id="rp-401k" type="number" step="1000"/></div>
+        <div class="irow" style="margin:0;"><label id="rp-lbl-401k">Actual 401k / IRA balance</label><input id="rp-401k" type="number" step="1000"/></div>
         <div class="irow" style="margin:0;"><label id="rp-lbl-cash">Actual cash balance</label><input id="rp-401cash" type="number" step="1000"/></div>
         <div class="irow" style="margin:0;"><label id="rp-lbl-equity">Actual equity balance</label><input id="rp-equity" type="number" step="1000"/></div>
         <div class="irow" style="margin:0;" id="rp-eqgain-row"><label id="rp-lbl-eqgain">Share of that balance that is gain (%)</label><input id="rp-eqgain" type="number" step="1" min="0" max="100"/><span class="replan-current" id="rp-eqgain-hint"></span></div>
@@ -3579,9 +3579,10 @@ document.body.appendChild(d);});
       <!-- Starting Balances & Growth -->
       <div class="card" data-esec="accounts" id="starting-balances-card">
         <h3 style="margin-bottom:12px;">Starting balances &amp; growth</h3>
-        <div class="irow" data-key="bal401k"><label id="lbl-401k">401k starting balance (USD)</label><input id="e-401k" type="number" step="1000" oninput="liveCalcDebounced()"/></div>
+        <p style="font-size:12px;color:var(--text-secondary);margin-bottom:10px;line-height:1.6;">Married? Enter what the two of you hold together: add your spouse’s 401k and IRA balances to yours, and their Roth IRAs under <strong>Roth IRA</strong>. On a joint US return the tax is the same whoever owns the account. Required minimum distributions and the age-59½ rule follow your age.<span class="intl-only"> Living in the UK, Canada or Australia, where each of you is taxed separately, the planner taxes the whole 401k / IRA balance as yours.</span></p>
+        <div class="irow" data-key="bal401k"><label id="lbl-401k">401k / IRA starting balance (USD)</label><input id="e-401k" type="number" step="1000" oninput="liveCalcDebounced()"/></div>
         <div class="irow" data-key="balCash"><label id="lbl-cash">Cash starting balance (USD)</label><input id="e-cash" type="number" step="1000" oninput="liveCalcDebounced()"/></div>
-        <div class="irow" data-key="r401k"><label>401k annual growth rate (%)</label><input id="e-r401k" type="number" step="0.1" oninput="liveCalcDebounced()"/></div>
+        <div class="irow" data-key="r401k"><label>401k / IRA annual growth rate (%)</label><input id="e-r401k" type="number" step="0.1" oninput="liveCalcDebounced()"/></div>
         <div class="irow" data-key="rCash"><label>Cash annual growth rate (%)</label><input id="e-rcash" type="number" step="0.1" oninput="liveCalcDebounced()"/></div>
         <div class="irow" data-key="startAge"><label>Retirement start age</label><input id="e-startage" type="number" step="0.5" min="40" max="90" oninput="liveCalcDebounced()" onchange="_snapStartAgeBox(this)"/><span id="startage-guide" style="display:none;font-size:11px;color:var(--text-secondary);margin-top:6px;line-height:1.5;border-left:2px solid #378ADD;padding-left:8px;"></span></div>
       </div>
@@ -4101,7 +4102,7 @@ document.body.appendChild(d);});
         <p style="font-size:12px;color:var(--text-secondary);margin-bottom:10px;line-height:1.6;">Roth withdrawals are tax-free and do not count toward MAGI — ideal for ACA optimization. Roth conversions move money from your 401k to Roth (taxable in year of conversion, MAGI-impacting) but grow tax-free thereafter.</p>
         <div class="irow"><label id="lbl-roth">Roth IRA starting balance (USD)</label><input id="e-roth" type="number" step="1000" oninput="liveCalcDebounced()" placeholder="0"/></div>
         <div class="irow" data-key="rRoth"><label>Roth annual growth rate (%)</label><input id="e-rroth" type="number" step="0.1" oninput="liveCalcDebounced()"/></div>
-        <p style="font-size:11px;color:var(--text-tertiary);margin:2px 0 10px;line-height:1.5;">Per-phase <strong>Roth withdrawals</strong> are set on each phase card under the <strong>Phases</strong> section.</p>
+        <p style="font-size:11px;color:var(--text-tertiary);margin:2px 0 10px;line-height:1.5;">Per-phase <strong>Roth withdrawals</strong> are set on each phase card under the <strong>Phases</strong> section. Married? Include your spouse’s Roth IRAs too.</p>
         <div style="border:1px solid var(--border);border-radius:8px;padding:12px;margin-top:12px;background:var(--bg-secondary);">
           <div style="font-size:12px;font-weight:600;color:var(--text-primary);margin-bottom:5px;">📥 Import Roth Conversion Plan <button class="vid-icon-btn" onclick="openVideoPopover('roth-import',this)" title="Watch Roth Optimizer tutorial">▶</button></div>
           <p style="font-size:11px;color:var(--text-secondary);margin:0 0 8px;line-height:1.6;">Loads a conversion calendar from the <strong>Roth Conversion Optimizer</strong> (available separately) and sets the Roth Conversion fields below automatically. Your withdrawals, balances, and all other settings are unchanged — only the Roth Conversion fields are updated. Review the values below after importing.</p>
@@ -5859,7 +5860,7 @@ document.body.appendChild(d);});
           <label>401k / IRA balance (USD) <span class="tg-watch-row"><button class="info-popover-watch" onclick="window.open('https://www.youtube.com/watch?v=jzXOOX_QQoo','_blank','noopener');" title="Watch the Traditional 401k &amp; IRA mechanics explainer">&#x25B6; Traditional 401k &middot; 2 min</button></span></label>
           <input type="number" id="wiz-bal401k" min="0" step="1000" placeholder="e.g. 500000"
             oninput="S.bal401k=parseFloat(this.value)||0;liveCalc();">
-          <div class="wiz-field-hint">Tax-deferred — every withdrawal counts as ordinary income</div>
+          <div class="wiz-field-hint">Tax-deferred — every withdrawal counts as ordinary income. Married? Add your spouse’s 401k and IRA balances to yours.</div>
         </div>
 
         <div class="wiz-2col">
@@ -5873,7 +5874,7 @@ document.body.appendChild(d);});
             <label>Roth IRA balance (USD) <span class="tg-watch-row"><button class="info-popover-watch" onclick="window.open('https://www.youtube.com/watch?v=IqcuHCoxVk0','_blank','noopener');" title="Watch the Roth IRA &amp; Roth 401k mechanics explainer">&#x25B6; Roth mechanics &middot; 2 min</button></span></label>
             <input type="number" id="wiz-balroth" min="0" step="1000" placeholder="e.g. 25000"
               oninput="S.balRoth=parseFloat(this.value)||0;liveCalc();">
-            <div class="wiz-field-hint">Tax-free growth &amp; withdrawals</div>
+            <div class="wiz-field-hint">Tax-free growth &amp; withdrawals. Married? Add your spouse’s too.</div>
           </div>
         </div>
 
@@ -6243,7 +6244,7 @@ document.body.appendChild(d);});
 // it exactly and aborts the build if it can't). 0 = unstamped (a hand-assembled or dev
 // file); the checker then falls back to the filename, and stays silent if that fails too,
 // so an unknown version never nags the user.
-const APP_BUILD = 655; /* __BUILD__ */
+const APP_BUILD = 657; /* __BUILD__ */
 // US version (Plans/US-Version.md): python/build.py writes two files from this source — the International version (data-edition="intl"
 // on <html>) and the US version ("us"). US_ED gates the few script-built pieces the CSS cannot hide (.intl-only / .us-only in
 // 01-head). In the International file every US_ED branch is inert, so it behaves exactly as before.
@@ -11561,7 +11562,7 @@ function _inPayUi(){
 function updateEditLabels(){
   _spouseAgeUi(); // R8-1
   const c=displayCurrency;
-  document.getElementById('lbl-401k').textContent=`401k starting balance (${c})`;
+  document.getElementById('lbl-401k').textContent=`401k / IRA starting balance (${c})`;
   document.getElementById('lbl-cash').textContent=`Cash starting balance (${c})`;
   document.getElementById('lbl-equity').textContent=`Brokerage starting balance (${c})`;
   _inPayUi(); // R56-3 / R56-2 / owner 2026-10-10: Social Security, the UK State Pension and the spouse's labels, by whether each is already being paid at the start
@@ -12583,7 +12584,7 @@ function renderSummary(phs){
   //     Editable values via eValMetric preserved verbatim.
   const sc=document.getElementById('summary-cards');
   sc.className='start-bal-row';
-  sc.innerHTML=`<div class="sb-item"><span class="sb-label">Starting 401k (${c.code})</span><span class="sb-value ia-401k">${eValMetric(S.bal401k,'bal401k')}</span></div>
+  sc.innerHTML=`<div class="sb-item"><span class="sb-label">Starting 401k / IRA (${c.code})</span><span class="sb-value ia-401k">${eValMetric(S.bal401k,'bal401k')}</span></div>
     <div class="sb-item"><span class="sb-label">Starting cash (${c.code})</span><span class="sb-value ia-cash">${eValMetric(S.balCash,'balCash')}</span></div>
     <div class="sb-item"><span class="sb-label">Starting Roth (${c.code})</span><span class="sb-value ia-roth">${eValMetric(S.balRoth||0,'balRoth')}</span></div>
     ${hasSuper?`<div class="sb-item"><span class="sb-label">Starting super (${c.code})</span><span class="sb-value ia-super">${eValMetric(S.superBal||0,'superBal')}</span></div>`:''}
@@ -15821,7 +15822,7 @@ function prefillReplan(){
 // The Replan panel's labels, in the display currency (R27-1: also after a switch while it is open).
 function _rpLabels(c){
   const t=(id,s)=>{const l=document.getElementById(id);if(l)l.textContent=s;};
-  t('rp-lbl-401k',`Actual 401k balance (${c})`);t('rp-lbl-cash',`Actual cash balance (${c})`);t('rp-lbl-equity',`Actual brokerage balance (${c})`);
+  t('rp-lbl-401k',`Actual 401k / IRA balance (${c})`);t('rp-lbl-cash',`Actual cash balance (${c})`);t('rp-lbl-equity',`Actual brokerage balance (${c})`);
   t('rp-lbl-roth',`Actual Roth balance (${c})`);t('rp-lbl-super',`Actual Super balance (${c})`);
   t('rp-lbl-ss',`Current SS payment /mo (${c})`);t('rp-lbl-ukp',`Current UKP payment /mo (${c})`);
   t('rp-lbl-irmaa2',`Income for IRMAA 2 years ago (MAGI /yr, ${c})`);t('rp-lbl-irmaa1',`Income for IRMAA last year (MAGI /yr, ${c})`); // R30-4
@@ -16556,7 +16557,7 @@ const HELP_AUDIT_DATE_LS='retirement_v6_help_audit_date';
 // key as the baseline "this is when our help content was current". Sweep R20-8 (v467): STAMPED by python/build.py with
 // the build's date (BUILD_DATE_RE) — it was never bumped by hand and said 2026-05-15, "the date this build shipped", for
 // builds made in September. The literal here is only what an unbuilt src/ shows.
-const BUILD_DATE='2026-11-16'; /* __BUILD_DATE__ */
+const BUILD_DATE='2026-11-28'; /* __BUILD_DATE__ */
 
 // ═══════════════════════════════════════════════════════════════
 // HELP CONTENT OVERRIDES (Tier 4) — user-applied AI corrections
