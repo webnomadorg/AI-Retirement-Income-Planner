@@ -36,6 +36,66 @@ const RMD_ULT={72:27.4,73:26.5,74:25.5,75:24.6,76:23.7,77:22.9,78:22.0,79:21.1,8
   109:3.7,110:3.5,111:3.4,112:3.3,113:3.1,114:3.0,115:2.9,116:2.8,117:2.7,118:2.5,119:2.3,120:2.0};
 /** RMD distribution period for an age, via the Uniform Lifetime Table (clamped to 72–120). @param {number} age @returns {number} */
 function rmdDivisorFor(age){return RMD_ULT[Math.max(72,Math.min(120,Math.floor(age||72)))]||2.0;}
+// Spouse IRA (Engine C, 2026-11-29): IRS Publication 590-B Table II (Joint and Last Survivor Life Expectancy) — for an owner
+// whose spouse is MORE than 10 years younger and the sole beneficiary (married plans: each spouse is the other's). Row = the
+// owner's age 72–120; entry i = a spouse aged 20 + i, up to the owner's age − 11. Read from the IRS publication (the PDF and the
+// web page, Jan 2026 edition, all 5,611 values identical between the two; the table is symmetric). Via rmdDivisorJoint.
+const RMD_JLT={
+  72:[65.1,64.2,63.2,62.2,61.3,60.3,59.3,58.4,57.4,56.5,55.5,54.5,53.6,52.6,51.7,50.8,49.8,48.9,47.9,47,46,45.1,44.2,43.2,42.3,41.4,40.5,39.6,38.7,37.8,36.9,36,35.2,34.3,33.5,32.7,31.9,31.1,30.3,29.5,28.8,28.1],
+  73:[65.1,64.2,63.2,62.2,61.2,60.3,59.3,58.4,57.4,56.4,55.5,54.5,53.6,52.6,51.7,50.7,49.8,48.8,47.9,46.9,46,45.1,44.1,43.2,42.3,41.4,40.4,39.5,38.6,37.7,36.8,36,35.1,34.2,33.4,32.6,31.7,30.9,30.1,29.4,28.6,27.9,27.2],
+  74:[65.1,64.1,63.2,62.2,61.2,60.3,59.3,58.3,57.4,56.4,55.5,54.5,53.6,52.6,51.7,50.7,49.8,48.8,47.9,46.9,46,45,44.1,43.2,42.2,41.3,40.4,39.5,38.6,37.7,36.8,35.9,35,34.1,33.3,32.4,31.6,30.8,30,29.2,28.4,27.7,27,26.2],
+  75:[65.1,64.1,63.2,62.2,61.2,60.3,59.3,58.3,57.4,56.4,55.5,54.5,53.5,52.6,51.6,50.7,49.7,48.8,47.8,46.9,45.9,45,44.1,43.1,42.2,41.3,40.3,39.4,38.5,37.6,36.7,35.8,34.9,34.1,33.2,32.4,31.5,30.7,29.9,29.1,28.3,27.5,26.8,26.1,25.3],
+  76:[65.1,64.1,63.2,62.2,61.2,60.2,59.3,58.3,57.4,56.4,55.4,54.5,53.5,52.6,51.6,50.7,49.7,48.8,47.8,46.9,45.9,45,44,43.1,42.2,41.2,40.3,39.4,38.5,37.5,36.6,35.7,34.9,34,33.1,32.3,31.4,30.6,29.8,29,28.2,27.4,26.6,25.9,25.2,24.4],
+  77:[65.1,64.1,63.1,62.2,61.2,60.2,59.3,58.3,57.3,56.4,55.4,54.5,53.5,52.6,51.6,50.7,49.7,48.8,47.8,46.9,45.9,45,44,43.1,42.1,41.2,40.3,39.3,38.4,37.5,36.6,35.7,34.8,33.9,33,32.2,31.3,30.5,29.7,28.8,28,27.3,26.5,25.7,25,24.3,23.5],
+  78:[65.1,64.1,63.1,62.2,61.2,60.2,59.3,58.3,57.3,56.4,55.4,54.5,53.5,52.6,51.6,50.6,49.7,48.7,47.8,46.8,45.9,44.9,44,43,42.1,41.2,40.2,39.3,38.4,37.5,36.5,35.6,34.7,33.9,33,32.1,31.2,30.4,29.6,28.7,27.9,27.1,26.4,25.6,24.8,24.1,23.4,22.7],
+  79:[65.1,64.1,63.1,62.2,61.2,60.2,59.3,58.3,57.3,56.4,55.4,54.5,53.5,52.5,51.6,50.6,49.7,48.7,47.8,46.8,45.9,44.9,44,43,42.1,41.1,40.2,39.3,38.3,37.4,36.5,35.6,34.7,33.8,32.9,32,31.2,30.3,29.5,28.7,27.8,27,26.2,25.5,24.7,23.9,23.2,22.5,21.8],
+  80:[65.1,64.1,63.1,62.1,61.2,60.2,59.2,58.3,57.3,56.4,55.4,54.4,53.5,52.5,51.6,50.6,49.7,48.7,47.8,46.8,45.9,44.9,43.9,43,42.1,41.1,40.2,39.2,38.3,37.4,36.5,35.5,34.6,33.7,32.9,32,31.1,30.3,29.4,28.6,27.8,26.9,26.1,25.3,24.6,23.8,23.1,22.3,21.6,20.9],
+  81:[65.1,64.1,63.1,62.1,61.2,60.2,59.2,58.3,57.3,56.4,55.4,54.4,53.5,52.5,51.6,50.6,49.7,48.7,47.7,46.8,45.8,44.9,43.9,43,42,41.1,40.1,39.2,38.3,37.3,36.4,35.5,34.6,33.7,32.8,31.9,31.1,30.2,29.3,28.5,27.7,26.9,26,25.2,24.5,23.7,22.9,22.2,21.5,20.7,20],
+  82:[65.1,64.1,63.1,62.1,61.2,60.2,59.2,58.3,57.3,56.3,55.4,54.4,53.5,52.5,51.6,50.6,49.7,48.7,47.7,46.8,45.8,44.9,43.9,43,42,41.1,40.1,39.2,38.3,37.3,36.4,35.5,34.6,33.7,32.8,31.9,31,30.1,29.3,28.4,27.6,26.8,26,25.2,24.4,23.6,22.8,22.1,21.3,20.6,19.9,19.2],
+  83:[65.1,64.1,63.1,62.1,61.2,60.2,59.2,58.3,57.3,56.3,55.4,54.4,53.5,52.5,51.6,50.6,49.6,48.7,47.7,46.8,45.8,44.9,43.9,43,42,41.1,40.1,39.2,38.2,37.3,36.4,35.4,34.5,33.6,32.7,31.8,31,30.1,29.2,28.4,27.5,26.7,25.9,25.1,24.3,23.5,22.7,22,21.2,20.5,19.7,19,18.3],
+  84:[65.1,64.1,63.1,62.1,61.2,60.2,59.2,58.3,57.3,56.3,55.4,54.4,53.5,52.5,51.5,50.6,49.6,48.7,47.7,46.8,45.8,44.9,43.9,42.9,42,41,40.1,39.2,38.2,37.3,36.3,35.4,34.5,33.6,32.7,31.8,30.9,30,29.2,28.3,27.5,26.7,25.8,25,24.2,23.4,22.6,21.9,21.1,20.4,19.6,18.9,18.2,17.5],
+  85:[65.1,64.1,63.1,62.1,61.2,60.2,59.2,58.3,57.3,56.3,55.4,54.4,53.5,52.5,51.5,50.6,49.6,48.7,47.7,46.8,45.8,44.8,43.9,42.9,42,41,40.1,39.1,38.2,37.3,36.3,35.4,34.5,33.6,32.7,31.8,30.9,30,29.1,28.3,27.4,26.6,25.8,25,24.1,23.3,22.6,21.8,21,20.3,19.5,18.8,18.1,17.4,16.7],
+  86:[65.1,64.1,63.1,62.1,61.1,60.2,59.2,58.2,57.3,56.3,55.4,54.4,53.5,52.5,51.5,50.6,49.6,48.7,47.7,46.7,45.8,44.8,43.9,42.9,42,41,40.1,39.1,38.2,37.2,36.3,35.4,34.5,33.5,32.6,31.7,30.9,30,29.1,28.2,27.4,26.6,25.7,24.9,24.1,23.3,22.5,21.7,20.9,20.2,19.4,18.7,17.9,17.2,16.5,15.9],
+  87:[65,64.1,63.1,62.1,61.1,60.2,59.2,58.2,57.3,56.3,55.4,54.4,53.4,52.5,51.5,50.6,49.6,48.7,47.7,46.7,45.8,44.8,43.9,42.9,42,41,40.1,39.1,38.2,37.2,36.3,35.4,34.4,33.5,32.6,31.7,30.8,29.9,29.1,28.2,27.4,26.5,25.7,24.9,24,23.2,22.4,21.6,20.9,20.1,19.3,18.6,17.8,17.1,16.4,15.7,15.1],
+  88:[65,64.1,63.1,62.1,61.1,60.2,59.2,58.2,57.3,56.3,55.4,54.4,53.4,52.5,51.5,50.6,49.6,48.7,47.7,46.7,45.8,44.8,43.9,42.9,42,41,40,39.1,38.2,37.2,36.3,35.3,34.4,33.5,32.6,31.7,30.8,29.9,29,28.2,27.3,26.5,25.6,24.8,24,23.2,22.4,21.6,20.8,20,19.2,18.5,17.7,17,16.3,15.6,14.9,14.3],
+  89:[65,64.1,63.1,62.1,61.1,60.2,59.2,58.2,57.3,56.3,55.4,54.4,53.4,52.5,51.5,50.6,49.6,48.7,47.7,46.7,45.8,44.8,43.9,42.9,41.9,41,40,39.1,38.1,37.2,36.3,35.3,34.4,33.5,32.6,31.7,30.8,29.9,29,28.2,27.3,26.4,25.6,24.8,24,23.1,22.3,21.5,20.7,20,19.2,18.4,17.7,16.9,16.2,15.5,14.8,14.2,13.5],
+  90:[65,64.1,63.1,62.1,61.1,60.2,59.2,58.2,57.3,56.3,55.4,54.4,53.4,52.5,51.5,50.6,49.6,48.6,47.7,46.7,45.8,44.8,43.9,42.9,41.9,41,40,39.1,38.1,37.2,36.3,35.3,34.4,33.5,32.6,31.7,30.8,29.9,29,28.1,27.3,26.4,25.6,24.7,23.9,23.1,22.3,21.5,20.7,19.9,19.1,18.4,17.6,16.9,16.1,15.4,14.8,14.1,13.4,12.8],
+  91:[65,64.1,63.1,62.1,61.1,60.2,59.2,58.2,57.3,56.3,55.3,54.4,53.4,52.5,51.5,50.6,49.6,48.6,47.7,46.7,45.8,44.8,43.9,42.9,41.9,41,40,39.1,38.1,37.2,36.2,35.3,34.4,33.5,32.5,31.6,30.7,29.9,29,28.1,27.3,26.4,25.6,24.7,23.9,23.1,22.3,21.5,20.7,19.9,19.1,18.3,17.5,16.8,16.1,15.3,14.6,14,13.3,12.7,12.1],
+  92:[65,64.1,63.1,62.1,61.1,60.2,59.2,58.2,57.3,56.3,55.3,54.4,53.4,52.5,51.5,50.6,49.6,48.6,47.7,46.7,45.8,44.8,43.8,42.9,41.9,41,40,39.1,38.1,37.2,36.2,35.3,34.4,33.5,32.5,31.6,30.7,29.8,29,28.1,27.2,26.4,25.5,24.7,23.9,23,22.2,21.4,20.6,19.8,19,18.3,17.5,16.7,16,15.3,14.6,13.9,13.2,12.6,11.9,11.4],
+  93:[65,64.1,63.1,62.1,61.1,60.2,59.2,58.2,57.3,56.3,55.3,54.4,53.4,52.5,51.5,50.6,49.6,48.6,47.7,46.7,45.8,44.8,43.8,42.9,41.9,41,40,39.1,38.1,37.2,36.2,35.3,34.4,33.4,32.5,31.6,30.7,29.8,29,28.1,27.2,26.4,25.5,24.7,23.8,23,22.2,21.4,20.6,19.8,19,18.2,17.4,16.7,15.9,15.2,14.5,13.8,13.1,12.5,11.9,11.3,10.7],
+  94:[65,64.1,63.1,62.1,61.1,60.2,59.2,58.2,57.3,56.3,55.3,54.4,53.4,52.5,51.5,50.6,49.6,48.6,47.7,46.7,45.8,44.8,43.8,42.9,41.9,41,40,39.1,38.1,37.2,36.2,35.3,34.4,33.4,32.5,31.6,30.7,29.8,28.9,28.1,27.2,26.3,25.5,24.7,23.8,23,22.2,21.4,20.6,19.8,19,18.2,17.4,16.6,15.9,15.2,14.4,13.7,13.1,12.4,11.8,11.2,10.6,10],
+  95:[65,64.1,63.1,62.1,61.1,60.2,59.2,58.2,57.3,56.3,55.3,54.4,53.4,52.5,51.5,50.6,49.6,48.6,47.7,46.7,45.8,44.8,43.8,42.9,41.9,41,40,39.1,38.1,37.2,36.2,35.3,34.4,33.4,32.5,31.6,30.7,29.8,28.9,28.1,27.2,26.3,25.5,24.6,23.8,23,22.2,21.4,20.6,19.7,18.9,18.2,17.4,16.6,15.9,15.1,14.4,13.7,13,12.3,11.7,11.1,10.5,9.9,9.4],
+  96:[65,64.1,63.1,62.1,61.1,60.2,59.2,58.2,57.3,56.3,55.3,54.4,53.4,52.5,51.5,50.6,49.6,48.6,47.7,46.7,45.8,44.8,43.8,42.9,41.9,41,40,39.1,38.1,37.2,36.2,35.3,34.3,33.4,32.5,31.6,30.7,29.8,28.9,28,27.2,26.3,25.5,24.6,23.8,23,22.2,21.3,20.5,19.7,18.9,18.1,17.4,16.6,15.8,15.1,14.3,13.6,12.9,12.3,11.6,11,10.4,9.9,9.3,8.8],
+  97:[65,64.1,63.1,62.1,61.1,60.2,59.2,58.2,57.3,56.3,55.3,54.4,53.4,52.5,51.5,50.6,49.6,48.6,47.7,46.7,45.8,44.8,43.8,42.9,41.9,41,40,39.1,38.1,37.2,36.2,35.3,34.3,33.4,32.5,31.6,30.7,29.8,28.9,28,27.2,26.3,25.5,24.6,23.8,23,22.1,21.3,20.5,19.7,18.9,18.1,17.3,16.6,15.8,15,14.3,13.6,12.9,12.2,11.6,11,10.4,9.8,9.2,8.7,8.3],
+  98:[65,64.1,63.1,62.1,61.1,60.2,59.2,58.2,57.3,56.3,55.3,54.4,53.4,52.5,51.5,50.6,49.6,48.6,47.7,46.7,45.8,44.8,43.8,42.9,41.9,41,40,39.1,38.1,37.2,36.2,35.3,34.3,33.4,32.5,31.6,30.7,29.8,28.9,28,27.2,26.3,25.5,24.6,23.8,22.9,22.1,21.3,20.5,19.7,18.9,18.1,17.3,16.5,15.8,15,14.3,13.6,12.9,12.2,11.5,10.9,10.3,9.7,9.2,8.7,8.2,7.7],
+  99:[65,64.1,63.1,62.1,61.1,60.2,59.2,58.2,57.3,56.3,55.3,54.4,53.4,52.5,51.5,50.6,49.6,48.6,47.7,46.7,45.8,44.8,43.8,42.9,41.9,41,40,39.1,38.1,37.2,36.2,35.3,34.3,33.4,32.5,31.6,30.7,29.8,28.9,28,27.2,26.3,25.4,24.6,23.8,22.9,22.1,21.3,20.5,19.7,18.9,18.1,17.3,16.5,15.7,15,14.3,13.5,12.8,12.2,11.5,10.9,10.2,9.7,9.1,8.6,8.1,7.6,7.2],
+  100:[65,64.1,63.1,62.1,61.1,60.2,59.2,58.2,57.3,56.3,55.3,54.4,53.4,52.5,51.5,50.6,49.6,48.6,47.7,46.7,45.8,44.8,43.8,42.9,41.9,41,40,39,38.1,37.1,36.2,35.3,34.3,33.4,32.5,31.6,30.7,29.8,28.9,28,27.1,26.3,25.4,24.6,23.8,22.9,22.1,21.3,20.5,19.7,18.9,18.1,17.3,16.5,15.7,15,14.2,13.5,12.8,12.1,11.5,10.8,10.2,9.6,9.1,8.5,8,7.6,7.2,6.8],
+  101:[65,64.1,63.1,62.1,61.1,60.2,59.2,58.2,57.3,56.3,55.3,54.4,53.4,52.5,51.5,50.6,49.6,48.6,47.7,46.7,45.8,44.8,43.8,42.9,41.9,41,40,39,38.1,37.1,36.2,35.3,34.3,33.4,32.5,31.6,30.7,29.8,28.9,28,27.1,26.3,25.4,24.6,23.8,22.9,22.1,21.3,20.5,19.7,18.9,18.1,17.3,16.5,15.7,15,14.2,13.5,12.8,12.1,11.4,10.8,10.2,9.6,9,8.5,8,7.5,7.1,6.7,6.3],
+  102:[65,64.1,63.1,62.1,61.1,60.2,59.2,58.2,57.3,56.3,55.3,54.4,53.4,52.5,51.5,50.6,49.6,48.6,47.7,46.7,45.8,44.8,43.8,42.9,41.9,41,40,39,38.1,37.1,36.2,35.3,34.3,33.4,32.5,31.6,30.7,29.8,28.9,28,27.1,26.3,25.4,24.6,23.7,22.9,22.1,21.3,20.5,19.7,18.8,18,17.3,16.5,15.7,14.9,14.2,13.5,12.8,12.1,11.4,10.8,10.1,9.6,9,8.5,8,7.5,7,6.6,6.3,5.9],
+  103:[65,64.1,63.1,62.1,61.1,60.2,59.2,58.2,57.3,56.3,55.3,54.4,53.4,52.5,51.5,50.5,49.6,48.6,47.7,46.7,45.8,44.8,43.8,42.9,41.9,41,40,39,38.1,37.1,36.2,35.3,34.3,33.4,32.5,31.6,30.7,29.8,28.9,28,27.1,26.3,25.4,24.6,23.7,22.9,22.1,21.3,20.5,19.6,18.8,18,17.3,16.5,15.7,14.9,14.2,13.5,12.8,12.1,11.4,10.7,10.1,9.5,9,8.4,7.9,7.4,7,6.6,6.2,5.9,5.5],
+  104:[65,64.1,63.1,62.1,61.1,60.2,59.2,58.2,57.3,56.3,55.3,54.4,53.4,52.5,51.5,50.5,49.6,48.6,47.7,46.7,45.8,44.8,43.8,42.9,41.9,41,40,39,38.1,37.1,36.2,35.3,34.3,33.4,32.5,31.6,30.7,29.8,28.9,28,27.1,26.3,25.4,24.6,23.7,22.9,22.1,21.3,20.5,19.6,18.8,18,17.2,16.5,15.7,14.9,14.2,13.5,12.7,12,11.4,10.7,10.1,9.5,8.9,8.4,7.9,7.4,7,6.6,6.2,5.8,5.5,5.2],
+  105:[65,64.1,63.1,62.1,61.1,60.2,59.2,58.2,57.3,56.3,55.3,54.4,53.4,52.5,51.5,50.5,49.6,48.6,47.7,46.7,45.7,44.8,43.8,42.9,41.9,41,40,39,38.1,37.1,36.2,35.3,34.3,33.4,32.5,31.6,30.7,29.8,28.9,28,27.1,26.3,25.4,24.6,23.7,22.9,22.1,21.3,20.5,19.6,18.8,18,17.2,16.5,15.7,14.9,14.2,13.4,12.7,12,11.4,10.7,10.1,9.5,8.9,8.4,7.9,7.4,6.9,6.5,6.1,5.8,5.4,5.1,4.9],
+  106:[65,64.1,63.1,62.1,61.1,60.2,59.2,58.2,57.3,56.3,55.3,54.4,53.4,52.5,51.5,50.5,49.6,48.6,47.7,46.7,45.7,44.8,43.8,42.9,41.9,41,40,39,38.1,37.1,36.2,35.3,34.3,33.4,32.5,31.6,30.7,29.8,28.9,28,27.1,26.3,25.4,24.6,23.7,22.9,22.1,21.3,20.5,19.6,18.8,18,17.2,16.5,15.7,14.9,14.2,13.4,12.7,12,11.4,10.7,10.1,9.5,8.9,8.4,7.9,7.4,6.9,6.5,6.1,5.8,5.4,5.1,4.8,4.6],
+  107:[65,64.1,63.1,62.1,61.1,60.2,59.2,58.2,57.3,56.3,55.3,54.4,53.4,52.5,51.5,50.5,49.6,48.6,47.7,46.7,45.7,44.8,43.8,42.9,41.9,41,40,39,38.1,37.1,36.2,35.3,34.3,33.4,32.5,31.6,30.7,29.8,28.9,28,27.1,26.3,25.4,24.6,23.7,22.9,22.1,21.3,20.5,19.6,18.8,18,17.2,16.5,15.7,14.9,14.2,13.4,12.7,12,11.4,10.7,10.1,9.5,8.9,8.4,7.9,7.4,6.9,6.5,6.1,5.8,5.4,5.1,4.8,4.6,4.3],
+  108:[65,64.1,63.1,62.1,61.1,60.2,59.2,58.2,57.3,56.3,55.3,54.4,53.4,52.5,51.5,50.5,49.6,48.6,47.7,46.7,45.7,44.8,43.8,42.9,41.9,41,40,39,38.1,37.1,36.2,35.3,34.3,33.4,32.5,31.6,30.7,29.8,28.9,28,27.1,26.3,25.4,24.6,23.7,22.9,22.1,21.3,20.5,19.6,18.8,18,17.2,16.5,15.7,14.9,14.2,13.4,12.7,12,11.4,10.7,10.1,9.5,8.9,8.4,7.8,7.4,6.9,6.5,6.1,5.7,5.4,5.1,4.8,4.5,4.3,4.1],
+  109:[65,64.1,63.1,62.1,61.1,60.2,59.2,58.2,57.3,56.3,55.3,54.4,53.4,52.5,51.5,50.5,49.6,48.6,47.7,46.7,45.7,44.8,43.8,42.9,41.9,41,40,39,38.1,37.1,36.2,35.3,34.3,33.4,32.5,31.6,30.7,29.8,28.9,28,27.1,26.3,25.4,24.6,23.7,22.9,22.1,21.3,20.4,19.6,18.8,18,17.2,16.4,15.7,14.9,14.2,13.4,12.7,12,11.3,10.7,10.1,9.5,8.9,8.4,7.8,7.4,6.9,6.5,6.1,5.7,5.4,5.1,4.8,4.5,4.3,4.1,3.9],
+  110:[65,64.1,63.1,62.1,61.1,60.2,59.2,58.2,57.3,56.3,55.3,54.4,53.4,52.5,51.5,50.5,49.6,48.6,47.7,46.7,45.7,44.8,43.8,42.9,41.9,41,40,39,38.1,37.1,36.2,35.3,34.3,33.4,32.5,31.6,30.7,29.8,28.9,28,27.1,26.3,25.4,24.6,23.7,22.9,22.1,21.3,20.4,19.6,18.8,18,17.2,16.4,15.7,14.9,14.2,13.4,12.7,12,11.3,10.7,10.1,9.5,8.9,8.3,7.8,7.4,6.9,6.5,6.1,5.7,5.4,5.1,4.8,4.5,4.3,4.1,3.9,3.7],
+  111:[65,64.1,63.1,62.1,61.1,60.2,59.2,58.2,57.3,56.3,55.3,54.4,53.4,52.5,51.5,50.5,49.6,48.6,47.7,46.7,45.7,44.8,43.8,42.9,41.9,41,40,39,38.1,37.1,36.2,35.3,34.3,33.4,32.5,31.6,30.7,29.8,28.9,28,27.1,26.3,25.4,24.6,23.7,22.9,22.1,21.3,20.4,19.6,18.8,18,17.2,16.4,15.7,14.9,14.2,13.4,12.7,12,11.3,10.7,10.1,9.5,8.9,8.3,7.8,7.3,6.9,6.5,6.1,5.7,5.4,5.1,4.8,4.5,4.3,4.1,3.9,3.7,3.5],
+  112:[65,64.1,63.1,62.1,61.1,60.2,59.2,58.2,57.3,56.3,55.3,54.4,53.4,52.5,51.5,50.5,49.6,48.6,47.7,46.7,45.7,44.8,43.8,42.9,41.9,41,40,39,38.1,37.1,36.2,35.3,34.3,33.4,32.5,31.6,30.7,29.8,28.9,28,27.1,26.3,25.4,24.6,23.7,22.9,22.1,21.3,20.4,19.6,18.8,18,17.2,16.4,15.7,14.9,14.2,13.4,12.7,12,11.3,10.7,10.1,9.5,8.9,8.3,7.8,7.3,6.9,6.5,6.1,5.7,5.4,5.1,4.8,4.5,4.3,4,3.8,3.7,3.5,3.4],
+  113:[65,64.1,63.1,62.1,61.1,60.2,59.2,58.2,57.3,56.3,55.3,54.4,53.4,52.5,51.5,50.5,49.6,48.6,47.7,46.7,45.7,44.8,43.8,42.9,41.9,41,40,39,38.1,37.1,36.2,35.3,34.3,33.4,32.5,31.6,30.7,29.8,28.9,28,27.1,26.3,25.4,24.6,23.7,22.9,22.1,21.3,20.4,19.6,18.8,18,17.2,16.4,15.7,14.9,14.2,13.4,12.7,12,11.3,10.7,10,9.4,8.9,8.3,7.8,7.3,6.9,6.4,6.1,5.7,5.3,5,4.7,4.5,4.2,4,3.8,3.6,3.5,3.4,3.2],
+  114:[65,64.1,63.1,62.1,61.1,60.2,59.2,58.2,57.3,56.3,55.3,54.4,53.4,52.5,51.5,50.5,49.6,48.6,47.7,46.7,45.7,44.8,43.8,42.9,41.9,41,40,39,38.1,37.1,36.2,35.3,34.3,33.4,32.5,31.6,30.7,29.8,28.9,28,27.1,26.3,25.4,24.6,23.7,22.9,22.1,21.3,20.4,19.6,18.8,18,17.2,16.4,15.7,14.9,14.1,13.4,12.7,12,11.3,10.7,10,9.4,8.9,8.3,7.8,7.3,6.9,6.4,6,5.7,5.3,5,4.7,4.4,4.2,4,3.8,3.6,3.5,3.3,3.2,3.1],
+  115:[65,64.1,63.1,62.1,61.1,60.2,59.2,58.2,57.3,56.3,55.3,54.4,53.4,52.5,51.5,50.5,49.6,48.6,47.7,46.7,45.7,44.8,43.8,42.9,41.9,41,40,39,38.1,37.1,36.2,35.3,34.3,33.4,32.5,31.6,30.7,29.8,28.9,28,27.1,26.3,25.4,24.6,23.7,22.9,22.1,21.3,20.4,19.6,18.8,18,17.2,16.4,15.7,14.9,14.1,13.4,12.7,12,11.3,10.7,10,9.4,8.8,8.3,7.8,7.3,6.8,6.4,6,5.6,5.3,5,4.7,4.4,4.2,4,3.8,3.6,3.4,3.3,3.2,3.1,3],
+  116:[65,64.1,63.1,62.1,61.1,60.2,59.2,58.2,57.3,56.3,55.3,54.4,53.4,52.5,51.5,50.5,49.6,48.6,47.7,46.7,45.7,44.8,43.8,42.9,41.9,41,40,39,38.1,37.1,36.2,35.3,34.3,33.4,32.5,31.6,30.7,29.8,28.9,28,27.1,26.3,25.4,24.6,23.7,22.9,22.1,21.3,20.4,19.6,18.8,18,17.2,16.4,15.6,14.9,14.1,13.4,12.7,12,11.3,10.6,10,9.4,8.8,8.3,7.7,7.3,6.8,6.4,6,5.6,5.2,4.9,4.6,4.4,4.1,3.9,3.7,3.5,3.3,3.2,3.1,3,2.9,2.8],
+  117:[65,64.1,63.1,62.1,61.1,60.2,59.2,58.2,57.3,56.3,55.3,54.4,53.4,52.5,51.5,50.5,49.6,48.6,47.7,46.7,45.7,44.8,43.8,42.9,41.9,41,40,39,38.1,37.1,36.2,35.3,34.3,33.4,32.5,31.6,30.7,29.8,28.9,28,27.1,26.3,25.4,24.6,23.7,22.9,22.1,21.2,20.4,19.6,18.8,18,17.2,16.4,15.6,14.9,14.1,13.4,12.7,12,11.3,10.6,10,9.4,8.8,8.2,7.7,7.2,6.8,6.3,5.9,5.5,5.2,4.9,4.6,4.3,4,3.8,3.6,3.4,3.3,3.1,3,2.9,2.8,2.7,2.7],
+  118:[65,64.1,63.1,62.1,61.1,60.2,59.2,58.2,57.3,56.3,55.3,54.4,53.4,52.5,51.5,50.5,49.6,48.6,47.7,46.7,45.7,44.8,43.8,42.9,41.9,41,40,39,38.1,37.1,36.2,35.3,34.3,33.4,32.5,31.6,30.7,29.8,28.9,28,27.1,26.3,25.4,24.5,23.7,22.9,22.1,21.2,20.4,19.6,18.8,18,17.2,16.4,15.6,14.9,14.1,13.4,12.6,11.9,11.3,10.6,10,9.3,8.8,8.2,7.7,7.2,6.7,6.3,5.8,5.5,5.1,4.8,4.5,4.2,3.9,3.7,3.5,3.3,3.1,3,2.8,2.7,2.6,2.6,2.5,2.5],
+  119:[65,64.1,63.1,62.1,61.1,60.2,59.2,58.2,57.3,56.3,55.3,54.4,53.4,52.5,51.5,50.5,49.6,48.6,47.7,46.7,45.7,44.8,43.8,42.9,41.9,41,40,39,38.1,37.1,36.2,35.3,34.3,33.4,32.5,31.6,30.7,29.8,28.9,28,27.1,26.2,25.4,24.5,23.7,22.9,22.1,21.2,20.4,19.6,18.8,18,17.2,16.4,15.6,14.8,14.1,13.4,12.6,11.9,11.2,10.6,9.9,9.3,8.7,8.2,7.6,7.1,6.6,6.2,5.8,5.4,5,4.7,4.4,4.1,3.8,3.6,3.3,3.1,2.9,2.8,2.6,2.5,2.4,2.4,2.3,2.3,2.3],
+  120:[65,64.1,63.1,62.1,61.1,60.2,59.2,58.2,57.3,56.3,55.3,54.4,53.4,52.5,51.5,50.5,49.6,48.6,47.7,46.7,45.7,44.8,43.8,42.9,41.9,41,40,39,38.1,37.1,36.2,35.3,34.3,33.4,32.5,31.6,30.6,29.8,28.9,28,27.1,26.2,25.4,24.5,23.7,22.9,22,21.2,20.4,19.6,18.8,18,17.2,16.4,15.6,14.8,14.1,13.3,12.6,11.9,11.2,10.5,9.9,9.3,8.7,8.1,7.6,7.1,6.6,6.1,5.7,5.3,4.9,4.6,4.3,4,3.7,3.4,3.2,3,2.8,2.6,2.5,2.3,2.2,2.1,2.1,2.1,2,2]};
+/** Joint Life divisor: owner age, spouse age; the Uniform Lifetime divisor unless the spouse is more than 10 years younger. */
+function rmdDivisorJoint(ownerAge,spouseAge){const a=Math.max(72,Math.min(120,Math.floor(ownerAge||72))),s=Math.max(20,Math.floor(spouseAge||0));
+  if(!(a-s>10))return rmdDivisorFor(a);const r=RMD_JLT[a];return (r&&r[s-20])||rmdDivisorFor(a);}
+/** The divisor for one OWNER: the Joint Life table when `joint` (a married plan, spouse sole beneficiary) and the other
+ *  spouse is more than 10 years younger; otherwise the Uniform Lifetime Table. otherAge null = no spouse. */
+function rmdDivisorOwner(ownerAge,otherAge,joint){return (joint&&otherAge!=null&&Math.floor(ownerAge)-Math.floor(otherAge)>10)?rmdDivisorJoint(ownerAge,otherAge):rmdDivisorFor(ownerAge);}
 
 // ── CALCULATION TRACE ("under the hood") ────────────────────────────────────────────────
 // calcPhase pushes a labelled copy of each intermediate as it computes, so the UI can show the
@@ -155,6 +215,10 @@ const D_USD={
   // carried into saved-plan slots, and optionally printed in the PDF report. See _notesMdToHtml.
   notes:'',
   bal401k:100000,balCash:10000,balEquity:10000,
+  // Spouse IRA (2026-11-29, Plans/Spouse-Separate-IRA.md): the spouse's OWN 401k / IRA — a married plan only (read it through
+  // _k401SpBal, like _superBal). It grows at r401k (one shared rate) and is drawn by each phase's w401kSp. The IRS treats each
+  // spouse's IRA separately: RMDs on its own balance at its owner's age, the 59½ rule by its owner's age.
+  bal401kSp:0,
   r401k:7,rCash:3.75,rEquity:10,equityGainPct:10,startAge:59.5,currentAge:0,
   // ukpBaseAge is 67, not today's 66: the rise from 66 to 67 runs to March 2028, so anyone
   // PLANNING a future retirement here reaches State Pension age at 67 or later. The phase
@@ -213,6 +277,12 @@ const D_USD={
   //   offered and what the card says, which is why the penalty must never be applied on the
   //   strength of "this is p0" alone. ──
   earlyAccessMode:'locked',
+  // ── Spouse IRA: the spouse's own account rules. spEarlyAccessMode = the same four choices as earlyAccessMode, applied on
+  //   the SPOUSE's age line, month by month. spRmdStartAge null = from the spouse's birth year (_spRmdStartAgeOf). jointLifeRmd:
+  //   each spouse is the other's sole beneficiary, so an owner whose spouse is more than 10 years younger uses the IRS Joint Life
+  //   and Last Survivor table (Pub 590-B Table II). rothConvFrom: whose account a phase's Roth conversion comes from —
+  //   'mine' (as before), 'spouse', or 'split' (in proportion to what each holds). ──
+  spEarlyAccessMode:'locked',spRmdStartAge:null,jointLifeRmd:true,rothConvFrom:'mine',
   // ── v8: Survivor scenario — model income/tax when one spouse dies (MFJ plans only) ──
   //         Household keeps the larger SS, filing → single.
   //         survivorFirstDeath (sweep R11-4, v429): WHO dies first — 'me' (the default: your spouse survives, on
@@ -514,22 +584,22 @@ const D_USD={
   //    legacy per-phase number back into the global on load; nothing writes these again. ──
   // R15-5 (v446): p3–p5 carry partTime like every other phase. readInputs writes it (0), so a plan signed off before its
   // first recalculation (straight after a load) compared "edited" once reloaded — the saved plan gained the field.
-  p0:{w401k:0,wcash:100,uss:null,ukp:null,wEquity:0,partTime:0,wRoth:0,rothConversion:0,rentalAnn:0,taxExemptInt:0,wSuper:0},
-  p1:{w401k:100,wcash:100,uss:null,ukp:null,wEquity:100,partTime:0,wRoth:0,rothConversion:0,rentalAnn:0,taxExemptInt:0,wSuper:0},
-  p2:{w401k:100,wcash:100,uss:null,ukp:null,wEquity:100,partTime:0,wRoth:0,rothConversion:0,rentalAnn:0,taxExemptInt:0,wSuper:0},
-  p3:{w401k:100,wcash:100,uss:null,ukp:null,wEquity:100,partTime:0,wRoth:0,rothConversion:0,rentalAnn:0,taxExemptInt:0,wSuper:0},
-  p4:{w401k:100,wcash:100,uss:null,ukp:null,wEquity:100,partTime:0,wRoth:0,rothConversion:0,rentalAnn:0,taxExemptInt:0,wSuper:0},
-  p5:{w401k:100,wcash:100,uss:null,ukp:null,wEquity:100,partTime:0,wRoth:0,rothConversion:0,rentalAnn:0,taxExemptInt:0,wSuper:0},
+  p0:{w401k:0,w401kSp:0,wcash:100,uss:null,ukp:null,wEquity:0,partTime:0,wRoth:0,rothConversion:0,rentalAnn:0,taxExemptInt:0,wSuper:0},
+  p1:{w401k:100,w401kSp:0,wcash:100,uss:null,ukp:null,wEquity:100,partTime:0,wRoth:0,rothConversion:0,rentalAnn:0,taxExemptInt:0,wSuper:0},
+  p2:{w401k:100,w401kSp:0,wcash:100,uss:null,ukp:null,wEquity:100,partTime:0,wRoth:0,rothConversion:0,rentalAnn:0,taxExemptInt:0,wSuper:0},
+  p3:{w401k:100,w401kSp:0,wcash:100,uss:null,ukp:null,wEquity:100,partTime:0,wRoth:0,rothConversion:0,rentalAnn:0,taxExemptInt:0,wSuper:0},
+  p4:{w401k:100,w401kSp:0,wcash:100,uss:null,ukp:null,wEquity:100,partTime:0,wRoth:0,rothConversion:0,rentalAnn:0,taxExemptInt:0,wSuper:0},
+  p5:{w401k:100,w401kSp:0,wcash:100,uss:null,ukp:null,wEquity:100,partTime:0,wRoth:0,rothConversion:0,rentalAnn:0,taxExemptInt:0,wSuper:0},
   // ── v5: SS-split secondary slots (only active when ssStartAge falls mid-phase) ──
   //   v13: p0b joins them. It can only ever appear for SSDI — a retirement benefit cannot start before
   //   62 and p0 ends at 59.5, so p0 never splits without ssdiMode. 401k stays 0: it is inaccessible
   //   before 59½ on both sides of the split. ──
-  p0b:{w401k:0,wcash:0,uss:null,ukp:null,wEquity:0,partTime:0,wRoth:0,rothConversion:0,rentalAnn:0,taxExemptInt:0,wSuper:0},
-  p1b:{w401k:0,wcash:0,uss:null,ukp:null,wEquity:0,partTime:0,wRoth:0,rothConversion:0,rentalAnn:0,taxExemptInt:0,wSuper:0},
-  p2b:{w401k:0,wcash:0,uss:null,ukp:null,wEquity:0,partTime:0,wRoth:0,rothConversion:0,rentalAnn:0,taxExemptInt:0,wSuper:0},
-  p3b:{w401k:0,wcash:0,uss:null,ukp:null,wEquity:0,partTime:0,wRoth:0,rothConversion:0,rentalAnn:0,taxExemptInt:0,wSuper:0},
-  p4b:{w401k:0,wcash:0,uss:null,ukp:null,wEquity:0,partTime:0,wRoth:0,rothConversion:0,rentalAnn:0,taxExemptInt:0,wSuper:0},
-  p5b:{w401k:0,wcash:0,uss:null,ukp:null,wEquity:0,partTime:0,wRoth:0,rothConversion:0,rentalAnn:0,taxExemptInt:0,wSuper:0}
+  p0b:{w401k:0,w401kSp:0,wcash:0,uss:null,ukp:null,wEquity:0,partTime:0,wRoth:0,rothConversion:0,rentalAnn:0,taxExemptInt:0,wSuper:0},
+  p1b:{w401k:0,w401kSp:0,wcash:0,uss:null,ukp:null,wEquity:0,partTime:0,wRoth:0,rothConversion:0,rentalAnn:0,taxExemptInt:0,wSuper:0},
+  p2b:{w401k:0,w401kSp:0,wcash:0,uss:null,ukp:null,wEquity:0,partTime:0,wRoth:0,rothConversion:0,rentalAnn:0,taxExemptInt:0,wSuper:0},
+  p3b:{w401k:0,w401kSp:0,wcash:0,uss:null,ukp:null,wEquity:0,partTime:0,wRoth:0,rothConversion:0,rentalAnn:0,taxExemptInt:0,wSuper:0},
+  p4b:{w401k:0,w401kSp:0,wcash:0,uss:null,ukp:null,wEquity:0,partTime:0,wRoth:0,rothConversion:0,rentalAnn:0,taxExemptInt:0,wSuper:0},
+  p5b:{w401k:0,w401kSp:0,wcash:0,uss:null,ukp:null,wEquity:0,partTime:0,wRoth:0,rothConversion:0,rentalAnn:0,taxExemptInt:0,wSuper:0}
 };
 
 // ═══════════════════════════════════════════════════════════════
@@ -1225,6 +1295,10 @@ function _planBirthYear(s){const y=(s&&s.planYear>1900)?s.planYear:new Date().ge
   return (s&&s.birthYear>1900)?s.birthYear:Math.round(y-((s&&s.currentAge>0)?s.currentAge:((s&&s.startAge)||60)));}
 // rmdStartAge null = automatic (the default); a number the user set is used as it is.
 function _rmdStartAgeOf(s){const v=s&&s.rmdStartAge;return (typeof v==='number'&&isFinite(v)&&v>0)?v:_rmdAgeForBirthYear(_planBirthYear(s));}
+// Spouse IRA: the spouse's own RMD start age — typed (spRmdStartAge), else from the spouse's birth year, which is yours plus the
+// age gap (_spouseGapOf: your age − theirs, so a younger spouse was born later). SECURE 2.0: 73 if born 1951–1959, 75 from 1960.
+function _spRmdStartAgeOf(s){const v=s&&s.spRmdStartAge;return (typeof v==='number'&&isFinite(v)&&v>0)?v
+  :_rmdAgeForBirthYear(Math.round(_planBirthYear(s)+_spouseGapOf(s)));}
 // Sweep R19-2 (v458): what simPhase needs to apply the Social Security earnings test in one phase — whose earnings
 // (the part-time income, by its owner; half each when shared), each person's FRA / delayed credit / claim age, the
 // limits, and the months of benefit already withheld in earlier phases (`carry`). null when there is nothing to do.
@@ -1844,6 +1918,10 @@ function _lumpIncrementalTax(o){
   // (spouseBase) is taxed on its own, and a draw from YOUR 401k stacks on YOUR share.
   const sp=(o.isCanadian||o.isAustralian||o.isUkRes)?Math.max(0,Math.min(base,o.spouseBase||0)):0;
   const taxHH=g=>sp>0?taxAt(Math.max(0,g-sp))+taxAt(sp):taxAt(g);
+  // Spouse IRA: a draw from the SPOUSE's account stacks on THEIR share (extraSpouse, person-by-person regimes only).
+  const xSp=(o.isCanadian||o.isAustralian||o.isUkRes)?Math.max(0,Math.min(extra,o.extraSpouse||0)):0;
+  if(xSp>0){const you=Math.max(0,base-sp);
+    return Math.max(0,taxAt(you+extra-xSp)+taxAt(sp+xSp)-taxHH(base))+Math.max(0,o.stateExtra||0)*((o.stateRate||0)/100);}
   return Math.max(0,taxHH(base+extra)-taxHH(base))+Math.max(0,o.stateExtra||0)*((o.stateRate||0)/100);
 }
 
@@ -1855,7 +1933,7 @@ function _lumpIncrementalTax(o){
 // Three engines apply these events (simPhase, computeMonteCarlo, computeHistoricalBacktest) and used
 // to carry three hand-inlined copies of the cascade, so the sourcing lives HERE and they all call it.
 // Pure & DOM-free — this block is inside the slice mobile/extract.mjs lifts.
-const LUMP_ACCTS=['cash','equity','k401','roth','super']; // also the automatic cascade order
+const LUMP_ACCTS=['cash','equity','k401','k401sp','roth','super']; // also the automatic cascade order (Spouse IRA: theirs after yours)
 // Sweep R25-3 (v497): Australian Super is PRESERVED until 60 — the preservation age of everyone born after 30 June 1964, so of
 // anyone under 60 today. Nothing is paid from it before then: a monthly draw waits for 60 (simPhase, Monte Carlo, the backtest)
 // and a one-time expense skips it (_lumpSpecAt). It was paid from any age, tax-free — a $50,000 car at 55 took $40,000 of Super.
@@ -1865,7 +1943,7 @@ const SUPER_75_TXT='A Super fund cannot accept contributions from age 75 (from t
 const SUPER_LOCK_TXT='Super is preserved until 60 (the preservation age of anyone under 60 today), so nothing is paid from it before then. Move this expense to a phase that starts at 60 or later, or choose another account for it.';
 // Trace-safe account names. The UI has its own richer labels (LUMP_ACCT_LABELS), but those live
 // outside the slice mobile/extract.mjs lifts, and trace rows must stay DOM-free.
-const LUMP_ACCT_TRACE={cash:'cash / savings',equity:'the taxable brokerage account',k401:'the 401k / IRA',roth:'the Roth',super:'superannuation'};
+const LUMP_ACCT_TRACE={cash:'cash / savings',equity:'the taxable brokerage account',k401:'the 401k / IRA',k401sp:'your spouse’s 401k / IRA',roth:'the Roth',super:'superannuation'};
 /**
  * Resolve one lump's funding instruction, supplying the pre-sourcing defaults for plans saved before
  * this feature existed. Those defaults are load-bearing: 'auto' + fallback reproduces the old cascade
@@ -1874,9 +1952,9 @@ const LUMP_ACCT_TRACE={cash:'cash / savings',equity:'the taxable brokerage accou
 function _lumpSpec(l){
   const isOut=!!(l&&l.dir==='out');
   let a=l&&l.acct;
-  if(a!=='cash'&&a!=='equity'&&a!=='k401'&&a!=='roth'&&a!=='super'&&a!=='split'&&a!=='auto')a=isOut?'auto':'cash';
+  if(a!=='cash'&&a!=='equity'&&a!=='k401'&&a!=='k401sp'&&a!=='roth'&&a!=='super'&&a!=='split'&&a!=='auto')a=isOut?'auto':'cash';
   if(!isOut&&a==='auto')a='cash'; // money coming IN has no cascade to fall back through
-  const sp={cash:0,equity:0,k401:0,roth:0,super:0};
+  const sp={cash:0,equity:0,k401:0,k401sp:0,roth:0,super:0};
   if(a==='split'&&l&&l.split)LUMP_ACCTS.forEach(k=>{const v=l.split[k];if(typeof v==='number'&&isFinite(v)&&v>0)sp[k]=v;});
   // 'auto' cascades by definition. A named account or split only spills over if the user asked it to
   // — the whole point of choosing "cash" is that the 401k is left alone even when cash falls short.
@@ -1895,9 +1973,12 @@ function _lumpSpec(l){
 // charges the 10% penalty. It spilled into the locked 401k (a $60,000 roof at 50: $40,000 of it from the 401k, no penalty).
 // The engine, Monte Carlo and the historical backtest all fund lumps through this.
 // R25-3: a phase that starts before 60 takes nothing from Super — named, in a split or as a fallback (`locked`, see applyLumpDraw).
-function _lumpSpecAt(l,phaseKey,mode,startAge){
+// Spouse IRA: spAge / spMode — the spouse's age at the event and their own pre-59½ choice. Before THEIR 59½, a LOCKED spouse
+// account is skipped by the cascade like yours in p0; an expense that names it still draws on it (and pays the 10%).
+function _lumpSpecAt(l,phaseKey,mode,startAge,spAge,spMode){
   let sp=_lumpSpec(l);
   if(sp.fallback&&(phaseKey==='p0'||phaseKey==='p0b')&&(mode||'locked')==='locked')sp=Object.assign({},sp,{fallbackAccts:sp.fallbackAccts.filter(k=>k!=='k401')});
+  if(sp.fallback&&spAge!=null&&spAge<59.5-1e-9&&(spMode||'locked')==='locked')sp=Object.assign({},sp,{fallbackAccts:sp.fallbackAccts.filter(k=>k!=='k401sp')});
   if(startAge!=null&&startAge<SUPER_PRESERVATION_AGE-1e-9)sp=Object.assign({},sp,{locked:['super'],fallbackAccts:sp.fallbackAccts.filter(k=>k!=='super')});
   return sp;
 }
@@ -1908,8 +1989,8 @@ function _lumpSpecAt(l,phaseKey,mode,startAge){
  * @param {Object} bal {cash,equity,k401,roth,super}
  */
 function applyLumpDraw(bal,amt,spec){
-  const b={cash:bal.cash||0,equity:bal.equity||0,k401:bal.k401||0,roth:bal.roth||0,super:bal.super||0};
-  const drawn={cash:0,equity:0,k401:0,roth:0,super:0};
+  const b={cash:bal.cash||0,equity:bal.equity||0,k401:bal.k401||0,k401sp:bal.k401sp||0,roth:bal.roth||0,super:bal.super||0};
+  const drawn={cash:0,equity:0,k401:0,k401sp:0,roth:0,super:0};
   let need=amt>0?amt:0;
   const take=(k,cap)=>{if(spec.locked&&spec.locked.indexOf(k)>=0)return; // R25-3: an account this phase cannot touch
     const t=Math.min(b[k],cap,need);if(!(t>0))return;b[k]-=t;drawn[k]+=t;need-=t;};
@@ -1922,8 +2003,8 @@ function applyLumpDraw(bal,amt,spec){
 }
 /** Put `amt` into a balance bag per `spec`. A windfall always lands somewhere, so there is no shortfall. */
 function applyLumpDeposit(bal,amt,spec){
-  const b={cash:bal.cash||0,equity:bal.equity||0,k401:bal.k401||0,roth:bal.roth||0,super:bal.super||0};
-  const added={cash:0,equity:0,k401:0,roth:0,super:0};
+  const b={cash:bal.cash||0,equity:bal.equity||0,k401:bal.k401||0,k401sp:bal.k401sp||0,roth:bal.roth||0,super:bal.super||0};
+  const added={cash:0,equity:0,k401:0,k401sp:0,roth:0,super:0};
   let left=amt>0?amt:0;
   const put=(k,cap)=>{const t=Math.min(left,cap);if(!(t>0))return;b[k]+=t;added[k]+=t;left-=t;};
   if(spec.acct==='split')LUMP_ACCTS.forEach(k=>put(k,spec.split[k]));
@@ -1944,6 +2025,16 @@ function applyLumpDeposit(bal,amt,spec){
  * @param {Object} o  one phase's simulation inputs (balances, withdrawals, rates, income bases)
  * @returns {Object}  ending balances (b401k, bCash, bEquity, bRoth, bSuper, costBasis) + avg income streams
  */
+// Spouse IRA: whose account a month's Roth conversion comes from (rothConvFrom), given what each account can still give after
+// its own withdrawal. 'mine' (the default, and the only answer while the spouse holds nothing) converts from yours, 'spouse' from
+// theirs, 'split' in proportion to what each holds. Each side is capped at its own money — a conversion never crosses owners.
+// One rule for simPhase, Monte Carlo and the backtest. Returns [from yours, from your spouse's].
+function _convSplit(conv,availMe,availSp,mode){
+  conv=Math.max(0,conv||0);availMe=Math.max(0,availMe||0);availSp=Math.max(0,availSp||0);
+  if(mode==='spouse')return[0,Math.min(conv,availSp)];
+  if(mode==='split'){const T=availMe+availSp,c=Math.min(conv,T);if(!(T>0))return[0,0];const me=c*availMe/T;return[me,c-me];}
+  return[Math.min(conv,availMe),0];
+}
 function simPhase(o){
   let{b401k,bCash,bEquity,bRoth,bSuper,months,w401k,wCash,wEquity,wRoth,wSuper,rothConversionAnn,r401k,rCash,rEquity,rRoth,rSuper,
       lumpCash,lumpOut,lumpInItems,lumpOutItems,ussBase,ukpBase,cppBase,oasBase,agePensionBase,spouseSSBase,
@@ -1989,10 +2080,17 @@ function simPhase(o){
   bEquity=bEquity||0; wEquity=wEquity||0;
   bRoth=bRoth||0; wRoth=wRoth||0;
   bSuper=bSuper||0; wSuper=wSuper||0;
+  // Spouse IRA: the spouse's own 401k / IRA (0 unless a married plan holds one — _k401SpBal), drawn by w401kSp, growing at the
+  // shared r401k. It sits beside yours and never pays your withdrawal (or yours theirs): the IRS treats the two separately.
+  let b401kSp=Math.max(0,o.b401kSp||0);const w401kSp=Math.max(0,o.w401kSp||0),convFrom=o.rothConvFrom||'mine';
+  // Spouse IRA (Engine B): THEIR 59½, on their age line, month by month — 'locked' pays nothing from their account before it
+  // (the draw waits; spPresMo counts the months, as Super's preservation does), 'penalty' pays and calcPhase charges 10% on what
+  // was drawn before it (sumW401kSpPre), 'rule55' / 'disability' pay penalty-free. spDelta is set above (your age − theirs).
+  const spMode=o.spEarlyAccessMode||'locked';let spPresMo=0,sumW401kSpPre=0;
   let costBasis=equityCostBasis!=null?equityCostBasis:(bEquity*0.9);
   // Under the hood (sweep R13): balances entering the phase, for the 'growth' and 'gain' trace groups. Read only
   // by calcPhase's trace; nothing below feeds back into the simulation.
-  const _trPre={b401k,bCash,bEquity,bRoth,bSuper,basis:costBasis};
+  const _trPre={b401k,b401kSp,bCash,bEquity,bRoth,bSuper,basis:costBasis};
   // ─── Cash events at the start of the phase ──────────────────────────────────────────────────────
   // Callers pass the per-event arrays; the legacy scalar totals are still honoured so an older caller
   // (and the self-test fixtures) keep working, taking the pre-sourcing defaults from _lumpSpec.
@@ -2002,10 +2100,10 @@ function simPhase(o){
   // paid in the order the user listed them — which genuinely matters now, because two expenses both
   // naming "cash" no longer quietly spill into the 401k when the first one empties it.
   let lumpUnfunded=0;
-  const lumpDrawn={cash:0,equity:0,k401:0,roth:0,super:0};
-  const lumpAdded={cash:0,equity:0,k401:0,roth:0,super:0};
+  const lumpDrawn={cash:0,equity:0,k401:0,k401sp:0,roth:0,super:0};
+  const lumpAdded={cash:0,equity:0,k401:0,k401sp:0,roth:0,super:0};
   const lumpDetail=[]; // per-event outcome, so the UI can say WHICH account paid, not just "unfunded"
-  let _bag={cash:bCash,equity:bEquity,k401:b401k,roth:bRoth,super:bSuper};
+  let _bag={cash:bCash,equity:bEquity,k401:b401k,k401sp:b401kSp,roth:bRoth,super:bSuper};
   _inItems.forEach(l=>{
     const r=applyLumpDeposit(_bag,l.amtUSD,_lumpSpec(l));_bag=r.bal;
     LUMP_ACCTS.forEach(k=>{lumpAdded[k]+=r.added[k];});
@@ -2020,10 +2118,11 @@ function simPhase(o){
     // feeds it back on a second pass, because the tax can't be known until the draw is known.
     const amt=(l.amtUSD||0)+((l._grossUpExtra>0)?l._grossUpExtra:0);
     const eqBefore=_bag.equity,basisBefore=costBasis;
-    const _spA=_lumpSpecAt(l,o.phaseKey,o.earlyAccessMode,phaseStartAge),_spL=_lumpSpec(l); // R24-3, R25-3
+    const _spA=_lumpSpecAt(l,o.phaseKey,o.earlyAccessMode,phaseStartAge,phaseStartAge-spDelta,spMode),_spL=_lumpSpec(l); // R24-3, R25-3, Spouse IRA
     const r=applyLumpDraw(_bag,amt,_spA);_bag=r.bal;
     // R24-3: short only because the locked 401k was skipped (it still holds money) — so the screens can say so, not "no account can cover it".
     const k401Locked=r.unfunded>0.5&&_spA.fallback&&_spL.fallbackAccts.indexOf('k401')>=0&&_spA.fallbackAccts.indexOf('k401')<0&&(r.bal.k401||0)>0.5;
+    const k401SpLocked=r.unfunded>0.5&&_spA.fallback&&_spL.fallbackAccts.indexOf('k401sp')>=0&&_spA.fallbackAccts.indexOf('k401sp')<0&&(r.bal.k401sp||0)>0.5; // Spouse IRA
     // R25-3: short only because Super is preserved until 60 — it still holds money and this expense could have used it.
     const superLocked=r.unfunded>0.5&&(_spA.locked||[]).indexOf('super')>=0&&(r.bal.super||0)>0.5
       &&(_spL.acct==='super'||(_spL.acct==='split'&&(_spL.split.super||0)>0)||(_spL.fallback&&_spL.fallbackAccts.indexOf('super')>=0));
@@ -2038,11 +2137,11 @@ function simPhase(o){
     }
     LUMP_ACCTS.forEach(k=>{lumpDrawn[k]+=r.drawn[k];});
     lumpUnfunded+=r.unfunded;
-    lumpDetail.push({id:l.id,dir:'out',amt,setAmt:l.amtUSD||0,drawn:r.drawn,unfunded:r.unfunded,gain,k401Locked,superLocked});
+    lumpDetail.push({id:l.id,dir:'out',amt,setAmt:l.amtUSD||0,drawn:r.drawn,unfunded:r.unfunded,gain,k401Locked,k401SpLocked,superLocked});
   });
-  bCash=_bag.cash;bEquity=_bag.equity;b401k=_bag.k401;bRoth=_bag.roth;bSuper=_bag.super;
+  bCash=_bag.cash;bEquity=_bag.equity;b401k=_bag.k401;b401kSp=_bag.k401sp;bRoth=_bag.roth;bSuper=_bag.super;
   const _trOpen={basis:costBasis,bEquity}; // trace only: after this phase's one-time events
-  const _trGr={k401:0,cash:0,equity:0,roth:0,super:0},_trPaid={ss:0,spSS:0,ssSp:0,ukp:0,cpp:0,oas:0,ap:0,usPen:0,usPen2:0};
+  const _trGr={k401:0,k401sp:0,cash:0,equity:0,roth:0,super:0},_trPaid={ss:0,spSS:0,ssSp:0,ukp:0,cpp:0,oas:0,ap:0,usPen:0,usPen2:0};
   const rothConvMo=(rothConversionAnn||0)/12;
   // ⚠ Sweep R3-1 (v408): a rate the user enters as "%/yr" is a true ANNUAL return, so the monthly rate is
   // (1+r)^(1/12)−1. It used to be r/12, which compounds to 7.23%/yr for "7%" and left every dashboard
@@ -2081,8 +2180,9 @@ function simPhase(o){
   // Actual (balance-capped) withdrawals, accumulated monthly. These can fall short of the configured
   // amounts once a bucket runs dry — see the capping note in the loop.
   let sumW401k=0,sumWCash=0,sumWEquity=0,sumWRoth=0,sumWSuper=0,sumConv=0,superPresMo=0; // R25-3: months a Super draw waited for 60
+  let sumW401kSp=0,sumConvSp=0; // Spouse IRA: the spouse's draws, and the part of the conversions that came out of their account
   // First age each bucket hit zero WHILE it was being drawn from (null = never / not drawn from).
-  const dep={b401k:null,cash:null,equity:null,roth:null,super:null};
+  const dep={b401k:null,b401kSp:null,cash:null,equity:null,roth:null,super:null};
   // ─── Annual snapshots (Year-By-Year-Schedule Phase 2) ───────────────────────────────────────────
   // Purely ADDITIVE: `yearRows` records what the loop already computes, sliced into 12-month segments
   // from the phase start, so the UI can show a year at a time instead of only a phase total. Nothing
@@ -2095,12 +2195,12 @@ function simPhase(o){
   // income, so a per-year tax figure would be a fabrication (see the plan doc).
   const yearRows=[];
   let yr=null;
-  const _yrNew=age=>({ageStart:age,months:0,w401k:0,wCash:0,wEquity:0,wRoth:0,wSuper:0,conv:0,
+  const _yrNew=age=>({ageStart:age,months:0,w401k:0,w401kSp:0,wCash:0,wEquity:0,wRoth:0,wSuper:0,conv:0,convSp:0,
     ss:0,spSS:0,ukp:0,cpp:0,oas:0,ap:0,usPen:0,usPen2:0});
   const _yrClose=()=>{if(!yr)return;
     yr.ageEnd=yr.ageStart+yr.months/12;
-    yr.end={b401k,bcash:bCash,bEquity,bRoth,bSuper};
-    yr.drawn=yr.w401k+yr.wCash+yr.wEquity+yr.wRoth+yr.wSuper;
+    yr.end={b401k,b401kSp,bcash:bCash,bEquity,bRoth,bSuper};
+    yr.drawn=yr.w401k+yr.w401kSp+yr.wCash+yr.wEquity+yr.wRoth+yr.wSuper;
     yr.income=yr.ss+yr.spSS+yr.ukp+yr.cpp+yr.oas+yr.ap+yr.usPen+yr.usPen2;
     yearRows.push(yr);yr=null;};
   // R18-5: the 401k balance on reaching o.captureAge (the RMD start age) when it falls inside this phase.
@@ -2194,11 +2294,19 @@ function simPhase(o){
     const g401k=b401k*(1+m1);
     _trGr.k401+=g401k-b401k;
     const act401k=Math.min(w401k,g401k);
+    // Spouse IRA: the spouse's account at the same shared rate, paying only its own withdrawal box.
+    const g401kSp=b401kSp*(1+m1);
+    _trGr.k401sp+=g401kSp-b401kSp;
+    const _spPre=(ageNow-spDelta)<59.5-1e-9,_spLock=_spPre&&spMode==='locked';if(_spLock&&w401kSp>0)spPresMo++;
+    const act401kSp=_spLock?0:Math.min(w401kSp,g401kSp);if(_spPre)sumW401kSpPre+=act401kSp;
     // A Roth conversion is discretionary, so the living-expense withdrawal has first claim on the 401k.
-    const actConv=Math.min(rothConvMo,Math.max(0,g401k-act401k));
-    b401k=g401k-act401k-actConv; if(b401k<0)b401k=0;
-    sumW401k+=act401k; sumConv+=actConv;
-    yr.w401k+=act401k; yr.conv+=actConv;
+    // Spouse IRA: _convSplit says whose account it comes from ('mine' = exactly the old min(conv, what is left)).
+    const _cv=_convSplit(rothConvMo,g401k-act401k,g401kSp-act401kSp,convFrom),actConvMe=_cv[0],actConvSp=_cv[1];
+    const actConv=actConvMe+actConvSp;
+    b401k=g401k-act401k-actConvMe; if(b401k<0)b401k=0;
+    b401kSp=g401kSp-act401kSp-actConvSp; if(b401kSp<0)b401kSp=0;
+    sumW401k+=act401k; sumConv+=actConv; sumW401kSp+=act401kSp; sumConvSp+=actConvSp;
+    yr.w401k+=act401k; yr.conv+=actConv; yr.w401kSp+=act401kSp; yr.convSp+=actConvSp;
     const gCash=bCash*(1+m2);
     _trGr.cash+=gCash-bCash;
     const actCash=Math.min(wCash,gCash);
@@ -2227,6 +2335,7 @@ function simPhase(o){
     bSuper=gSuper-actSuper; if(bSuper<0)bSuper=0;
     sumWSuper+=actSuper; yr.wSuper+=actSuper;
     if(dep.b401k==null&&w401k>0&&b401k<=0)dep.b401k=ageNow;
+    if(dep.b401kSp==null&&w401kSp>0&&b401kSp<=0)dep.b401kSp=ageNow; // Spouse IRA
     if(dep.cash==null&&wCash>0&&bCash<=0)dep.cash=ageNow;
     if(dep.equity==null&&wEquity>0&&bEquity<=0)dep.equity=ageNow;
     if(dep.roth==null&&wRoth>0&&bRoth<=0)dep.roth=ageNow;
@@ -2235,9 +2344,12 @@ function simPhase(o){
   _yrClose(); // the trailing segment (a phase of 30 months closes 12, 12, then 6)
   const avgTaxableEquity=months?sumTaxableEquity/months:0;
   const _avg=s=>months?s/months:0;
-  return{tr:{pre:_trPre,open:_trOpen,growth:_trGr,paid:_trPaid},b401k,bCash,bEquity,bRoth,bSuper,costBasis,lumpUnfunded,lumpDrawn,lumpAdded,lumpDetail,lumpEqGain,yearRows,b401kAtCap,
+  return{tr:{pre:_trPre,open:_trOpen,growth:_trGr,paid:_trPaid},b401k,b401kSp,bCash,bEquity,bRoth,bSuper,costBasis,lumpUnfunded,lumpDrawn,lumpAdded,lumpDetail,lumpEqGain,yearRows,b401kAtCap,
     // Achievable monthly withdrawals (≤ the configured amounts). calcPhase taxes and reports THESE.
     avgW401k:_avg(sumW401k),avgWCash:_avg(sumWCash),avgWEquity:_avg(sumWEquity),
+    // Spouse IRA: the spouse's achievable draw, and the part of convActualAnn that came out of the spouse's account.
+    avgW401kSp:_avg(sumW401kSp),convSpAnn:_avg(sumConvSp)*12,
+    wSpPre595Ann:_avg(sumW401kSpPre)*12,spPresMo, // Engine B: drawn before THEIR 59½ (annualised); months a locked draw waited
     avgWRoth:_avg(sumWRoth),avgWSuper:_avg(sumWSuper),
     convActualAnn:_avg(sumConv)*12,depletedAt:dep,superPresMo,
     avgSS:months?sumSS/months:curSS,avgSpSS:months?sumSpSS/months:curSpSS,
@@ -2321,6 +2433,7 @@ function calcPhase(p){
     b401k:p.b401k,bCash:p.bCash,bEquity:p.bEquity||0,bRoth:p.bRoth||0,bSuper:p.bSuper||0,
     months:p.months,w401k:p.w401k,wCash:p.wCash,wEquity:wEquity_mo,wRoth:wRoth_mo,wSuper:wSuper_mo,
     rothConversionAnn:rothConvAnn,
+    b401kSp:p.b401kSp||0,w401kSp:p.w401kSp||0,rothConvFrom:p.rothConvFrom||'mine',spEarlyAccessMode:p.spEarlyAccessMode||'locked', // Spouse IRA
     r401k:p.r401k,rCash:p.rCash,rEquity:p.rEquity||0,rRoth:_numOr(p.rRoth,7),rSuper:_numOr(p.rSuper,7),
     lumpCash:p.lumpCash,lumpOut:p.lumpOut||0,
     lumpInItems:p.lumpInItems,lumpOutItems:p.lumpOutItems,
@@ -2357,7 +2470,12 @@ function calcPhase(p){
   // ACHIEVABLE withdrawals — what the accounts could actually supply. The config values above are the
   // user's intent and are preserved (never mutated) so the UI can show "set → actual" and so reverting
   // an experimental early-phase change restores everything automatically.
-  const aW401k=sim.avgW401k,aWCash=sim.avgWCash;
+  // Spouse IRA: aW401kMe is YOUR achievable draw, aW401kSp your spouse's. aW401k is the household's — both are ordinary income on
+  // the same return, so every tax, MAGI and provisional-income line reads it unchanged. Only what belongs to one owner reads the
+  // split: the 10% penalty (by its owner's age), each RMD check, a per-person tax share, and the phase card's "set → actual".
+  const aW401kMe=sim.avgW401k,aW401kSp=sim.avgW401kSp||0;
+  const aW401k=aW401kMe+aW401kSp,aWCash=sim.avgWCash;
+  const _w401kSet=(p.w401k||0)+(p.w401kSp||0); // the household's configured draw, for the "achievable" notes
   const aWEquity_mo=sim.avgWEquity,aWRoth_mo=sim.avgWRoth,aWSuper_mo=sim.avgWSuper;
   const uss_ann=sim.avgSS*12,spSS_ann=sim.avgSpSS*12,ukp_ann=sim.avgUKP*12,w_ann=aW401k*12;
   const cpp_ann=sim.avgCPP*12,oas_ann=sim.avgOAS*12,ap_ann=sim.avgAP*12;
@@ -2448,21 +2566,24 @@ function calcPhase(p){
   // married couple's combined income went through ONE allowance and one set of bands (+49% to +71% on a typical couple).
   // Each base is now split by whose income it is: the spouse's Social Security and own pensions are theirs; part-time
   // income and the second US pension follow the owners set on the Edit tab (shared part-time income is half each);
-  // brokerage gains, rent and municipal-bond interest are taken as joint (half each); the 401k — and so its withdrawals
+  // brokerage gains, rent and municipal-bond interest are taken as joint (half each); your 401k — and so its withdrawals
   // and Roth conversions — and your own pensions are yours. The survivor projection files single, so it is never split.
+  // Spouse IRA: a draw stacks on its OWNER's share — the spouse's own 401k / IRA withdrawals are theirs, and so is a Roth
+  // conversion out of their account where it is taxed (Canada and Australia tax it; the UK base leaves conversions out).
   const _perPerson=mfj&&!p.survivorRun;
   const spUkp_ann=sim.avgSpUKP*12,spCpp_ann=sim.avgSpCPP*12,spOas_ann=sim.avgSpOAS*12,spAp_ann=sim.avgSpAP*12;
+  const _spK401_ann=aW401kSp*12,_spConv_ann=sim.convSpAnn||0;
   const _spCommon=spUkp_ann+(p.partTimeOwner==='spouse'?1:p.partTimeOwner==='me'?0:0.5)*partTime_ann
     +((p.usPension2Owner==='spouse'&&usPension2Taxable)?usPension2_ann:0)+(taxableEquity_ann+rentalIncome_ann+taxExemptInt_ann)/2;
-  const _spCa=_perPerson&&isCanadian?Math.min(gross,spSS_ann*0.85+spCpp_ann+spOas_ann+_spCommon):0;
-  const _spAu=_perPerson&&isAustralian?Math.min(gross,spSS_ann+spAp_ann+_spCommon):0;
-  const _spUk=_perPerson&&!isCanadian&&!isAustralian&&ukTaxesSS?Math.min(ukBase_ann,spSS_ann+_spCommon):0;
-  const _splitNote='Their Social Security and own pensions, part-time income and second pension as marked on the Edit tab, and half of joint items (brokerage gains, rent, municipal-bond interest).';
+  const _spCa=_perPerson&&isCanadian?Math.min(gross,spSS_ann*0.85+spCpp_ann+spOas_ann+_spCommon+_spK401_ann+_spConv_ann):0;
+  const _spAu=_perPerson&&isAustralian?Math.min(gross,spSS_ann+spAp_ann+_spCommon+_spK401_ann+_spConv_ann):0;
+  const _spUk=_perPerson&&!isCanadian&&!isAustralian&&ukTaxesSS?Math.min(ukBase_ann,spSS_ann+_spCommon+_spK401_ann):0;
+  const _splitNote='Their Social Security and own pensions, their own 401k / IRA withdrawals, part-time income and second pension as marked on the Edit tab, and half of joint items (brokerage gains, rent, municipal-bond interest).';
   {// TRACE: what gross taxable income is actually made of. `gross` survives in the result bag but
    // its composition never did, so the UI could only ever show the total.
     const g=_trGroup(T,'income','What counts as taxable income',null,'taxableIncome');
-    _trRow(g,'401k withdrawals',w_ann,'usd/yr',{kind:'in',skipZero:true,
-      note:(p.w401k||0)*12>w_ann+0.5?'This is the ACHIEVABLE draw — the account could not fund the full amount you configured.':null});
+    _trRow(g,aW401kSp>0?'401k / IRA withdrawals (yours and your spouse’s)':'401k withdrawals',w_ann,'usd/yr',{kind:'in',skipZero:true,
+      note:_w401kSet*12>w_ann+0.5?'This is the ACHIEVABLE draw — the account could not fund the full amount you configured.':null});
     if(isCanadian){
       // v405 (sweep R2-12): 85%, matching `gross` above — the treaty exempts the other 15%.
       _trRow(g,'Social Security (85%)',uss_ann*0.85,'usd/yr',{kind:'in',skipZero:true,base:uss_ann,baseAs:'of',
@@ -2832,7 +2953,11 @@ function calcPhase(p){
   // "withdraw extra to cover the tax", in which case the draw is grossed up instead (see _lumpGrossUp).
   // NOTE: this does NOT change any balance. The money left the account either way; the tax only changes
   // how much of it reaches the expense. That is why existing plans' balances and income are unmoved.
-  const _lumpOrd=(sim.lumpDrawn&&sim.lumpDrawn.k401)||0;   // 401k money is ordinary income
+  // Spouse IRA: money from either spouse's 401k / IRA is ordinary income on the household's return; the spouse's part is THEIRS
+  // where couples are taxed person by person (extraSpouse) and its 10% follows THEIR age and choice (_lumpPenSp).
+  const _lumpOrdMe=(sim.lumpDrawn&&sim.lumpDrawn.k401)||0,_lumpOrdSp=(sim.lumpDrawn&&sim.lumpDrawn.k401sp)||0;
+  const _lumpOrd=_lumpOrdMe+_lumpOrdSp;   // 401k money is ordinary income
+  let _lumpPenMe=false,_lumpPenSp=false;
   const _lumpGain=sim.lumpEqGain||0;                        // the gain slice of any holdings sold
   // R37-2 (v552): money coming in that the user ticks as taxable (a pension commutation, a deferred bonus, an annuity surrender's
   // gain) is ordinary income in its year: taxed once — its own share of the one-year spike, spread over this phase like the
@@ -2841,7 +2966,7 @@ function calcPhase(p){
   // it is taxed as ordinary income when it is withdrawn, like the rest of the account. It was taxed now AND again on the way out
   // (r44probe P1: 600 of 600 such windfalls, median $20,035 charged on money that stays pre-tax). The Roth part stays taxed now (a
   // conversion). In order: simPhase records the money-in events first, one per item.
-  const _lumpDefer=d=>d&&d.added?((d.added.k401||0)+(p.superTaxedUS?(d.added.super||0):0)):0;
+  const _lumpDefer=d=>d&&d.added?((d.added.k401||0)+(d.added.k401sp||0)+(p.superTaxedUS?(d.added.super||0):0)):0;
   const _lumpInD=(sim.lumpDetail||[]).filter(d=>d.dir!=='out');
   const _lumpInDOf=(l,i)=>_lumpInD.find(d=>d.id!=null&&d.id===l.id)||_lumpInD[i];
   // Owner, 2026-10-06 (A$ Super, "Model the cap"): an Australian resident claims taxable money paid INTO Super as a personal
@@ -2884,6 +3009,7 @@ function calcPhase(p){
     const _lta=(xo,xs)=>_lumpIncrementalTax({
       // R19-1: spouseBase — a married couple abroad is taxed person by person; the draw stacks on YOUR share.
       gross,ukBase:ukBase_ann,spouseBase:_spCa||_spAu||_spUk||0,extraOrdinary:xo,extraGain:_lumpGain,stateExtra:xs,stateRate:p.stateTaxRate||0,
+      extraSpouse:_perPerson?_lumpOrdSp:0, // Spouse IRA: stacks on the spouse's share
       isCanadian,isAustralian,isUkRes,subjectUS,ded,
       brk10:adjBrk10Eff,brk12:adjBrk12Eff,brk22:adjBrk22Eff,brk24:adjBrk24Eff,brk32:adjBrk32Eff,brk35:adjBrk35Eff,
       ukPA:Math.round((p.ukPersonalAllowance||D_USD.ukPersonalAllowance)*inflMult),ukBasicCeil:Math.round((p.ukBasicCeil||63542)*inflMult),
@@ -2912,8 +3038,12 @@ function calcPhase(p){
     // of 55 or the disability exception, and gated like the regular penalty (US tax only). It was taxed as income alone: a $60,000
     // roof at 50 from the 401k skipped a $6,000 penalty. Inside lumpTax, so the gross-up and the funded check include it.
     // SSDI plans run on the default mode and are exempt (disability, §72(t)(2)(A)(iii)), as their regular draw is.
-    if(subjectUS&&!isCanadian&&!isAustralian&&!p.ssdiMode&&(p.phaseKey==='p0'||p.phaseKey==='p0b')&&_lumpOrd>0
-       &&((p.earlyAccessMode||'locked')==='penalty'||(p.earlyAccessMode||'locked')==='locked')){lumpPen=0.10*_lumpOrd;lumpTax+=lumpPen;}
+    if(subjectUS&&!isCanadian&&!isAustralian&&!p.ssdiMode&&(p.phaseKey==='p0'||p.phaseKey==='p0b')&&_lumpOrdMe>0
+       &&((p.earlyAccessMode||'locked')==='penalty'||(p.earlyAccessMode||'locked')==='locked')){lumpPen=0.10*_lumpOrdMe;lumpTax+=lumpPen;_lumpPenMe=true;}
+    // Spouse IRA: the spouse's account before THEIR 59½ (at the event, on their age line) — penalty or locked (named), as yours.
+    {const _sm=p.spEarlyAccessMode||'locked';
+     if(subjectUS&&!isCanadian&&!isAustralian&&_lumpOrdSp>0&&(p.phaseStartAge-(p.spouseAgeDelta||0))<59.5-1e-9&&(_sm==='penalty'||_sm==='locked'))
+       {const x=0.10*_lumpOrdSp;lumpPen+=x;lumpTax+=x;_lumpPenSp=true;}}
     // Sweep R38-1 (v555): the 3.8% Net Investment Income Tax in the event's year. A gain realised to pay an expense is net investment
     // income, and any one-time taxable income raises the MAGI that NIIT is measured on; the spike's tax had no NIIT, so a $300,000
     // house deposit at 61–67 (a $181,460 gain) left out $2,868 (r38probe P1: 232 of 691 gain-funded expenses > $500). That year's NIIT
@@ -3008,12 +3138,13 @@ function calcPhase(p){
         formula:'the taxable amount'+(p.stateSSExempt===false&&_ssXa-_ssXo>0.5?' (and the Social Security it makes taxable — your state taxes it)':'')+' × your state rate, once, spread over this phase'});}
   }
   if(lumpTax>0){
-    const taxableOf=d=>((d.drawn&&d.drawn.k401)||0)+(d.gain||0);
+    const taxableOf=d=>((d.drawn&&d.drawn.k401)||0)+((d.drawn&&d.drawn.k401sp)||0)+(d.gain||0);
+    const penOf=d=>(_lumpPenMe?((d.drawn&&d.drawn.k401)||0):0)+(_lumpPenSp?((d.drawn&&d.drawn.k401sp)||0):0); // Spouse IRA
     const totTaxable=lumpDetail.reduce((a,d)=>a+(d.dir==='out'?taxableOf(d):0),0);
-    const totK=lumpDetail.reduce((a,d)=>a+(d.dir==='out'?((d.drawn&&d.drawn.k401)||0):0),0); // R24-3: the penalty follows the 401k money
+    const totK=lumpDetail.reduce((a,d)=>a+(d.dir==='out'?penOf(d):0),0); // R24-3: the penalty follows the 401k money
     lumpDetail.forEach(d=>{
       if(d.dir!=='out')return;
-      d.pen=totK>0?lumpPen*(((d.drawn&&d.drawn.k401)||0)/totK):0;
+      d.pen=totK>0?lumpPen*(penOf(d)/totK):0;
       d.niit=totTaxable>0?lumpNiit*(taxableOf(d)/totTaxable):0; // R38-1: its share of the year's extra NIIT (inside d.tax)
       d.tax=(totTaxable>0?(lumpTax-lumpPen)*(taxableOf(d)/totTaxable):0)+d.pen;
       // What actually reaches the expense. A grossed-up event lands on its full sticker price; an
@@ -3142,17 +3273,32 @@ function calcPhase(p){
   // an additional tax on top of it, so a UK-resident US citizen pays it in full. Gated like the
   // federal-tax path itself — Canadian/Australian residence modes replace US tax wholesale, so a
   // US penalty inside them would not be coherent.
+  // Spouse IRA: the base is YOUR draw only. The pre-59½ phase is on your age line; the spouse's own account follows the
+  // spouse's age (spEarlyAccessMode), not this phase.
   let earlyPen_a=0;
   const _isPre595=(p.phaseKey==='p0'||p.phaseKey==='p0b');
-  if(subjectUS&&!isCanadian&&!isAustralian&&_isPre595&&p.earlyAccessMode==='penalty'&&w_ann>0){
-    earlyPen_a=0.10*w_ann;
+  const wMe_ann=aW401kMe*12;
+  if(subjectUS&&!isCanadian&&!isAustralian&&_isPre595&&p.earlyAccessMode==='penalty'&&wMe_ann>0){
+    earlyPen_a=0.10*wMe_ann;
     const g=_trGroup(T,'earlypen','Early-withdrawal penalty (before 59½)','tg-earlypen','earlyWithdrawalPenalty');
-    _trRow(g,'401k withdrawn before 59½',w_ann,'usd/yr',{kind:'in',
-      note:(p.w401k||0)*12>w_ann+0.5?'This is the ACHIEVABLE draw — the account could not fund the full amount you configured, and the penalty follows what actually came out.':null});
-    _trRow(g,'= IRS penalty at 10%',earlyPen_a,'usd/yr',{kind:'total',base:w_ann,
+    _trRow(g,'401k withdrawn before 59½',wMe_ann,'usd/yr',{kind:'in',
+      note:(p.w401k||0)*12>wMe_ann+0.5?'This is the ACHIEVABLE draw — the account could not fund the full amount you configured, and the penalty follows what actually came out.':null});
+    _trRow(g,'= IRS penalty at 10%',earlyPen_a,'usd/yr',{kind:'total',base:wMe_ann,
       formula:'10% × 401k withdrawn before 59½',
       note:'Charged on top of ordinary income tax, and not reduced by the Foreign Tax Credit.'});
     tax_a+=earlyPen_a; usTaxBeforeFTC+=earlyPen_a; tax_mo=tax_a/12;
+  }
+  // Spouse IRA (Engine B): the 10% on what the spouse drew from their own account before THEIR 59½ ('penalty' only; 'locked'
+  // paid nothing then, 'rule55' / 'disability' are exceptions). Gated like yours. Added into earlyPen_a so every card names both.
+  let earlyPenSp_a=0;
+  if(subjectUS&&!isCanadian&&!isAustralian&&(p.spEarlyAccessMode||'locked')==='penalty'&&(sim.wSpPre595Ann||0)>0){
+    earlyPenSp_a=0.10*sim.wSpPre595Ann;
+    const g=_trGroup(T,'earlypensp','Early-withdrawal penalty on your spouse’s account (before their 59½)','tg-earlypen','earlyWithdrawalPenalty');
+    _trRow(g,'Your spouse’s 401k / IRA withdrawn before they are 59½',sim.wSpPre595Ann,'usd/yr',{kind:'in',
+      note:'The 10% follows the account owner’s age, so this counts only the months before your spouse reaches 59½.'});
+    _trRow(g,'= IRS penalty at 10%',earlyPenSp_a,'usd/yr',{kind:'total',base:sim.wSpPre595Ann,formula:'10% × their 401k / IRA withdrawn before 59½',
+      note:'Charged on top of ordinary income tax, and not reduced by the Foreign Tax Credit.'});
+    tax_a+=earlyPenSp_a; usTaxBeforeFTC+=earlyPenSp_a; tax_mo=tax_a/12; earlyPen_a+=earlyPenSp_a;
   }
   let health_mo,acaVal=null,acaCliffYrs=null,acaYrs=null;
   // v13: share of this phase spent on Medicare (1 = all, 0 = none, between = it starts mid-phase).
@@ -3311,14 +3457,19 @@ function calcPhase(p){
   const rmdStartAge=(p.rmdStartAge||73)+_rmdSh;
   const phaseEndAge=p.phaseStartAge+(p.months/12);
   const rmdAge=Math.max(p.phaseStartAge,rmdStartAge);
-  const rmdDivisor=rmdDivisorFor(rmdAge-_rmdSh); // IRS Uniform Lifetime Table lookup (was a linear approximation)
+  // Engine C (Spouse IRA): the Joint Life table when your spouse is more than 10 years younger (a married plan — each spouse the
+  // other's sole beneficiary; jointLifeRmd lets a user turn it off). Their age = yours − spouseAgeDelta. The survivor run is single.
+  const _jl=mfj&&!p.survivorRun&&p.jointLifeRmd!==false,_dlt=p.spouseAgeDelta||0;
+  const _yourDiv=a=>rmdDivisorOwner(a,_jl?a-_dlt:null,_jl);
+  const rmdDivisor=_yourDiv(rmdAge-_rmdSh); // IRS Uniform Lifetime Table lookup (was a linear approximation); Joint Life when it applies
+  const _rmdJoint=_jl&&Math.floor(rmdAge-_rmdSh)-Math.floor(rmdAge-_rmdSh-_dlt)>10;
   // Sweep R18-5 (v452): the estimate is taken on the balance AT the RMD age. It used the phase's opening balance with the
   // RMD-age divisor, which overstates a phase that starts before the RMD age (a 73–90 phase with RMDs at 75: $1,866/mo
   // against about $1,732, and a "shortfall" the plan did not have). Unchanged for a phase starting at or after it.
   const _rmdBal=(rmdStartAge>p.phaseStartAge+1e-9&&sim.b401kAtCap!=null)?sim.b401kAtCap:p.b401k;
   const rmdEst=_rmdBal>0&&phaseEndAge>rmdStartAge?(_rmdBal/rmdDivisor/12):0;
   // Compare against the ACHIEVABLE draw: if the 401k can't fund the RMD, the shortfall is real, not less.
-  const _rmdShort1=rmdEst>0&&aW401k<rmdEst?rmdEst-aW401k:0;
+  const _rmdShort1=rmdEst>0&&aW401kMe<rmdEst?rmdEst-aW401kMe:0; // Spouse IRA: YOUR draw against YOUR minimum
   // Sweep R31-1 (v513): every RMD year, from the plan's own year rows — the 401k balance entering each year ÷ that age's divisor,
   // against the 401k money actually drawn that year. The estimate above is the FIRST RMD year only, and a level draw that clears it
   // falls short later: the divisor falls every year (26.5 at 73, 12.2 at 90) and a growing balance raises the minimum further ($1M
@@ -3326,12 +3477,12 @@ function calcPhase(p){
   // any year of the phase (never less than the first-year one); rmdShortFrom is the first age short, rmdShortAge the largest's age,
   // rmdShortReq / rmdShortDraw the minimum and the draw that year (monthly). A warning only — the plan does not take the RMD.
   let _rmdYrMax=0,rmdShortFrom=_rmdShort1>0?rmdAge:null,rmdShortAge=_rmdShort1>0?rmdAge:null,
-      rmdShortReq=_rmdShort1>0?rmdEst:0,rmdShortDraw=_rmdShort1>0?aW401k:0;
+      rmdShortReq=_rmdShort1>0?rmdEst:0,rmdShortDraw=_rmdShort1>0?aW401kMe:0;
   if(phaseEndAge>rmdStartAge){const _yr=sim.yearRows||[];
     _yr.forEach((y,i)=>{
       if(!(y.months>0)||y.ageStart<rmdStartAge-1e-9)return;
       const bal=i?(((_yr[i-1]||{}).end||{}).b401k||0):(p.b401k||0);if(!(bal>0))return;
-      const req=bal/rmdDivisorFor(y.ageStart-_rmdSh)/12,drawn=(y.w401k||0)/y.months,sh=req-drawn;
+      const req=bal/_yourDiv(y.ageStart-_rmdSh)/12,drawn=(y.w401k||0)/y.months,sh=req-drawn;
       if(sh>0.5){
         if(rmdShortFrom==null||y.ageStart<rmdShortFrom)rmdShortFrom=y.ageStart;
         if(sh>_rmdYrMax&&sh>_rmdShort1){_rmdYrMax=sh;rmdShortAge=y.ageStart;rmdShortReq=req;rmdShortDraw=drawn;}
@@ -3345,16 +3496,46 @@ function calcPhase(p){
     else _trRow(g,'401k balance entering this phase',p.b401k,'usd',{kind:'in'});
     _trRow(g,'RMD start age',rmdStartAge-_rmdSh,'age',{kind:'threshold',note:p.rmdAuto?'From the birth year (SECURE 2.0): 73 if born 1951–1959, 75 if born 1960 or later.':undefined});
     _trRow(g,'Age used for the divisor',rmdAge-_rmdSh,'age',{});
-    _trRow(g,'IRS Uniform Lifetime Table divisor',rmdDivisor,'num',{kind:'rate',
+    _trRow(g,_rmdJoint?'IRS Joint Life and Last Survivor table divisor (your spouse is more than 10 years younger)':'IRS Uniform Lifetime Table divisor',rmdDivisor,'num',{kind:'rate',
       formula:'IRS Publication 590-B distribution period for that age'});
     _trRow(g,'= required minimum distribution (first RMD year)',rmdEst,'usd/mo',{kind:'total',formula:'balance ÷ divisor ÷ 12'});
-    _trRow(g,'Your achievable 401k draw',aW401k,'usd/mo',{});
+    _trRow(g,'Your achievable 401k draw',aW401kMe,'usd/mo',{});
     if(rmdShortfall>0)_trRow(g,'Shortfall below the minimum',rmdShortfall,'usd/mo',{kind:'flag',
       note:'Taking less than the RMD can incur an IRS penalty. This compares against the ACHIEVABLE draw, so the shortfall is real.'});
     // R31-1: the later years, each on its own balance and divisor.
     if(_rmdYrMax>0)_trRow(g,'Largest shortfall in a later year (age '+Math.floor(rmdShortAge-_rmdSh)+')',_rmdYrMax,'usd/mo',{kind:'flag',
       formula:'that year: 401k balance entering it ÷ the divisor for that age ÷ 12, minus the 401k money drawn that year',
       note:'From age '+Math.floor(rmdShortFrom-_rmdSh)+' the required minimum is above your 401k draw. It rises every year as the IRS divisor falls, so a level withdrawal that clears the first year can fall short later.'});
+  }
+  // Spouse IRA: the SPOUSE's own RMD — the IRS works it out on their account alone, from their RMD age (their birth year), at
+  // the divisor for their age, and only their own withdrawals satisfy it. Year by year from the plan's own rows (as R31-1 does
+  // for yours), on the spouse's age line (your age − spouseAgeDelta). A year counts from the one in which they reach the RMD
+  // age. Warn-only, like yours: the plan never takes an RMD for you. rmdEstSp = the first RMD year's minimum in this phase.
+  const spRmdStartAge=p.spRmdStartAge||73,_spDel=p.spouseAgeDelta||0;
+  let rmdEstSp=0,rmdShortfallSp=0,rmdShortFromSp=null,rmdShortAgeSp=null,rmdShortReqSp=0,rmdShortDrawSp=0,_rmdSpAge0=null,_rmdSpBal0=0,_rmdSpDiv0=0;
+  if((p.b401kSp||0)>0||(sim.b401kSp||0)>0){const _yr=sim.yearRows||[];
+    _yr.forEach((y,i)=>{
+      if(!(y.months>0))return;
+      const spAge=y.ageStart-_spDel;if(spAge+y.months/12<=spRmdStartAge+1e-9)return; // not yet their RMD year
+      const bal=i?(((_yr[i-1]||{}).end||{}).b401kSp||0):(p.b401kSp||0);if(!(bal>0))return;
+      const dAge=Math.max(spRmdStartAge,spAge),div=rmdDivisorOwner(dAge,_jl?dAge+_spDel:null,_jl),req=bal/div/12,drawn=(y.w401kSp||0)/y.months,sh=req-drawn; // Engine C: Joint Life when YOU are 10+ years younger
+      if(_rmdSpAge0==null){_rmdSpAge0=dAge;_rmdSpBal0=bal;_rmdSpDiv0=div;rmdEstSp=req;}
+      if(sh>0.5){if(rmdShortFromSp==null)rmdShortFromSp=dAge;if(sh>rmdShortfallSp){rmdShortfallSp=sh;rmdShortAgeSp=dAge;rmdShortReqSp=req;rmdShortDrawSp=drawn;}}
+    });
+  }
+  if(rmdEstSp>0){// TRACE: the spouse's own RMD
+    const g=_trGroup(T,'rmdsp','How your spouse’s Required Minimum Distribution is estimated','tg-rmd','rmd');
+    _trRow(g,'Your spouse’s 401k / IRA balance entering their first RMD year here',_rmdSpBal0,'usd',{kind:'in'});
+    _trRow(g,'Their RMD start age',spRmdStartAge,'age',{kind:'threshold',
+      note:p.spRmdAuto?'From their birth year (SECURE 2.0): 73 if born 1951–1959, 75 if born 1960 or later.':undefined});
+    _trRow(g,'Their age used for the divisor',Math.floor(_rmdSpAge0),'age',{});
+    _trRow(g,(_jl&&Math.floor(_rmdSpAge0)-Math.floor(_rmdSpAge0+_spDel)>10)?'IRS Joint Life and Last Survivor table divisor (you are more than 10 years younger)':'IRS Uniform Lifetime Table divisor',_rmdSpDiv0,'num',{kind:'rate',formula:'IRS Publication 590-B distribution period for their age'});
+    _trRow(g,'= their required minimum distribution (first RMD year)',rmdEstSp,'usd/mo',{kind:'total',formula:'balance ÷ divisor ÷ 12'});
+    _trRow(g,'Their achievable draw from their own account',aW401kSp,'usd/mo',{
+      note:'Only withdrawals from their own account count toward their RMD — yours cannot satisfy it.'});
+    if(rmdShortfallSp>0)_trRow(g,'Largest shortfall below their minimum (their age '+Math.floor(rmdShortAgeSp)+')',rmdShortfallSp,'usd/mo',{kind:'flag',
+      formula:'that year: their balance entering it ÷ the divisor for their age ÷ 12, minus what they drew that year',
+      note:'From their age '+Math.floor(rmdShortFromSp)+' the required minimum is above what they draw from their own account.'});
   }
   const rental_mo=rentalAnn/12;
   // Total monthly cash flow — all income streams
@@ -3378,7 +3559,8 @@ function calcPhase(p){
     const _d=sim.depletedAt||{};
     if(p.slotFromFirstHalf)_trRow(g,'Withdrawals for this part of the phase',0,'flagv',{kind:'flag',
       note:'You have not set this part separately, so it uses the amounts from the first part of the phase.'});
-    _wd('401k',p.w401k||0,aW401k,_d.b401k);
+    _wd('401k',p.w401k||0,aW401kMe,_d.b401k);
+    _wd('Your spouse’s 401k / IRA',p.w401kSp||0,aW401kSp,_d.b401kSp); // Spouse IRA
     _wd('Cash',p.wCash||0,aWCash,_d.cash);
     _wd('Brokerage',wEquity_mo,aWEquity_mo,_d.equity);
     _wd('Roth',wRoth_mo,aWRoth_mo,_d.roth);
@@ -3478,12 +3660,12 @@ function calcPhase(p){
    }
   }
   {const tr=sim.tr||{},pre=tr.pre||{},gr=tr.growth||{},M=p.months||0;
-   const open=(pre.b401k||0)+(pre.bCash||0)+(pre.bEquity||0)+(pre.bRoth||0)+(pre.bSuper||0);
-   const LK=['cash','equity','k401','roth','super'];
+   const open=(pre.b401k||0)+(pre.b401kSp||0)+(pre.bCash||0)+(pre.bEquity||0)+(pre.bRoth||0)+(pre.bSuper||0); // Spouse IRA: + theirs
+   const LK=['cash','equity','k401','k401sp','roth','super'];
    const added=LK.reduce((t,k)=>t+((sim.lumpAdded||{})[k]||0),0),drawnL=LK.reduce((t,k)=>t+((sim.lumpDrawn||{})[k]||0),0);
-   const growth=(gr.k401||0)+(gr.cash||0)+(gr.equity||0)+(gr.roth||0)+(gr.super||0);
+   const growth=(gr.k401||0)+(gr.k401sp||0)+(gr.cash||0)+(gr.equity||0)+(gr.roth||0)+(gr.super||0);
    const wdr=(aW401k+aWCash+aWEquity_mo+aWRoth_mo+aWSuper_mo)*M;
-   const close=(sim.b401k||0)+(sim.bCash||0)+(sim.bEquity||0)+(sim.bRoth||0)+(sim.bSuper||0);
+   const close=(sim.b401k||0)+(sim.b401kSp||0)+(sim.bCash||0)+(sim.bEquity||0)+(sim.bRoth||0)+(sim.bSuper||0);
    if(open>0.5||close>0.5){
      const g=_trGroup(T,'growth','How your accounts grow in this phase',null,null);
      _trRow(g,'Balances entering this phase (all accounts)',open,'usd',{kind:'in'});
@@ -3493,7 +3675,7 @@ function calcPhase(p){
        formula:'each month: balance × ((1 + annual return) ^ (1/12) − 1), which compounds to exactly the annual return over a year'});
      _trRow(g,'− your withdrawals',wdr,'usd',{kind:'minus',skipZero:true,formula:'what the accounts actually paid (see the withdrawals group)'});
      _trRow(g,'= balances leaving this phase',close,'usd',{kind:'total'});
-     const acc=[['401k',gr.k401,p.r401k],['Cash',gr.cash,p.rCash],['Brokerage',gr.equity,p.rEquity],['Roth',gr.roth,p.rRoth],['Super',gr.super,p.rSuper]];
+     const acc=[['401k',gr.k401,p.r401k],['Your spouse’s 401k / IRA',gr.k401sp,p.r401k],['Cash',gr.cash,p.rCash],['Brokerage',gr.equity,p.rEquity],['Roth',gr.roth,p.rRoth],['Super',gr.super,p.rSuper]];
      acc.forEach(([l,v,r])=>{if(Math.abs(v||0)>0.5)_trRow(g,l+' growth at '+(+r||0).toFixed(2)+'% a year',v,'usd',{kind:'sub'});});
      if(rothConvAnn>0&&sim.convActualAnn>0)_trRow(g,'Roth conversions moved from the 401k to the Roth',sim.convActualAnn*M/12,'usd',{kind:'flag',
        note:'A transfer between your own accounts: it changes neither total above.'});
@@ -3518,12 +3700,13 @@ function calcPhase(p){
   const acaCsrEligible=!foreign&&!isUkRes&&!isCanadian&&!isAustralian&&subjectUS&&medFrac<1&&magi>adjFpl100&&magi<=adjFpl250;
   return{
     trace:_trFinish(T), // "under the hood" working — see _trNew for the shape and rules
-    end:{b401k:sim.b401k,bcash:sim.bCash,bEquity:sim.bEquity,bRoth:sim.bRoth,bSuper:sim.bSuper,costBasis:sim.costBasis},
+    end:{b401k:sim.b401k,b401kSp:sim.b401kSp||0,bcash:sim.bCash,bEquity:sim.bEquity,bRoth:sim.bRoth,bSuper:sim.bSuper,costBasis:sim.costBasis},
     ti,tax_a,usTaxBeforeFTC,tax_mo,ukTax_a,ukTax_mo,ftc_a,ftc_mo,cadTax_a,ausTax_a,niit_a,stateTax_a,stateTax_mo,isUkRes,isCanadian,isAustralian,
     taxBands, // R24-5: {cc,label,you,spouse,note,steps:[[threshold,rate above]]} for a UK / Canadian / Australian resident, else null
     // v15: the §72(t) penalty is INSIDE tax_a already; carried separately so the phase card and
     // the PDF can name it instead of leaving an unexplained bulge in "Federal tax".
     earlyPen_a,earlyPen_mo:earlyPen_a/12,earlyAccessMode:p.earlyAccessMode||'locked',
+    earlyPenSp_a,spEarlyAccessMode:p.spEarlyAccessMode||'locked',spPresMo:sim.spPresMo||0, // Spouse IRA: inside earlyPen_a
     magi,irmaaMagi,taxExemptInt:taxExemptInt_ann,ssTotal_a:totalSS_ann,netInv_a:Math.max(0,taxableEquity_ann+rentalIncome_ann),aca:acaVal,acaCliffYrs,acaYrs,health_mo,total_mo,net_mo,net_real,
     sp,hasMedicare:p.hasMedicare,medicareFrac:medFrac,medicareUnits:medUnits,medicareHeads:medHeads,spouseMedicareFrac:p.spouseMedicareFrac||0,gross,ded,lumpCash:p.lumpCash,lumpOut:p.lumpOut||0,lumpUnfunded:sim.lumpUnfunded||0,lumpItems:p.lumpItems,
     // Per-account sourcing outcome, so renderers can say which pot actually paid for each event, plus
@@ -3546,15 +3729,17 @@ function calcPhase(p){
     // wSet/wActual/depletedAt let the phase cards show "set → actual" without recomputing.
     wEquity_mo:aWEquity_mo,wRoth_mo:aWRoth_mo,wSuper_mo:aWSuper_mo,
     // R25-3: a Super draw set before 60 is not "unpaid" — it waits for the preservation age — so the set figure counts the months from 60.
-    wSet:{w401k:p.w401k||0,wCash:p.wCash||0,wEquity:wEquity_mo,wRoth:wRoth_mo,wSuper:(sim.superPresMo>0&&p.months>0)?wSuper_mo*Math.max(0,p.months-sim.superPresMo)/p.months:wSuper_mo,rothConvAnn},
-    wActual:{w401k:aW401k,wCash:aWCash,wEquity:aWEquity_mo,wRoth:aWRoth_mo,wSuper:aWSuper_mo,rothConvAnn:sim.convActualAnn},
+    wSet:{w401k:p.w401k||0,w401kSp:(sim.spPresMo>0&&p.months>0)?(p.w401kSp||0)*Math.max(0,p.months-sim.spPresMo)/p.months:(p.w401kSp||0),wCash:p.wCash||0,wEquity:wEquity_mo,wRoth:wRoth_mo,wSuper:(sim.superPresMo>0&&p.months>0)?wSuper_mo*Math.max(0,p.months-sim.superPresMo)/p.months:wSuper_mo,rothConvAnn},
+    wActual:{w401k:aW401kMe,w401kSp:aW401kSp,wCash:aWCash,wEquity:aWEquity_mo,wRoth:aWRoth_mo,wSuper:aWSuper_mo,rothConvAnn:sim.convActualAnn},
     depletedAt:sim.depletedAt,superPresMo:sim.superPresMo||0,
     // Per-12-month slices of this phase — balances, withdrawals and COLA'd streams only. Carries NO
     // tax figure by design; tax is a phase-level quantity (see simPhase's yearRows comment).
     yearRows:sim.yearRows||[],
-    rothConvAnn,taxableEquity_ann,partTime_mo,partTimeAnnual:p.partTimeAnnual||0,
+    rothConvAnn,convSpAnn:sim.convSpAnn||0,taxableEquity_ann,partTime_mo,partTimeAnnual:p.partTimeAnnual||0, // Spouse IRA: convSpAnn = the part converted from the spouse's account
     acaSubsidyEligible,acaCsrEligible,irmaaOver,adjIrmaa:adjIrmaaEff,adjIrmaaSurch,adjIrmaaTiers,adjIrmaaManual,irmaaRelief:(p.irmaaRelief||'lookback'),adjStatePensionCap,foreign,mfj,subjectUS,
     rmdEst,rmdShortfall,rmdShortFrom,rmdShortAge,rmdShortReq,rmdShortDraw,rentalAnn,rental_mo, // R31-1
+    // Spouse IRA: the spouse's own RMD, on their age line (ages here are THEIRS), and their start age.
+    rmdEstSp,rmdShortfallSp,rmdShortFromSp,rmdShortAgeSp,rmdShortReqSp,rmdShortDrawSp,spRmdStartAge,
     usPension_mo:sim.avgUsPen,usPension_ann,usPensionTaxable, // v9: US pension/disability
     usPension2_mo:sim.avgUsPen2,usPension2_ann,usPension2Taxable, // v9: second US pension/disability
 
@@ -3681,6 +3866,7 @@ function _calcAllPhasesUncached(s,p5End,lumpsArr){
   let _retYrCarry=null; // v524: the part of the retirement year's extra cost that falls in the second phase
   // Sweep R13-4 (v439): Super belongs to an A$ plan only (see _superBal).
   let cur401=s.bal401k,curCash=s.balCash,curEquity=s.balEquity||0,curRoth=s.balRoth||0,curSuper=_superBal(s);
+  let cur401Sp=_k401SpBal(s); // Spouse IRA: a married plan only
   // Sweep R13-2 (v439): `_costBasis` — a survivor / couple-at-death re-run starts from the couple's balances at the
   // death AND their cost basis then. It was reset to the pre-plan gain %, forgetting the gain built up since, which
   // understated the survivor's tax on every brokerage sale (average $194/mo across 1,500 random couples).
@@ -3715,6 +3901,11 @@ function _calcAllPhasesUncached(s,p5End,lumpsArr){
       b401k:cur401,bCash:curCash,bEquity:curEquity,bRoth:curRoth,bSuper:curSuper,
       equityCostBasis:curCostBasis,
       months:pc.months,w401k:pk.w401k,wCash:pk.wcash,
+      // Spouse IRA: their balance, their withdrawal box (a married plan only), whose account converts, their RMD start age.
+      b401kSp:cur401Sp,w401kSp:mfj&&!s._survivorRun?Math.max(0,+pk.w401kSp||0):0,rothConvFrom:mfj&&!s._survivorRun?(s.rothConvFrom||'mine'):'mine',
+      spRmdStartAge:_spRmdStartAgeOf(s),spRmdAuto:!(typeof s.spRmdStartAge==='number'&&s.spRmdStartAge>0),
+      spEarlyAccessMode:s.spouseSsdiMode?'disability':(s.spEarlyAccessMode||'locked'), // Engine B: their 59½ (SSDI: the disability exception)
+      jointLifeRmd:s.jointLifeRmd!==false, // Engine C: the Joint Life table for a spouse more than 10 years younger
       wEquity:pk.wEquity||0,wRoth:pk.wRoth||0,wSuper:(activeCurrency==='AUD')?(pk.wSuper||0):0, // R13-4
       rothConversionAnn:pk.rothConversion||0,
       rentalAnn:pk.rentalAnn||0,rentalTaxable:s.rentalTaxable!==false,
@@ -4034,10 +4225,11 @@ function _calcAllPhasesUncached(s,p5End,lumpsArr){
        // Gated at render time by notInPlan* so buckets the plan never used don't show as "depleted".
        cashDepleted: r.end.bcash <= 0,
        k401Depleted: r.end.b401k <= 0,
+       k401SpDepleted: (r.end.b401kSp||0) <= 0, // Spouse IRA
        equityDepleted: (r.end.bEquity||0) <= 0,
        rothDepleted: (r.end.bRoth||0) <= 0,
        superDepleted: (r.end.bSuper||0) <= 0});
-    cur401=r.end.b401k; curCash=r.end.bcash; curEquity=r.end.bEquity||0;
+    cur401=r.end.b401k; cur401Sp=r.end.b401kSp||0; curCash=r.end.bcash; curEquity=r.end.bEquity||0;
     curRoth=r.end.bRoth||0; curSuper=r.end.bSuper||0; curCostBasis=r.end.costBasis||0;
     // R24-2 (v491): Under the hood — the months a Replan carried in (first phase only).
     if(i===0&&s._etWYou==null&&((+s.etWithheldYou||0)>0||(+s.etWithheldSp||0)>0)&&r.trace){
@@ -4458,7 +4650,9 @@ function calcSurvivorPhases(){
     // Keep the age gap: the late spouse's benefit still starts on THEIR age line.
     if(S.spouseCurrentAge>0)sv.spouseCurrentAge=S.spouseCurrentAge+(deathAge-planStart);
   }
-  sv.bal401k=deathBals.b401k;sv.balCash=deathBals.bCash;sv.balEquity=deathBals.bEquity;
+  // Spouse IRA: the survivor takes the late spouse's 401k / IRA as their own (a spousal rollover) — both accounts are now one,
+  // drawn by the survivor, its RMD on the survivor's age (ownAgeShift) and the Uniform Lifetime Table (single from here).
+  sv.bal401k=(deathBals.b401k||0)+(deathBals.b401kSp||0);sv.bal401kSp=0;sv.balCash=deathBals.bCash;sv.balEquity=deathBals.bEquity;
   sv.balRoth=deathBals.bRoth;sv.superBal=deathBals.bSuper;
   sv.filingStatus='single';
   sv._inflBaseAge=planStart; // R12-2: the inflation clock does not restart at the death
@@ -4565,7 +4759,7 @@ function calcSurvivorPhases(){
     cp.rmdStartAge=_rmdStartAgeOf(S);  // R18-5: as sv
     cp.birthYear=sv.birthYear;cp._etWYou=sv._etWYou;cp._etWSp=sv._etWSp; // R19-2
     if(S.spouseCurrentAge>0)cp.spouseCurrentAge=S.spouseCurrentAge+(deathAge-planStart);
-    cp.bal401k=deathBals.b401k;cp.balCash=deathBals.bCash;cp.balEquity=deathBals.bEquity;
+    cp.bal401k=deathBals.b401k;cp.bal401kSp=deathBals.b401kSp||0;cp.balCash=deathBals.bCash;cp.balEquity=deathBals.bEquity; // Spouse IRA: still a couple
     cp.balRoth=deathBals.bRoth;cp.superBal=deathBals.bSuper;
     const couple=_calcAllPhasesUncached(cp,p5EndAge,lumpsAfter);
     survivor._coupleAtDeath=couple.find(p=>p.phaseKey===survivor[0].phaseKey)||couple[0]||null;
@@ -4602,7 +4796,9 @@ function calcSurvivorPhases(){
    if(meDie&&gap)_trRow(g,'Your spouse’s age then',survivor._survivorAge,'age',{});
    let _bf=false;const _b=(l,v)=>{if(!(Math.abs(v||0)>=0.005))return; // the formula once, on the first balance shown
      _trRow(g,l+' at the first death',v,'usd',{kind:'sub',formula:_bf?undefined:'your plan run to that age with both of you alive'});_bf=true;};
-   _b('401k',deathBals.b401k);_b('Cash',deathBals.bCash);_b('Brokerage',deathBals.bEquity);_b('Roth',deathBals.bRoth);_b('Super',deathBals.bSuper);
+   _b('401k',deathBals.b401k);_b('Your spouse’s 401k / IRA',deathBals.b401kSp);_b('Cash',deathBals.bCash);_b('Brokerage',deathBals.bEquity);_b('Roth',deathBals.bRoth);_b('Super',deathBals.bSuper);
+   if((deathBals.b401kSp||0)>=0.005)_trRow(g,'The two 401k / IRA accounts become the survivor’s',(deathBals.b401k||0)+(deathBals.b401kSp||0),'usd',{kind:'sub', // Spouse IRA
+     note:'A surviving spouse can roll the late spouse’s account into their own. From here it is one account, its RMD on the survivor’s age.'});
    if((deathBals.bEquity||0)>0)_trRow(g,'Brokerage cost basis at the first death',deathBals.costBasis||0,'usd',{kind:'sub',
      note:'The couple’s basis then — the gain built up since the plan began.'});
    // R23-1: the step-up at the death.
@@ -4720,10 +4916,13 @@ function _usHealthExcluded(s){
 // plan (R12-3). Everything that starts from the plan's Super balance reads it here. Outside A$ the Australia card that
 // holds it is hidden, so it used to be drawn tax-free, grown and counted where it could not be seen or changed.
 function _superBal(s){return activeCurrency==='AUD'?((s&&s.superBal)||0):0;}
+// Spouse IRA: the spouse's own 401k / IRA belongs to a married plan only — read it through this, never s.bal401kSp, anywhere it
+// starts a projection or a total (the _superBal rule). A survivor run files single and carries both balances in bal401k.
+function _k401SpBal(s){return (s&&s.filingStatus==='mfj'&&!s._survivorRun)?Math.max(0,+s.bal401kSp||0):0;}
 function _balancesAtAge(s,p5End,lumpsArr,age){
   const curAge=s.currentAge&&s.currentAge>s.startAge?s.currentAge:0;
   // R13-2: the cost basis too, so a re-run from this age taxes sales on the gain built up by then.
-  const init={b401k:s.bal401k,bCash:s.balCash,bEquity:s.balEquity||0,bRoth:s.balRoth||0,bSuper:_superBal(s),
+  const init={b401k:s.bal401k,b401kSp:_k401SpBal(s),bCash:s.balCash,bEquity:s.balEquity||0,bRoth:s.balRoth||0,bSuper:_superBal(s),
     costBasis:(s._costBasis!=null)?s._costBasis:(s.balEquity||0)*(1-_numOr(s.equityGainPct,10)/100),
     etWYou:+s.etWithheldYou||0,etWSp:+s.etWithheldSp||0}; // R24-2: the earnings-test months withheld so far
   if(age<=(curAge||s.startAge)+1e-9)return init;
@@ -4739,7 +4938,7 @@ function _balancesAtAge(s,p5End,lumpsArr,age){
   }
   let last=null;
   _calcAllPhasesUncached(t,e,lumpsArr||[]).forEach(r=>{if(r.phaseEndAge<=age+1e-6)last=r;});
-  return last?{b401k:last.end.b401k,bCash:last.end.bcash,bEquity:last.end.bEquity||0,bRoth:last.end.bRoth||0,bSuper:last.end.bSuper||0,
+  return last?{b401k:last.end.b401k,b401kSp:last.end.b401kSp||0,bCash:last.end.bcash,bEquity:last.end.bEquity||0,bRoth:last.end.bRoth||0,bSuper:last.end.bSuper||0,
     costBasis:last.end.costBasis||0,etWYou:last.etWYouOut||0,etWSp:last.etWSpOut||0}:init;
 }
 // What each "Withdraw extra to cover the tax" expense actually takes out: the expense PLUS its tax, as the
@@ -4755,8 +4954,9 @@ function _balancesAtAge(s,p5End,lumpsArr,age){
 function _drawnAcctFlags(s){
   const K=['p0','p0b','p1','p1b','p2','p2b','p3','p3b','p4','p4b','p5','p5b'];
   const on=f=>K.some(k=>s&&s[k]&&(+s[k][f]||0)>0);
-  const d={b401k:on('w401k'),bcash:on('wcash'),bEquity:on('wEquity'),bRoth:on('wRoth'),bSuper:on('wSuper')};
-  d.any=d.b401k||d.bcash||d.bEquity||d.bRoth||d.bSuper;
+  const d={b401k:on('w401k'),bcash:on('wcash'),bEquity:on('wEquity'),bRoth:on('wRoth'),bSuper:on('wSuper'),
+    b401kSp:!!s&&s.filingStatus==='mfj'&&on('w401kSp')}; // Spouse IRA: a married plan only
+  d.any=d.b401k||d.bcash||d.bEquity||d.bRoth||d.bSuper||d.b401kSp;
   return d;
 }
 // Sweep R25-1 (v497, owner's choice B): which withdrawals the plan PAYS at its own assumed returns, account by account. The market
@@ -4765,7 +4965,8 @@ function _drawnAcctFlags(s){
 // first years kept a plan at 100% with a fifth of its withdrawals unpaid. A withdrawal the plan already leaves unpaid at its assumed
 // returns is the plan's own gap — Portfolio Survives' finding, named on each tool (_baseGapNote) — and is not counted again: counted,
 // it put the default plan's Monte Carlo at 0% for a $100/mo cash draw that outlasts the cash.
-const _PAID_KEYS=[['w401k','401k','b401k'],['wCash','cash','cash'],['wEquity','brokerage','equity'],['wRoth','Roth','roth'],['wSuper','Super','super']];
+const _PAID_KEYS=[['w401k','401k','b401k'],['wCash','cash','cash'],['wEquity','brokerage','equity'],['wRoth','Roth','roth'],['wSuper','Super','super'],
+  ['w401kSp','your spouse’s 401k / IRA','b401kSp']]; // Spouse IRA: [wSet/wActual key, label, depletedAt key]
 function _paidAtBase(phs){
   const set={},paid={},ok={};_PAID_KEYS.forEach(([k])=>{set[k]=0;paid[k]=0;});
   (phs||[]).forEach(p=>{const ws=p.wSet||{},wa=p.wActual||{},mo=p.months||0;_PAID_KEYS.forEach(([k])=>{set[k]+=(ws[k]||0)*mo;paid[k]+=(wa[k]||0)*mo;});});
@@ -4784,9 +4985,10 @@ function _unpaidOn(phs,ok,left){
   const amt=Math.max(0,set-paid);
   return {unpaid:set>0&&paid<set*0.995&&(left==null||amt>left),pct:set>0?(1-paid/set)*100:0,acct,age,amt,left};
 }
-function _drawnTotal(d,b401k,bcash,bEquity,bRoth,bSuper){
-  if(!d.any)return b401k+bcash+bEquity+bRoth+bSuper;
-  return (d.b401k?b401k:0)+(d.bcash?bcash:0)+(d.bEquity?bEquity:0)+(d.bRoth?bRoth:0)+(d.bSuper?bSuper:0);
+function _drawnTotal(d,b401k,bcash,bEquity,bRoth,bSuper,b401kSp){
+  b401kSp=b401kSp||0; // Spouse IRA (last, so a caller without it is unchanged)
+  if(!d.any)return b401k+bcash+bEquity+bRoth+bSuper+b401kSp;
+  return (d.b401k?b401k:0)+(d.bcash?bcash:0)+(d.bEquity?bEquity:0)+(d.bRoth?bRoth:0)+(d.bSuper?bSuper:0)+(d.b401kSp?b401kSp:0);
 }
 function _lumpDrawAmounts(s,p5End,lumpsArr){
   const out={};
@@ -4854,10 +5056,14 @@ function computeMonteCarlo(s,p5End,lumpsArr){
   const allRuns=[],drawnFinal=[];
   const _dr=_drawnAcctFlags(s); // sweep R6-1: solvency counts only the accounts the plan draws from
   const _supOn=activeCurrency==='AUD',unpaidRun=[]; // R25-3: Super is part of an A$ plan only; R25-1: runs that left withdrawals unpaid
+  const _spOn=s.filingStatus==='mfj'&&!s._survivorRun,_wSpOf=pk=>_spOn?Math.max(0,+pk.w401kSp||0):0; // Spouse IRA: a married plan only
+  const _spGap=_spouseGapOf(s),_spMode=s.spouseSsdiMode?'disability':(s.spEarlyAccessMode||'locked'); // Engine B: their 59½
+  const _wSpAt=(pk,age)=>(_spMode==='locked'&&age-_spGap<59.5-1e-9)?0:_wSpOf(pk); // a locked draw waits, and is not 'asked for'
   const _ok=_paidAtBase(_calcAllPhasesUncached(s,p5End,lumpsArr)); // R25-1 (B): the withdrawals the plan pays at its assumed returns
   for(let r=0;r<runs;r++){
     let b401k=s.bal401k,bCash=s.balCash,bEq=s.balEquity||0,bRoth=s.balRoth||0,bSup=_superBal(s); // R13-4
-    const runVals=[b401k+bCash+bEq+bRoth+bSup]; // value at start
+    let b401kSp=_k401SpBal(s); // Spouse IRA
+    const runVals=[b401k+b401kSp+bCash+bEq+bRoth+bSup]; // value at start
     // v8: track this run's realised inflation vs the expected path; wm scales withdrawals.
     let runInfl=1,planInfl=1,totalMonth=0,wSetRun=0,wPaidRun=0;
     // Fable sweep R80-2 (owner 2026-11-13: a new return every year): each account's return is drawn afresh every 12 months of the
@@ -4876,10 +5082,10 @@ function computeMonteCarlo(s,p5End,lumpsArr){
       const pk=_phaseSlot(s,pc); // R8-5
       const _lp=_mcLump(pc,pi);
       if(_lp){
-        let _bag={cash:bCash,equity:bEq,k401:b401k,roth:bRoth,super:bSup};
+        let _bag={cash:bCash,equity:bEq,k401:b401k,k401sp:b401kSp,roth:bRoth,super:bSup};
         _lp.in.forEach(l=>{_bag=applyLumpDeposit(_bag,l.amtUSD,_lumpSpec(l)).bal;});
-        _lp.out.forEach(l=>{_bag=applyLumpDraw(_bag,_guAmt[l.id]!=null?_guAmt[l.id]:l.amtUSD,_lumpSpecAt(l,_lp.pk,s.ssdiMode?'disability':s.earlyAccessMode,pc.startAge)).bal;}); // R24-3 (SSDI: the disability exception); R25-3: Super before 60
-        bCash=_bag.cash;bEq=_bag.equity;b401k=_bag.k401;bRoth=_bag.roth;bSup=_bag.super;
+        _lp.out.forEach(l=>{_bag=applyLumpDraw(_bag,_guAmt[l.id]!=null?_guAmt[l.id]:l.amtUSD,_lumpSpecAt(l,_lp.pk,s.ssdiMode?'disability':s.earlyAccessMode,pc.startAge,pc.startAge-_spGap,_spMode)).bal;}); // R24-3 (SSDI: the disability exception); R25-3: Super before 60
+        bCash=_bag.cash;bEq=_bag.equity;b401k=_bag.k401;b401kSp=_bag.k401sp;bRoth=_bag.roth;bSup=_bag.super;
       }
       for(let i=0;i<pc.months;i++){
         if(totalMonth%12===0)_drawYear(); // R80-2: this year's returns
@@ -4894,8 +5100,10 @@ function computeMonteCarlo(s,p5End,lumpsArr){
         // are a fixed nominal amount (not spending), so they are not scaled by wm. Ignoring them left the
         // converted money in the 401k, paying its full draw for years after the real plan had emptied it.
         const g401k=b401k*(1+m1),a401k=Math.min(pk.w401k*wm,Math.max(0,g401k));
-        const conv=Math.min((pk.rothConversion||0)/12,Math.max(0,g401k-a401k));
-        b401k=Math.max(0,g401k-a401k-conv);
+        // Spouse IRA: the spouse's account takes the same year's 401k return (one shared rate); _convSplit as simPhase.
+        const _wSpM=_wSpAt(pk,pc.startAge+i/12),g401kSp=b401kSp*(1+m1),a401kSp=Math.min(_wSpM*wm,Math.max(0,g401kSp));
+        const _cv=_convSplit((pk.rothConversion||0)/12,g401k-a401k,g401kSp-a401kSp,_spOn?s.rothConvFrom:'mine'),conv=_cv[0]+_cv[1];
+        b401k=Math.max(0,g401k-a401k-_cv[0]);b401kSp=Math.max(0,g401kSp-a401kSp-_cv[1]);
         // Sweep R25-1 (v497): each draw is what its account could pay (the balances come out as before), and the run keeps what the
         // plan ASKED for against what it PAID — Portfolio Survives' rule (_portfolioSurvival). A run was "solvent" while any drawn
         // account held money, so cash drawn only in the first years kept a plan at 100% with a fifth of its withdrawals unpaid.
@@ -4905,14 +5113,14 @@ function computeMonteCarlo(s,p5End,lumpsArr){
         const gE=bEq*(1+m3),aE=Math.min((pk.wEquity||0)*wm,Math.max(0,gE));bEq=Math.max(0,gE-aE);
         const gR=bRoth*(1+m4)+conv,aR=Math.min((pk.wRoth||0)*wm,Math.max(0,gR));bRoth=Math.max(0,gR-aR);
         const gS=bSup*(1+m5),aS=Math.min(wSu,Math.max(0,gS));bSup=Math.max(0,gS-aS);
-        if(_ok.w401k){wSetRun+=(pk.w401k||0)*wm;wPaidRun+=a401k;} if(_ok.wCash){wSetRun+=(pk.wcash||0)*wm;wPaidRun+=aC;}
+        if(_ok.w401k){wSetRun+=(pk.w401k||0)*wm;wPaidRun+=a401k;} if(_ok.w401kSp){wSetRun+=_wSpM*wm;wPaidRun+=a401kSp;} if(_ok.wCash){wSetRun+=(pk.wcash||0)*wm;wPaidRun+=aC;}
         if(_ok.wEquity){wSetRun+=(pk.wEquity||0)*wm;wPaidRun+=aE;} if(_ok.wRoth){wSetRun+=(pk.wRoth||0)*wm;wPaidRun+=aR;} if(_ok.wSuper){wSetRun+=wSu;wPaidRun+=aS;}
         totalMonth++;
       }
-      runVals.push(b401k+bCash+bEq+bRoth+bSup);
+      runVals.push(b401k+b401kSp+bCash+bEq+bRoth+bSup);
     });
     allRuns.push(runVals);
-    drawnFinal.push(_drawnTotal(_dr,b401k,bCash,bEq,bRoth,bSup));
+    drawnFinal.push(_drawnTotal(_dr,b401k,bCash,bEq,bRoth,bSup,b401kSp));
     // R25-1: the base-paid withdrawals this run left unpaid — more than 0.5% short AND more than the drawn accounts still hold (a shortfall
     // the rest of the household's drawn money covers is not a failure; see _unpaidOn).
     unpaidRun.push(wSetRun>0&&wPaidRun<wSetRun*0.995&&(wSetRun-wPaidRun)>drawnFinal[drawnFinal.length-1]);
