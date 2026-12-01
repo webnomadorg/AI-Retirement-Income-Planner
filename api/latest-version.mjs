@@ -30,7 +30,7 @@
 //   straight out of "marketplace assets/planner version 7 files/" and runs at the exact
 //   moment the ZIPs are refreshed — so the two cannot drift apart. Safe to hand-edit;
 //   keep the line shape (the script matches it by regex).
-const LATEST = { build: 665, released: '2026-11-30', headline: 'A separate 401k and IRA for each spouse, each with its own RMDs and age 59 and a half rule' }; /* __LATEST__ */
+const LATEST = { build: 670, released: '2026-11-30', headline: 'Updated for 2027: the tax brackets, Medicare premiums, IRMAA thresholds and ACA subsidy figures' }; /* __LATEST__ */
 
 const SITE = 'https://airetirementincomeplanner.com';
 

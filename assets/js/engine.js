@@ -209,7 +209,10 @@ function phaseHasAcaMonths(p){return medUnitsOf(p)<medHeadsOf(p);}
 // When the SHIPPED tax/healthcare defaults below were last refreshed against current law by
 // tools/refresh_defaults.py. Read by the Owner Console's Release tab, which nags when it goes stale.
 // It is about the FILE, not about any customer's plan — a customer's own refresh is S.ratesFetchedAt.
-const DEFAULTS_REFRESHED='2026-08-22';
+const DEFAULTS_REFRESHED='2026-11-30';
+// v669: the TAX YEAR the shipped figures are for — not the year they were refreshed in (refreshed Nov 2026, the figures are 2027's;
+// the headings read "(2026 USD)" off the refresh date). Move it with every annual refresh.
+const DEFAULTS_TAX_YEAR=2027; // v669: the US 2027 figures, read from the IRS, SSA, CMS and HHS documents themselves (Plans/Annual-Tax-Figure-Updates.md)
 const D_USD={
   // Free-text plan notes (Markdown-lite). Part of the plan: autosaved, exported in JSON,
   // carried into saved-plan slots, and optionally printed in the PDF report. See _notesMdToHtml.
@@ -227,7 +230,7 @@ const D_USD={
   // Sweep R12-1 (v434, owner): a new plan has NO UK State Pension. It defaulted to $1,000/mo from 67, paid in any
   // residence — pre-filled on desktop, and invisible on mobile outside the UK residence, so a US plan counted
   // $389k–$515k of pension it did not have. Saved plans keep their own value; the self-test pins the old 1000.
-  uss:1000,ukp:0,medicare:202.9,medicareD:40.79,
+  uss:1000,ukp:0,medicare:209.4,medicareD:41.33, // 2027 (v669): CMS Part B standard premium (fact sheet 17 Nov 2026); Part D national base beneficiary premium (CMS, 28 Jul 2026)
   // ── v8: expat/overseas healthcare cost /mo (USD). Used only when US healthcare is excluded
   //         (foreign PHP/THB, UK, Canada, Australia residence). Inflated per phase by healthcareInflation. ──
   expatHealthcare:0,
@@ -331,12 +334,12 @@ const D_USD={
   //         period). The planner WARNS ONLY — it does not model cessation, because it has no
   //         month-level earnings model and this is benefits administration, not income projection.
   //         2026 figures; refreshable via Fetch current rates like every other annual number. ──
-  ssdiBlind:false, sgaLimitMo:1690, sgaLimitBlindMo:2830,
+  ssdiBlind:false, sgaLimitMo:1770, sgaLimitBlindMo:2950, // 2027 (v669): SSA ssa.gov/oact/cola/sga.html
   // ── Sweep R19-2 (v458): the Social Security retirement EARNINGS TEST. Before full retirement age SSA withholds $1 of
   //         benefits for every $2 earned above ssEarningsLimit, and $1 per $3 above ssEarningsLimitFra in the year FRA is
   //         reached; the benefit is recalculated upward at FRA for the months withheld. 2026 figures (annual, USD);
   //         refreshable, and inflated per phase like the tax thresholds. ──
-  ssEarningsLimit:24480, ssEarningsLimitFra:65160,
+  ssEarningsLimit:25560, ssEarningsLimitFra:67920, // 2027 (v669): SSA ssa.gov/oact/cola/rtea.html
   // ── Sweep R24-2 (v491): months of benefit the earnings test withheld BEFORE the plan's start — set by Replan from the plan's own
   //         projection to today (yours, your spouse's), so SSA's recalculation at full retirement age still repays them. 0 for a plan
   //         that has not been replanned; Reset to original plan clears them. ──
@@ -370,18 +373,18 @@ const D_USD={
   spouseMedicareStartAge:null,
   // ── v2: Roth IRA ──
   balRoth:0,rRoth:7,
-  // Single filer brackets
-  stdDed:16100,seniorDed:2050,
-  brk10:12400,brk12:50400,brk22:105700,
+  // Single filer brackets — 2027 (v669), IRS Rev. Proc. 2026-35 (§3.01 Table 3, §3.15)
+  stdDed:16600,seniorDed:2100,
+  brk10:12800,brk12:52025,brk22:109125,
   // Sweep R2-5 (v405): the 24/32/35% ceilings — 37% applies above brk35. The engine used to stop at
   // 24%, taxing everything above the 22% ceiling at 24% however large (IRS Rev. Proc. 2025-32).
-  brk24:201775,brk32:256225,brk35:640600,
-  irmaa:109000,
+  brk24:208325,brk32:264550,brk35:661375,
+  irmaa:112000,
   // ── v14: the FULL IRMAA ladder. IRMAA has six income brackets, not one, and the surcharge at the
   //         top is several hundred dollars a month per person — anyone running sizeable Roth
   //         conversions lands in the middle of it. Amounts here are SURCHARGES OVER the standard
   //         premium, not total premiums, so S.medicare stays the single source for the base and the
-  //         ladder is purely additive. Ladder figures are CMS 2026.
+  //         ladder is purely additive. Ladder figures are CMS 2027 (fact sheet, 17 Nov 2026; v669).
   //         ⚠ The base `medicare` default above and this ladder are BOTH 2026 figures, so they are
   //         in step as shipped. They will not stay that way, because CMS reissues both every year: the
   //         right cure is "Fetch current rates", not a number typed in here from memory — typing in
@@ -390,18 +393,18 @@ const D_USD={
   //         the $500k/$750k bracket is fixed in statute (through at least 2028), so it binds harder
   //         every year exactly like the Social Security provisional-income thresholds already do. ──
   irmaaTiers:[
-    {thrSingle:109000, thrMfj:218000, partB:81.2, partD:14.5},
-    {thrSingle:137000, thrMfj:274000, partB:202.9, partD:37.5},
-    {thrSingle:171000, thrMfj:342000, partB:324.6, partD:60.4},
-    {thrSingle:205000, thrMfj:410000, partB:446.3, partD:83.3},
-    {thrSingle:500000, thrMfj:750000, partB:487, partD:91, frozen:true}
+    {thrSingle:112000, thrMfj:224000, partB:83.7, partD:15.4},
+    {thrSingle:141000, thrMfj:282000, partB:209.4, partD:39.7},
+    {thrSingle:177000, thrMfj:354000, partB:335, partD:64},
+    {thrSingle:212000, thrMfj:424000, partB:460.6, partD:88.3},
+    {thrSingle:500000, thrMfj:750000, partB:502.4, partD:96.4, frozen:true}
   ],
   // ── v10: IRMAA Tier-1 monthly surcharge. v14 SUPERSEDED it with the full irmaaTiers ladder above,
   //         which now sets the amount. This field survives for one job only: **0 means flag-only** —
   //         warn that the threshold was crossed without costing it. That was a documented escape
   //         hatch and old plans rely on it, so it keeps working. Any non-zero value simply means
   //         "cost it", and the ladder decides how much. ──
-  irmaaSurcharge:95.7,
+  irmaaSurcharge:99.1, // 2027 tier 1, Part B 83.70 + Part D 15.40
   // ── v14: how IRMAA decides which year's income to use.
   //   'lookback' — the rule as written: income from two years earlier. Default, and correct for
   //                almost everyone.
@@ -434,16 +437,18 @@ const D_USD={
   // ── v10: optional cap on the state pension/annuity deduction (USD/yr, e.g. Colorado $24,000
   //         at 65+). 0 = uncapped (full exemption, prior behaviour). Only used when statePensionExempt. ──
   statePensionDeductionCap:0,
-  // ── v2: MFJ brackets (approx double single) ──
-  mfjStdDed:32200,mfjSeniorDed:3300,
-  mfjBrk10:24800,mfjBrk12:100800,mfjBrk22:211400,
-  mfjBrk24:403550,mfjBrk32:512450,mfjBrk35:768700,
-  mfjIrmaa:218000,
-  fpl400:62600,fpl250:39125,fpl100:15650,
-  // Sweep R9-3 (v423): the 2-person poverty line (HHS 2025, used for 2026 coverage). A married couple's
+  // ── v2: MFJ brackets (approx double single) — 2027 (v669), IRS Rev. Proc. 2026-35 (§3.01 Table 1; §3.15: $1,700 per spouse 65+) ──
+  mfjStdDed:33200,mfjSeniorDed:3400,
+  mfjBrk10:25600,mfjBrk12:104050,mfjBrk22:218250,
+  mfjBrk24:416650,mfjBrk32:529100,mfjBrk35:793650,
+  mfjIrmaa:224000,
+  // 2027 coverage (v669) uses the HHS 2026 guidelines ($15,960 / $21,640, aspe.hhs.gov) — the ACA reads the guideline in effect
+  // when open enrolment starts, i.e. the one published the January BEFORE the coverage year.
+  fpl400:63840,fpl250:39900,fpl100:15960,
+  // Sweep R9-3 (v423): the 2-person poverty line (HHS, the vintage above). A married couple's
   // household MAGI is measured against it — against the 1-person line above their subsidy cliff sat at
   // $62,600 instead of $84,600. Chosen by filing status in _fplOf, like the other MFJ thresholds.
-  mfjFpl400:84600,mfjFpl250:52875,mfjFpl100:21150,
+  mfjFpl400:86560,mfjFpl250:54100,mfjFpl100:21640,
   // ── v16: the ACA applicable-percentage ladder. Between 100% and 400% FPL the benchmark Silver
   //         premium is capped at a share of MAGI that rises with your FPL band. These were literals
   //         inside acaPrem() until now, which meant "Fetch current rates" could not reach them even
@@ -452,10 +457,10 @@ const D_USD={
   //         five pieces of help text still quoted the expired 8.5% ARPA cap in v371.
   //         ⚠ These are NOT compounded by the engine (they apply to one year's MAGI), so they are
   //         annual FACTS, not `assumption:true` long-run rates. ──
-  //   2026 figures, verified against IRS Rev. Proc. 2025-25 (not taken from a model answer alone).
+  //   2027 figures (v669), verified against IRS Rev. Proc. 2026-26 §3.01 (not taken from a model answer alone). 2026: Rev. Proc. 2025-25.
   //   The published schedule interpolates linearly between these breakpoints, and so does acaPrem() since v17 (its comment
   //   explains how the legacy key names map onto the breakpoints). Fable sweep C5: the note here still said the engine stepped.
-  acaCap133:2.10, acaCap150:3.14, acaCap200:4.19, acaCap250:6.60, acaCap300:8.44, acaCapTop:9.96,
+  acaCap133:2.15, acaCap150:3.23, acaCap200:4.30, acaCap250:6.78, acaCap300:8.66, acaCapTop:10.22,
   // ── v16: what the LAST rate refresh actually covered, so Edit values can show it per field.
   //         {at, seen[], updated[], declined[]}. `seen` is the set the model returned a figure for;
   //         anything refreshable and NOT in it was never checked, which is the failure this exists
