@@ -24,7 +24,7 @@ Use FAQPage schema for the FAQ section if the questions and answers are visible 
 
 
 **Snippet 1:**
-The AI Retirement Income Planner lets you bring your own AI key. Pick a provider (Claude, OpenAI, Gemini, OpenRouter, Ollama, or custom), paste a key, and the planner talks to it directly from your browser. No AI subscription, no middle server.
+The AI Retirement Income Planner lets you bring your own AI key. Pick a provider (Claude, OpenAI, Gemini, OpenRouter, or Ollama), paste a key, and the planner talks to it directly from your browser. No AI subscription, no middle server.
 
 **Snippet 2:**
 Which AI model for retirement plan analysis? Claude Opus 4.8 or Fable 5 are recommended, because the planner was tuned against Claude in development. For simple how-to questions, a free local Ollama model works great.
@@ -35,4 +35,4 @@ Your AI key stays in your browser, and with Ollama your plan never leaves your c
 ## Newsletter Summary
 
 
-The AI Retirement Income Planner has an optional, bring-your-own-key AI assistant. This guide explains the two modes (Plan with AI versus Learn the planner), compares the six providers (Claude, OpenAI, Gemini, OpenRouter, Ollama, and custom), recommends Claude Opus 4.8 or Fable 5 for plan analysis and local models for how-to chat, and walks through selecting a model, refreshing the model list, and adding an API key safely, including step-by-step Claude signup.
+The AI Retirement Income Planner has an optional, bring-your-own-key AI assistant. This guide explains the two modes (Plan with AI versus Learn the planner), compares the five providers (Claude, OpenAI, Gemini, OpenRouter, and Ollama), recommends Claude Opus 4.8 or Fable 5 for plan analysis and local models for how-to chat, and walks through selecting a model, refreshing the model list, and adding an API key safely, including step-by-step Claude signup.

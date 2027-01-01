@@ -83,7 +83,7 @@ An AI assistant is a reviewer, not a decision-maker. It can summarize, explain, 
 
 ## How the Planner's AI Works
 
-In the planner, the AI is genuinely plan-aware and kept firmly under your control. You bring your own key, and it is **multi-provider**: Anthropic's Claude, OpenAI, Google Gemini, OpenRouter, a local model via Ollama, or a custom OpenAI-compatible endpoint, each storing its own key and model choice, so you are not locked to one vendor. There are two ways to use it. The **AI Chat tab** answers questions about the plan you have entered, and the **Plan-with-AI sidebar** opens alongside any tab so you can ask for changes in plain English while you work.
+In the planner, the AI is genuinely plan-aware and kept firmly under your control. You bring your own key, and it is **multi-provider**: Anthropic's Claude, OpenAI, Google Gemini, OpenRouter, or a local model via Ollama, each storing its own key and model choice, so you are not locked to one vendor. There are two ways to use it. The **AI Chat tab** answers questions about the plan you have entered, and the **Plan-with-AI sidebar** opens alongside any tab so you can ask for changes in plain English while you work.
 
 [IMAGE Plan-with-AI sidebar proposing specific edits the user can review and approve 2]
 

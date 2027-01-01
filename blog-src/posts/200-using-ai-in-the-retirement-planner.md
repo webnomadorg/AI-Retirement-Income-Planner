@@ -16,13 +16,13 @@
 
 **Lead image:** 4
 
-**Image 4 alt:** Branded overview of the planner's AI options: choose a provider (Anthropic Claude recommended, OpenAI, Google Gemini, OpenRouter, Ollama local, or custom), bring your own key, and use AI for insights, stress testing, income and tax optimization, and Medicare and ACA planning.
+**Image 4 alt:** Branded overview of the planner's AI options: choose a provider (Anthropic Claude recommended, OpenAI, Google Gemini, OpenRouter, or Ollama local), bring your own key, and use AI for insights, stress testing, income and tax optimization, and Medicare and ACA planning.
 
 **Image 5 alt:** Two-panel illustration comparing Plan with AI, which analyses your plan and proposes changes you approve, with Learn the planner, which explains how to use the app.
 
 **Image 6 alt:** Illustration of the provider dropdown expanded to show the six AI provider options: Anthropic (Claude), OpenAI, Google Gemini, OpenRouter, Ollama (local), and Custom.
 
-**Meta description:** How to use the AI features in the AI Retirement Income Planner: choosing a provider (Claude, OpenAI, Gemini, OpenRouter, Ollama, or custom), selecting a model, adding an API key safely, and the two AI modes.
+**Meta description:** How to use the AI features in the AI Retirement Income Planner: choosing a provider (Claude, OpenAI, Gemini, OpenRouter, or Ollama), selecting a model, adding an API key safely, and the two AI modes.
 
 **Suggested URL slug:** using-ai-in-the-retirement-planner
 
@@ -41,7 +41,6 @@ You are not locked into one provider. The planner supports:
 - Google Gemini
 - OpenRouter
 - Ollama (local models on your own computer)
-- Custom (any OpenAI-compatible endpoint)
 
 For serious plan analysis and the change proposals, Claude Opus 4.8 or Claude Fable 5 are the recommended models, because the planner's AI prompts and proposal format were developed and tuned against Claude during development. For the lighter "Learn the planner" how-to chat, smaller or local models, including free local models in Ollama, work well and cost nothing to run.
 
@@ -72,7 +71,7 @@ That has two consequences worth understanding:
 
 ## The AI Providers, and Their Strengths and Weaknesses
 
-Here is how the six options compare.
+Here is how the five compare. The dropdown also shows a sixth choice, Custom, which is explained below the table.
 
 [IMAGE 200 ai models 6]
 
@@ -83,7 +82,6 @@ Here is how the six options compare.
 | Google Gemini | aistudio.google.com/apikey | Low-cost analysis; has a free tier | Free tier has limits; quality varies |
 | OpenRouter | openrouter.ai/keys | One key, many models from different makers | You are trusting a router in the middle |
 | Ollama (local) | No key needed | Private, free, offline "Learn the planner" chat | Limited by your own hardware; needs a little setup |
-| Custom (OpenAI-compatible) | Your own endpoint | Advanced users with their own gateway or model host | A custom host may be blocked by the app's security policy |
 
 A few notes on the ends of that range:
 
@@ -91,7 +89,9 @@ A few notes on the ends of that range:
 
 **Ollama** is different from the rest. It runs open models on your own computer, so there is no API key and no cost, and your plan data never leaves your device. It is the most private option and a great fit for the "Learn the planner" chat. The trade-offs are that answer quality depends on your hardware, and it needs a small amount of setup (install Ollama, and start it so the browser can reach it, for example with the setting `OLLAMA_ORIGINS=*`).
 
-**OpenRouter and Custom** are flexibility options. OpenRouter gives you one key that can reach many different models. Custom lets advanced users point the planner at any OpenAI-compatible endpoint they run, although a custom host may be blocked by the app's built-in security policy unless it is one of the built-in providers.
+**OpenRouter** is the flexible one. A single key reaches many different models from different makers.
+
+**Custom** is in the dropdown, but don't plan around it. To help keep your figures private, the planner can only send AI requests to the five services above, so other services, such as Groq or LM Studio, are blocked. To use a different AI, go to the Edit values tab, click **Copy plan prompt**, and paste the result into any assistant you like. That route needs no API key.
 
 ## Which Model Should I Use?
 
@@ -109,7 +109,7 @@ Open the AI Chat tab and, if the settings are collapsed, open the settings panel
 
 [IMAGE 200 ai models 1]
 
-1. **Provider** is a dropdown listing all six options. Choose one, and the key field, help text, and model list update to match it.
+1. **Provider** is a dropdown listing the five services above, plus Custom. Choose one, and the key field, help text, and model list update to match it.
 2. **API key** is where you paste the key for that provider (Ollama needs none). Two buttons sit next to it: **Update** saves or changes the key, and **Remove key** deletes it from this device.
 3. **Model** is a dropdown of suggested models, each with a short hint such as "Most capable" or "Fastest and cheapest." Next to it is a **Refresh** button.
 
@@ -249,7 +249,7 @@ Use FAQPage schema for the FAQ section if the questions and answers are visible 
 ## Facebook Post Snippets
 
 **Snippet 1:**
-The AI Retirement Income Planner lets you bring your own AI key. Pick a provider (Claude, OpenAI, Gemini, OpenRouter, Ollama, or custom), paste a key, and the planner talks to it directly from your browser. No AI subscription, no middle server.
+The AI Retirement Income Planner lets you bring your own AI key. Pick a provider (Claude, OpenAI, Gemini, OpenRouter, or Ollama), paste a key, and the planner talks to it directly from your browser. No AI subscription, no middle server.
 
 **Snippet 2:**
 Which AI model for retirement plan analysis? Claude Opus 4.8 or Fable 5 are recommended, because the planner was tuned against Claude in development. For simple how-to questions, a free local Ollama model works great.
@@ -259,7 +259,7 @@ Your AI key stays in your browser, and with Ollama your plan never leaves your c
 
 ## Newsletter Summary
 
-The AI Retirement Income Planner has an optional, bring-your-own-key AI assistant. This guide explains the two modes (Plan with AI versus Learn the planner), compares the six providers (Claude, OpenAI, Gemini, OpenRouter, Ollama, and custom), recommends Claude Opus 4.8 or Fable 5 for plan analysis and local models for how-to chat, and walks through selecting a model, refreshing the model list, and adding an API key safely, including step-by-step Claude signup.
+The AI Retirement Income Planner has an optional, bring-your-own-key AI assistant. This guide explains the two modes (Plan with AI versus Learn the planner), compares the five providers (Claude, OpenAI, Gemini, OpenRouter, and Ollama), recommends Claude Opus 4.8 or Fable 5 for plan analysis and local models for how-to chat, and walks through selecting a model, refreshing the model list, and adding an API key safely, including step-by-step Claude signup.
 
 ## Educational Disclaimer
 
