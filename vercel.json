@@ -43,6 +43,81 @@
       "source": "/blog/best-private-retirement-planning-software.html",
       "destination": "/blog/best-retirement-planning-software-without-subscription.html",
       "permanent": true
+    },
+    {
+      "source": "/index",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/index/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/newsletters",
+      "destination": "/newsletter.html",
+      "permanent": true
+    },
+    {
+      "source": "/newsletters/",
+      "destination": "/newsletter.html",
+      "permanent": true
+    },
+    {
+      "source": "/newsletters.html",
+      "destination": "/newsletter.html",
+      "permanent": true
+    },
+    {
+      "source": "/th",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/th/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/how-to-use-plan-health-ai-retdirement-income-planner.html",
+      "destination": "/blog/how-to-use-plan-health-ai-retirement-income-planner.html",
+      "permanent": true
+    },
+    {
+      "source": "/blog/how-to-use-plan-health-ai-retiremdent-income-planner.html",
+      "destination": "/blog/how-to-use-plan-health-ai-retirement-income-planner.html",
+      "permanent": true
+    },
+    {
+      "source": "/blog/:slug([a-z0-9-]+)",
+      "destination": "/blog/:slug.html",
+      "permanent": true
+    },
+    {
+      "source": "/blog/:slug([a-z0-9-]+)/",
+      "destination": "/blog/:slug.html",
+      "permanent": true
+    },
+    {
+      "source": "/get/:page([a-z0-9-]+)",
+      "destination": "/get/:page.html",
+      "permanent": true
+    },
+    {
+      "source": "/get/:page([a-z0-9-]+)/",
+      "destination": "/get/:page.html",
+      "permanent": true
+    },
+    {
+      "source": "/:page((?!(?:api|blog|demo|get)(?:/|$))[a-z0-9-]+)",
+      "destination": "/:page.html",
+      "permanent": true
+    },
+    {
+      "source": "/:page((?!(?:api|blog|demo|get)(?:/|$))[a-z0-9-]+)/",
+      "destination": "/:page.html",
+      "permanent": true
     }
   ]
 }
