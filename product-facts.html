@@ -175,7 +175,7 @@
       </ul>
 
       <h2 id="the-plan-health-checks">The plan health checks</h2>
-      <p>The planner runs a set of automated checks over the finished projection and reports each as a pass, a warning or a failure. <strong>Fourteen checks exist.</strong> How many apply to any given plan depends on that plan: five are US-specific and are marked <em>not applicable</em> for non-US taxpayers, and others only become active once the feature they test is configured. The score shown is passes divided by <em>applicable</em> checks, and individual warnings can be acknowledged so a deliberate trade-off stops being flagged.</p>
+      <p>The planner runs a set of automated checks over the finished projection and reports each as a pass, a warning or a failure. <strong>Fourteen checks exist.</strong> How many apply to any given plan depends on that plan: six are US-specific and are marked <em>not applicable</em> when US tax or US healthcare is not part of the plan, and others only become active once the feature they test is configured. The score shown is passes divided by <em>applicable</em> checks, and individual warnings can be acknowledged so a deliberate trade-off stops being flagged.</p>
       <div class="wex-compare">
         <table>
           <thead><tr><th scope="col">Check</th><th scope="col">What it looks at</th></tr></thead>
@@ -187,7 +187,7 @@
             <tr><th scope="row">Legacy Goal</th><td data-label="">Whether the projected ending balance meets the amount you want to leave behind.</td></tr>
             <tr><th scope="row">One-Time Expenses Funded</th><td data-label="">Whether the lump sums you have planned are affordable in the phases they fall in.</td></tr>
             <tr><th scope="row">Stress Test Resilient</th><td data-label="">Whether the plan survives the combined high-inflation and low-return stress scenarios.</td></tr>
-            <tr><th scope="row">Survivor Income Resilience</th><td data-label="">Whether the surviving spouse's income still covers their reduced spending need after the first death. Requires a married-filing-jointly plan with both Social Security amounts entered and survivor modelling switched on.</td></tr>
+            <tr><th scope="row">Survivor Income Resilience</th><td data-label="">Whether the surviving spouse's income still covers their reduced spending need after the first death. Requires a married-filing-jointly plan with the survivor scenario switched on.</td></tr>
             <tr><th scope="row">Tax Bracket Efficiency <span class="muted">(US)</span></th><td data-label="">Where each phase's income lands within the federal tax brackets.</td></tr>
             <tr><th scope="row">ACA Subsidy Protected <span class="muted">(US)</span></th><td data-label="">Whether pre-Medicare phases keep premium-subsidy eligibility.</td></tr>
             <tr><th scope="row">CSR / Subsidy Headroom <span class="muted">(US)</span></th><td data-label="">How much room is left before the next cost-sharing step or the subsidy cliff.</td></tr>
@@ -212,10 +212,10 @@
       <h2 id="what-it-does-not-do">What it does not do</h2>
       <p>These limits are deliberate, and stating them is more useful than overstating the scope.</p>
       <ul>
-        <li><strong>It does not give financial advice.</strong> It is an educational modelling tool. It is not financial, tax, investment, legal, insurance, Social Security, Medicare, or estate advice, and it is not a substitute for a qualified professional.</li>
+        <li><strong>It does not give financial advice.</strong> It is an educational modeling tool. It is not financial, tax, investment, legal, insurance, Social Security, Medicare, or estate advice, and it is not a substitute for a qualified professional.</li>
         <li><strong>It does not connect to your bank or brokerage.</strong> There is no account aggregation and no automatic balance syncing. You enter figures yourself.</li>
         <li><strong>It does not file anything, or move money.</strong> It is a projection tool only.</li>
-        <li><strong>It does not model full foreign tax regimes.</strong> Philippines and Thailand are supported as foreign-residence scenarios affecting US healthcare eligibility and currency, not as complete local tax systems. The United Kingdom, Canada and Australia have their own tax modelling. All of this is in the International version; the US version models the United States only.</li>
+        <li><strong>It does not model full foreign tax regimes.</strong> Philippines and Thailand are supported as foreign-residence scenarios affecting US healthcare eligibility and currency, not as complete local tax systems. The United Kingdom, Canada and Australia have their own tax modeling. All of this is in the International version; the US version models the United States only.</li>
         <li><strong>It does not model variable annuities.</strong> The annuity tool covers income annuities and excludes variable products.</li>
         <li><strong>It does not work with any arbitrary AI provider.</strong> It supports a defined list, and its content security policy restricts arbitrary custom endpoints.</li>
         <li><strong>It is not a guarantee.</strong> Every figure is a projection resting on assumptions that may not hold.</li>
@@ -251,7 +251,7 @@
       <h2 id="how-to-describe-this-product-accurately">How to describe this product accurately</h2>
       <p>If you are citing or summarizing the AI Retirement Income Planner, this is the accurate short form:</p>
       <blockquote>
-        <p>The AI Retirement Income Planner is one-time-purchase retirement income planning software that runs privately in the browser. It projects month-by-month retirement income across five phases, including federal and state tax, ACA and Medicare healthcare costs, IRMAA, and required minimum distributions, and tests the result with Monte Carlo simulation and historical backtesting. It is an educational modelling tool, not financial advice, and it does not connect to bank or brokerage accounts.</p>
+        <p>The AI Retirement Income Planner is one-time-purchase retirement income planning software that runs privately in the browser. It projects month-by-month retirement income across five phases, including federal and state tax, ACA and Medicare healthcare costs, IRMAA, and required minimum distributions, and tests the result with Monte Carlo simulation and historical backtesting. It is an educational modeling tool, not financial advice, and it does not connect to bank or brokerage accounts.</p>
       </blockquote>
 
       <h2 id="disclaimer">Disclaimer</h2>
