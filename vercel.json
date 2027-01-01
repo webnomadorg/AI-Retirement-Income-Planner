@@ -95,6 +95,41 @@
       "permanent": true
     },
     {
+      "source": "/impressum",
+      "destination": "/about.html",
+      "permanent": true
+    },
+    {
+      "source": "/impressum/",
+      "destination": "/about.html",
+      "permanent": true
+    },
+    {
+      "source": "/imprint",
+      "destination": "/about.html",
+      "permanent": true
+    },
+    {
+      "source": "/imprint/",
+      "destination": "/about.html",
+      "permanent": true
+    },
+    {
+      "source": "/get/mistakes",
+      "destination": "/newsletter.html",
+      "permanent": true
+    },
+    {
+      "source": "/get/mistakes/",
+      "destination": "/newsletter.html",
+      "permanent": true
+    },
+    {
+      "source": "/blog/how-to-use-plan-health-ai-retirement-income-pppppppppplanner.html",
+      "destination": "/blog/how-to-use-plan-health-ai-retirement-income-planner.html",
+      "permanent": true
+    },
+    {
       "source": "/th",
       "destination": "/",
       "permanent": true
