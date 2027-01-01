@@ -1,4 +1,4 @@
-# Promo material — What Is MAGI in Retirement Planning?
+# Promo material — What Is Modified Adjusted Gross Income (MAGI)?
 
 ## Schema Notes
 

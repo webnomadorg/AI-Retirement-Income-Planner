@@ -40,6 +40,31 @@
       "permanent": true
     },
     {
+      "source": "/blog/why-ai-needs-a-retirement-calculator-underneath.html",
+      "destination": "/blog/what-an-ai-retirement-planner-should-and-should-not-do.html",
+      "permanent": true
+    },
+    {
+      "source": "/blog/how-to-use-ai-safely-for-retirement-planning.html",
+      "destination": "/blog/can-chatgpt-help-with-retirement-planning.html",
+      "permanent": true
+    },
+    {
+      "source": "/blog/why-ai-retirement-advice-needs-verified-numbers.html",
+      "destination": "/blog/can-chatgpt-help-with-retirement-planning.html",
+      "permanent": true
+    },
+    {
+      "source": "/blog/how-an-ai-co-pilot-can-explain-a-retirement-plan.html",
+      "destination": "/blog/how-to-use-the-ai-co-pilot.html",
+      "permanent": true
+    },
+    {
+      "source": "/blog/why-one-time-purchase-retirement-software-makes-sense.html",
+      "destination": "/blog/best-retirement-planning-software-without-subscription.html",
+      "permanent": true
+    },
+    {
       "source": "/blog/best-private-retirement-planning-software.html",
       "destination": "/blog/best-retirement-planning-software-without-subscription.html",
       "permanent": true

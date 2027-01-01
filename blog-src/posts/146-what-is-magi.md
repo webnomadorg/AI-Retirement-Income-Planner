@@ -1,11 +1,13 @@
-# What Is MAGI?
+# What Is Modified Adjusted Gross Income (MAGI)?
 
-**SEO title:** What Is MAGI in Retirement Planning?  
-**Meta description:** MAGI, or modified adjusted gross income, can affect ACA Marketplace savings, Medicare IRMAA, Social Security taxation, Roth conversions, and retirement withdrawals.  
+**SEO title:** What Is Modified Adjusted Gross Income (MAGI)?  
+**Meta description:** Modified adjusted gross income (MAGI) is your AGI with a few items added back. See what counts, how to work it out, and the 2027 limits for ACA and Medicare.  
 
 **Category:** Taxes & Roth
 
 **Published:** 2026-09-02
+
+**Updated:** 2027-01-01
 
 **Suggested URL slug:** what-is-magi
 
@@ -13,8 +15,8 @@
 
 **Image 2 alt:** A planner phase card showing one MAGI figure driving three outcomes at once: ACA subsidy eligibility above 100 percent of the federal poverty level, cost-sharing reductions lost above 250 percent, and an IRMAA proximity warning that this MAGI will set a later phase's Medicare premiums.
 
-**Primary keyword:** what is MAGI  
-**Secondary keywords:** modified adjusted gross income retirement, MAGI retirement planning, ACA MAGI, Medicare IRMAA MAGI, Roth conversion MAGI, retirement income MAGI  
+**Primary keyword:** modified adjusted gross income  
+**Secondary keywords:** what is modified adjusted gross income, what is MAGI, what is MAGI income, how to calculate MAGI, MAGI limits 2027, Medicare IRMAA MAGI, ACA MAGI, Roth conversion MAGI  
 **Original plan reference:** Idea #146  
 **Cluster:** Glossary and Short Answer Pages  
 **Calendar priority:** Post-calendar original 150-idea backlog  
@@ -26,43 +28,66 @@
 
 ## Short Answer
 
-MAGI stands for modified adjusted gross income. It usually starts with adjusted gross income, or AGI, and then adds back certain income items for a specific rule or program.
+**Modified adjusted gross income (MAGI) is the adjusted gross income on your tax return with a few items added back.** For many people the two figures are the same or very close. The items most often added back are tax-exempt interest, the untaxed part of Social Security, and foreign income you excluded from tax.
 
-In retirement planning, MAGI matters because it can affect ACA Marketplace savings before Medicare, Medicare IRMAA premiums after Medicare starts, Social Security taxation, Roth conversion planning, taxable-account sales, RMD years, and withdrawal-order choices.
+MAGI is not a line on your tax return. You work it out, and the rule you are checking decides what to add. In retirement it matters mostly for two things: how much help you get with Marketplace health insurance before 65, and whether you pay extra for Medicare afterward.
 
-There is not one universal MAGI definition. Four different ones matter in retirement: Marketplace MAGI, Medicare IRMAA MAGI, the Social Security taxation test, and the net investment income tax. They start from the same AGI and add back different things, so the useful question is never "what is my MAGI" but "which MAGI, in which year, against which threshold".
+So "what is my MAGI?" is only half a question. The full one is: which MAGI, in which year, against which limit?
 
-## Key Takeaways
+## What Counts Toward MAGI
 
-- MAGI usually starts with AGI and then adds back specific items.
-- Different rules can define MAGI differently.
-- ACA Marketplace savings use a Marketplace MAGI definition.
-- Medicare IRMAA uses MAGI from tax-return information and can use income from an earlier tax year.
-- Social Security taxation has its own income test that refers to modified adjusted gross income plus half of benefits.
-- The net investment income tax uses a fourth definition, and its thresholds are not indexed for inflation.
-- Roth conversions, IRA withdrawals, capital gains, pensions, work income, and tax-exempt interest can all matter.
-- The planner's Tax & ACA tools help users see MAGI-sensitive years inside the full retirement plan.
+| Income | Marketplace (ACA) | Medicare (IRMAA) |
+| --- | --- | --- |
+| Traditional IRA and 401(k) withdrawals | Yes | Yes |
+| Roth conversions (the taxable part) | Yes | Yes |
+| Qualified Roth withdrawals | No | No |
+| Pensions, wages and taxable interest | Yes | Yes |
+| Investment sales | Only the gain | Only the gain |
+| Tax-exempt municipal bond interest | Yes | Yes |
+| Taxable part of Social Security | Yes | Yes |
+| Untaxed part of Social Security | Yes | No |
+| Spending cash you already saved | No | No |
+| Gifts and loans | No | No |
+
+The Social Security row catches people. The same check can count in full for one rule and only in part for the other.
+
+## How To Work Out Your MAGI
+
+1. Find your adjusted gross income. It is line 11a on the 2026 Form 1040.
+2. For **Medicare**, add tax-exempt interest, line 2a.
+3. For the **Marketplace**, add tax-exempt interest, the untaxed part of Social Security (line 6a minus line 6b), and any foreign income you excluded.
+
+Here is a single retiree with $34,000 from an IRA and a pension, $2,000 of municipal bond interest and $24,000 of Social Security. By the IRS formula, $16,400 of the Social Security is taxable.
+
+| Step | Marketplace MAGI | Medicare MAGI |
+| --- | --- | --- |
+| Adjusted gross income ($34,000 + $16,400) | $50,400 | $50,400 |
+| Add tax-exempt interest | $2,000 | $2,000 |
+| Add untaxed Social Security | $7,600 | not added |
+| MAGI | **$60,000** | **$52,400** |
+
+One person, one year, two answers $7,600 apart. The Marketplace also counts income from your spouse and from dependents who have to file a return.
+
+## The 2027 MAGI Limits That Matter In Retirement
+
+| Rule | Single | Married filing jointly | What happens above it |
+| --- | --- | --- | --- |
+| Marketplace cost-sharing reductions | $39,900 | $54,100 | Silver plan deductibles and copays lose their discount |
+| Marketplace premium tax credit | $63,840 | $86,560 | Premium help stops completely |
+| Medicare IRMAA, first step | $112,000 | $224,000 | Part B and Part D cost more, based on 2025 income |
+| Net investment income tax | $200,000 | $250,000 | An extra 3.8% on investment income |
+
+The Marketplace figures are for 2027 coverage in the 48 contiguous states, for a household of one or two. Alaska and Hawaii are higher, and so are larger households. The first three lines move every year. The last one does not.
 
 [IMAGE 146-what-is-magi 1]
 
-## MAGI In Plain English
+## Key Takeaways
 
-Think of AGI as a starting point from the tax return. MAGI modifies that number for a specific purpose.
-
-The word modified is doing the work. A program or tax rule may say, in effect:
-
-Start with AGI, then add back certain items so we can decide whether this household qualifies for a credit, pays a premium surcharge, or has taxable benefits.
-
-That is why MAGI can confuse retirees. The same household may hear the word MAGI in several places:
-
-- ACA Marketplace coverage.
-- Medicare IRMAA.
-- Social Security benefit taxation.
-- Net investment income tax.
-- Roth IRA eligibility during working years.
-- Student aid or other programs outside retirement planning.
-
-This article focuses on retirement planning uses.
+- MAGI starts with AGI, then adds back specific items.
+- Different rules add back different things, so you can have more than one MAGI in the same year.
+- Roth conversions, IRA withdrawals, gains and municipal bond interest all push it up. Spending cash and qualified Roth money does not.
+- Medicare looks back two years. The Marketplace looks at the year you are covered.
+- One dollar over some of these lines costs the same as thousands over.
 
 ## Marketplace MAGI
 
@@ -141,9 +166,9 @@ Second, and more useful to know: **these thresholds are not indexed for inflatio
 
 For most retirees this never bites. It matters in the year of a large one-off event: [selling a rental](/blog/retirement-with-rental-income.html), a business, or a concentrated stock position.
 
-## Three Definitions, One Table
+## Four Definitions, One Table
 
-This is the part most explanations skip. Here are the retirement-relevant MAGI definitions side by side.
+Here are the four tests side by side.
 
 | Rule | Roughly what MAGI means | When it bites |
 | --- | --- | --- |
@@ -152,7 +177,7 @@ This is the part most explanations skip. Here are the retirement-relevant MAGI d
 | Social Security taxation | Modified AGI plus half your benefits, against a fixed base amount | Any year you receive benefits alongside other income |
 | Net investment income tax | AGI plus certain foreign earned income | Only above $200,000 single or $250,000 joint |
 
-They overlap but they are not interchangeable. A plan that manages one can quietly worsen another, which is why the useful question is never "what is my MAGI" but "which MAGI, in which year, against which threshold".
+They overlap but they are not interchangeable. A plan that manages one can quietly make another worse.
 
 ## Retirement Moves That Can Raise MAGI
 
@@ -233,7 +258,15 @@ Use this workflow:
 
 ### What does MAGI stand for?
 
-MAGI stands for modified adjusted gross income.
+MAGI stands for modified adjusted gross income. It is your adjusted gross income with certain items, such as tax-exempt interest, added back.
+
+### How do I calculate my modified adjusted gross income?
+
+Start with your adjusted gross income, line 11a on the 2026 Form 1040. For Medicare, add tax-exempt interest. For Marketplace health insurance, add tax-exempt interest, the untaxed part of Social Security, and any foreign income you excluded from tax.
+
+### What is the MAGI limit for 2027?
+
+It depends on the rule. For one person, Marketplace premium help stops above $63,840 and Medicare surcharges start above $112,000. For a married couple filing jointly, those lines are $86,560 and $224,000.
 
 ### Is MAGI the same as AGI?
 
@@ -257,6 +290,9 @@ Qualified Roth distributions may be treated differently from taxable IRA withdra
 
 ## Source Links
 
+- HealthCare.gov, modified adjusted gross income: https://www.healthcare.gov/glossary/modified-adjusted-gross-income-magi/
+- CMS, 2027 Medicare Parts A & B Premiums and Deductibles: https://www.cms.gov/newsroom/fact-sheets/2027-medicare-parts-b-premiums-deductibles
+- IRS Form 1040: https://www.irs.gov/pub/irs-pdf/f1040.pdf
 - HealthCare.gov, what is included as income: https://www.healthcare.gov/income-and-household-information/income/
 - HealthCare.gov, saving money on health insurance: https://www.healthcare.gov/lower-costs/
 - IRS Topic No. 423, Social Security and equivalent Railroad Retirement benefits: https://www.irs.gov/taxtopics/tc423

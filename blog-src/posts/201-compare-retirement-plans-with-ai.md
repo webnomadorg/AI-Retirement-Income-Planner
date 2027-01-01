@@ -50,7 +50,7 @@ A side-by-side table is good at showing you *that* two plans differ. It is not g
 
 Say one plan ends with $1.39M and the other with $364k. The table shows the gap. It does not tell you whether that gap comes from the retirement age you changed, or from a larger starting balance, a spouse's Social Security, a different inflation assumption, and a Roth conversion you also changed at the same time. Those are very different conclusions, and only one of them is the decision you were actually testing.
 
-**Ask AI about this comparison** is built for exactly that gap. It takes the comparison you are already looking at and asks the AI to separate the real drivers from the noise. The typical answer ranks the input differences by impact, ties each one to the outcome it moved, spells out the trade-offs, and lists the assumptions worth double-checking. This pairs naturally with the broader idea of [how an AI co-pilot can explain a retirement plan](/blog/how-an-ai-co-pilot-can-explain-a-retirement-plan.html): the calculator produces the numbers, and the AI translates them.
+**Ask AI about this comparison** is built for exactly that gap. It takes the comparison you are already looking at and asks the AI to separate the real drivers from the noise. The typical answer ranks the input differences by impact, ties each one to the outcome it moved, spells out the trade-offs, and lists the assumptions worth double-checking. This pairs naturally with the broader habit of [asking the AI co-pilot to explain a result](/blog/how-to-use-the-ai-co-pilot.html): the calculator produces the numbers, and the AI translates them.
 
 ## How to Use It
 
@@ -77,7 +77,7 @@ Two things go to the model:
 
 That input diff is the important part. Instead of leaving the AI to guess why the numbers moved, the prompt hands it the exact levers that changed, such as `ssStartAge: 62 → 70`, `bal401k: 100000 → 300000`, or `filingStatus: single → mfj`. The prompt then asks the model to explain which of those differences most drive the outcome gap, to lay out the trade-offs, and to flag which assumptions you should verify, and it explicitly tells the model not to choose a plan for you.
 
-Because the real numbers come from the planner's deterministic engine and the AI only interprets them, the explanation starts from calculated results rather than made-up ones. That is the whole point of [why AI needs a retirement calculator underneath](/blog/why-ai-needs-a-retirement-calculator-underneath.html) it.
+Because the real numbers come from the planner's deterministic engine and the AI only interprets them, the explanation starts from calculated results rather than made-up ones. That is the whole point of [why AI needs a retirement calculator underneath](/blog/what-an-ai-retirement-planner-should-and-should-not-do.html) it.
 
 ## A Worked Example
 

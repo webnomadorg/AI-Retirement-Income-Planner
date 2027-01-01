@@ -6,6 +6,8 @@
 
 **Published:** 2026-09-07
 
+**Updated:** 2027-01-01
+
 **Category:** Retirement Income
 
 **Lead image:** 2
@@ -250,7 +252,7 @@ Rental income may reduce portfolio withdrawals, but it may also increase taxable
 
 Rental income can also matter for Medicare IRMAA.
 
-Medicare.gov says some people pay more for Part B and Part D based on income. For 2026, Medicare.gov lists the standard Part B premium as $202.90 per month, or higher depending on income.
+Medicare.gov says some people pay more for Part B and Part D based on income. For 2027, the standard Part B premium is $209.40 per month, or higher depending on income.
 
 If rental income raises modified adjusted gross income, it may contribute to higher Medicare premiums in some years. MAGI is the measure that links the two halves of the problem, and [how healthcare costs move with income](/blog/how-healthcare-costs-move-with-income.html) walks through both the ACA side before 65 and the IRMAA side after it.
 

@@ -39,7 +39,7 @@ Snippet 2:
 
 If you plan to work while claiming Social Security before full retirement age, check the earnings test.
 
-For 2026, SSA says the limit is $24,480 if you are under full retirement age all year.
+For 2027, SSA says the limit is $25,560 if you are under full retirement age all year.
 
 That detail can change the plan.
 

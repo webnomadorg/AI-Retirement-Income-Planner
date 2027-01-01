@@ -11,7 +11,7 @@
 **Calendar priority:** Week 9 pillar  
 **Content type:** comparison
 **Published:** 2026-07-09
-**Updated:** 2026-09-02
+**Updated:** 2027-01-01
 **Image 1 alt:** Split illustration contrasting a private, one-time-purchase retirement planner on the left with a recurring-subscription cloud tool on the right.
 **Image 2 alt:** AI Retirement Income Planner Overview tab with the Plan Confidence Score panel open, showing Plan Health checks, Monte Carlo, and historical backtest results.
 
@@ -43,7 +43,7 @@ It is built for people who want to model:
 - Monte Carlo and historical backtesting.
 - Optional AI help.
 
-Subscription tools can still be excellent for some users. ProjectionLab, MaxiFi, and Boldin all serve real needs. But if the search is specifically for no subscription, no account, and local ownership, the field gets much narrower, for [reasons the one-time purchase model addresses directly](/blog/why-one-time-purchase-retirement-software-makes-sense.html).
+Subscription tools can still be excellent for some users. ProjectionLab, MaxiFi, and Boldin all serve real needs. But if the search is specifically for no subscription, no account, and local ownership, the field gets much narrower.
 
 [IMAGE 088-best-retirement-planning-software-without-a-subscription 1]
 
@@ -237,6 +237,12 @@ Some users are comfortable with a cloud planning account. Others prefer a local 
 
 The important point is to choose the model deliberately.
 
+**What the bill adds up to.** On January 1, 2027, ProjectionLab listed Premium at $129 a year, MaxiFi Standard at $109 and Boldin's paid tier at $168. Over ten years, at those prices, that is $1,290, $1,090 and $1,680. A one-time purchase costs the same whether you use it for one year or fifteen. That only saves money if the tool does what you need, so compare features before price.
+
+**What happens if you stop paying.** Retirement plans get reopened: after a market drop, a move, a new pension quote or a death in the family. With a downloaded planner you can open the version you made three years ago and compare it with today's. With a hosted one, find out before you join what you can still open after a subscription ends, and whether you can export it.
+
+**What buying once gives up.** There is no automatic sync between devices, no account recovery if you lose the file, no live balances, and no shared login for an advisor. You install updates yourself, and you check each year's tax and Medicare figures yourself. If you look at your plan a few times a year, that is a small chore. If you want it always current on your phone, a subscription is the better buy.
+
 ## How Subscription Competitors Fit
 
 This article is about no-subscription planning, but many readers will compare subscription tools anyway.
@@ -247,7 +253,7 @@ Here is the fair version.
 
 ProjectionLab is a strong web-based planning tool for users who like visual modeling, multiple plans, Monte Carlo simulation, historical backtesting, scenario comparison, tax tools, ACA subsidy planning, Roth conversion modeling, and reports.
 
-Its official pricing page lists a free Basic tier, a Premium tier at $129 per year, and a Pro tier for advisors at $549 per year as of the page checked for this article. The Premium tier lists features such as cash-flow projections, tax optimization, withdrawal strategies, What-if scenarios, compare mode, Roth conversions, ACA subsidies, downloadable reports, multiple plans, and international planning.
+Its official pricing page lists a free Basic tier, a Premium tier at $129 per year, and a Pro tier for advisors at $549 per year as of January 1, 2027. The Premium tier lists features such as cash-flow projections, tax optimization, withdrawal strategies, What-if scenarios, compare mode, Roth conversions, ACA subsidies, downloadable reports, multiple plans, and international planning.
 
 ProjectionLab may fit users who are comfortable with an annual web-app model and want a polished visual planning environment.
 
@@ -257,7 +263,7 @@ It is not the cleanest answer for someone whose first requirement is no subscrip
 
 MaxiFi is an economics-based planning tool focused on lifetime spending, Social Security, taxes, Roth conversions, and living-standard planning.
 
-Its official pricing page lists annual Standard, Premium, and Premium Plus tiers. As of the page checked for this article, Standard was listed at $109 per year, Premium at $149 per year, and Premium Plus at $359 per year. The page lists features such as lifetime financial planning, scenario comparison, Social Security timing, tax-efficient withdrawals, Living Standard Monte Carlo, Roth Conversion Optimizer, life insurance contingency planning, and reports.
+Its official pricing page lists annual Standard, Premium, and Premium Plus tiers. As of January 1, 2027, Standard was listed at $109 per year, Premium at $149 per year, and Premium Plus at $359 per year. The page lists features such as lifetime financial planning, scenario comparison, Social Security timing, tax-efficient withdrawals, Living Standard Monte Carlo, Roth Conversion Optimizer, life insurance contingency planning, and reports.
 
 MaxiFi may fit users who want an economics-based annual spending model and are comfortable with a subscription.
 
@@ -267,7 +273,7 @@ It is not a no-subscription purchase.
 
 Boldin, formerly NewRetirement, is a guided web-based planning platform.
 
-Its official signup page says it is free to get started and that users can upgrade to PlannerPlus. It also says the tool includes a Chance of Success Score, Monte Carlo analyses, what-if scenarios, and planning insights.
+Its pricing page lists a free Basic tier and a paid tier at $168 a year after a 14-day trial, as of January 1, 2027. Boldin says the tool includes a Chance of Success Score, Monte Carlo analyses, what-if scenarios, and planning insights.
 
 Boldin may fit users who want a guided web planning experience and a free starting point.
 
@@ -620,7 +626,7 @@ It can. In the AI Retirement Income Planner, optional AI features can make netwo
 - WebNomad product overview: https://webnomad.webflow.io/pages/ai-ready-retirement-income-planner
 - ProjectionLab pricing: https://projectionlab.com/pricing
 - MaxiFi pricing: https://www.maxifi.com/pricing
-- Boldin planner signup: https://www.boldin.com/retirement/planner
+- Boldin pricing: https://www.boldin.com/retirement/pricing/
 - SEC Investor.gov: What is Risk?: https://www.investor.gov/introduction-investing/investing-basics/what-risk
 
 ## CTA Blocks

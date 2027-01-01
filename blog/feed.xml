@@ -131,11 +131,11 @@
     <description>Expat retirement taxes can affect Social Security, IRA withdrawals, pensions, foreign accounts, currency conversion, healthcare, and return-to-US scenarios. Here is what to model before moving.</description>
   </item>
   <item>
-    <title>What Is MAGI in Retirement Planning?</title>
+    <title>What Is Modified Adjusted Gross Income (MAGI)?</title>
     <link>https://airetirementincomeplanner.com/blog/what-is-magi.html</link>
     <guid>https://airetirementincomeplanner.com/blog/what-is-magi.html</guid>
     <pubDate>Wed, 02 Sep 2026 09:00:00 GMT</pubDate>
-    <description>MAGI, or modified adjusted gross income, can affect ACA Marketplace savings, Medicare IRMAA, Social Security taxation, Roth conversions, and retirement withdrawals.</description>
+    <description>Modified adjusted gross income (MAGI) is your AGI with a few items added back. See what counts, how to work it out, and the 2027 limits for ACA and Medicare.</description>
   </item>
   <item>
     <title>Do You Really Need $1 Million to Retire? Find Your Own Number</title>
@@ -383,13 +383,6 @@
     <description>A single savings total or a &quot;probability of success&quot; score can't answer the real retirement questions. Here is why a retirement income plan should be a working model you can question, test, and improve, and how to build one.</description>
   </item>
   <item>
-    <title>How an AI Co-Pilot Can Explain a Retirement Plan</title>
-    <link>https://airetirementincomeplanner.com/blog/how-an-ai-co-pilot-can-explain-a-retirement-plan.html</link>
-    <guid>https://airetirementincomeplanner.com/blog/how-an-ai-co-pilot-can-explain-a-retirement-plan.html</guid>
-    <pubDate>Fri, 17 Jul 2026 09:00:00 GMT</pubDate>
-    <description>An AI co-pilot can explain retirement plan output, summarize scenarios, clarify Plan Health items, and prepare questions, but calculator math and user review still matter.</description>
-  </item>
-  <item>
     <title>How to Use the AI Co-Pilot</title>
     <link>https://airetirementincomeplanner.com/blog/how-to-use-the-ai-co-pilot.html</link>
     <guid>https://airetirementincomeplanner.com/blog/how-to-use-the-ai-co-pilot.html</guid>
@@ -404,20 +397,6 @@
     <description>Learn how to use Plan Health in the AI Retirement Income Planner to review income, taxes, ACA, IRMAA, RMDs, portfolio survival, stress tests, survivor income, and goals.</description>
   </item>
   <item>
-    <title>How to Use AI Safely for Retirement Planning</title>
-    <link>https://airetirementincomeplanner.com/blog/how-to-use-ai-safely-for-retirement-planning.html</link>
-    <guid>https://airetirementincomeplanner.com/blog/how-to-use-ai-safely-for-retirement-planning.html</guid>
-    <pubDate>Thu, 16 Jul 2026 09:00:00 GMT</pubDate>
-    <description>Learn how to use AI safely for retirement planning by checking sources, protecting privacy, using calculator-backed scenarios, and keeping user approval in the loop.</description>
-  </item>
-  <item>
-    <title>Why AI Retirement Advice Needs Verified Numbers</title>
-    <link>https://airetirementincomeplanner.com/blog/why-ai-retirement-advice-needs-verified-numbers.html</link>
-    <guid>https://airetirementincomeplanner.com/blog/why-ai-retirement-advice-needs-verified-numbers.html</guid>
-    <pubDate>Thu, 16 Jul 2026 09:00:00 GMT</pubDate>
-    <description>AI retirement advice needs verified numbers because taxes, healthcare, Social Security, withdrawals, Roth conversions, RMDs, and risk depend on exact inputs.</description>
-  </item>
-  <item>
     <title>How to Compare Retiring in the US vs Abroad</title>
     <link>https://airetirementincomeplanner.com/blog/how-to-compare-retiring-in-the-us-vs-abroad.html</link>
     <guid>https://airetirementincomeplanner.com/blog/how-to-compare-retiring-in-the-us-vs-abroad.html</guid>
@@ -425,25 +404,11 @@
     <description>Compare retiring in the US versus abroad by modeling income, taxes, healthcare, currency, housing, Social Security, family travel, and return-home scenarios side by side.</description>
   </item>
   <item>
-    <title>Why One-Time Purchase Retirement Software Makes Sense</title>
-    <link>https://airetirementincomeplanner.com/blog/why-one-time-purchase-retirement-software-makes-sense.html</link>
-    <guid>https://airetirementincomeplanner.com/blog/why-one-time-purchase-retirement-software-makes-sense.html</guid>
-    <pubDate>Sun, 12 Jul 2026 09:00:00 GMT</pubDate>
-    <description>Learn why one-time purchase retirement software can make sense for privacy-focused DIY planners, and how to compare buy-once planners with subscription retirement planning tools.</description>
-  </item>
-  <item>
-    <title>Why AI Needs a Retirement Calculator Underneath</title>
-    <link>https://airetirementincomeplanner.com/blog/why-ai-needs-a-retirement-calculator-underneath.html</link>
-    <guid>https://airetirementincomeplanner.com/blog/why-ai-needs-a-retirement-calculator-underneath.html</guid>
-    <pubDate>Sun, 12 Jul 2026 09:00:00 GMT</pubDate>
-    <description>AI can explain retirement planning, but retirement decisions need calculator math for taxes, healthcare, Social Security, withdrawals, account balances, and risk.</description>
-  </item>
-  <item>
-    <title>What an AI Retirement Planner Should and Should Not Do</title>
+    <title>AI Retirement Planner: What It Should and Should Not Do</title>
     <link>https://airetirementincomeplanner.com/blog/what-an-ai-retirement-planner-should-and-should-not-do.html</link>
     <guid>https://airetirementincomeplanner.com/blog/what-an-ai-retirement-planner-should-and-should-not-do.html</guid>
     <pubDate>Sun, 12 Jul 2026 09:00:00 GMT</pubDate>
-    <description>Learn what an AI retirement planner should do, what it should avoid, and why verified calculations, privacy controls, human approval, and official sources matter.</description>
+    <description>An AI retirement planner needs a real calculator underneath. See what the AI should do, what it should never do, and a checklist for comparing tools.</description>
   </item>
   <item>
     <title>Can I Retire at 62 Before Medicare? What to Model First</title>
@@ -513,7 +478,7 @@
     <link>https://airetirementincomeplanner.com/blog/can-chatgpt-help-with-retirement-planning.html</link>
     <guid>https://airetirementincomeplanner.com/blog/can-chatgpt-help-with-retirement-planning.html</guid>
     <pubDate>Fri, 10 Jul 2026 09:00:00 GMT</pubDate>
-    <description>ChatGPT can help explain retirement concepts, organize questions, and generate scenarios, but it should not replace a retirement calculator, official sources, or professional review.</description>
+    <description>ChatGPT can explain retirement terms and help you prepare, but it can quote last year's rules. See what to ask, what to check, and what to keep private.</description>
   </item>
   <item>
     <title>Using AI in the Retirement Planner: Models and API Keys</title>

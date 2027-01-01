@@ -10,6 +10,8 @@
 
 **Published:** 2026-10-15
 
+**Updated:** 2027-01-01
+
 **Category:** Healthcare
 
 **Primary keyword:** Medicare IRMAA retirement income planning
@@ -26,9 +28,9 @@ Product fit: Strong. The AI Retirement Income Planner can model retirement incom
 
 IRMAA stands for Income-Related Monthly Adjustment Amount. It is an extra amount some Medicare beneficiaries pay for Medicare Part B and Part D when their income is above certain levels.
 
-Medicare.gov says the standard Part B premium in 2026 is $202.90 per month, or higher depending on income. Medicare.gov also says Part D premiums vary by plan and may be higher depending on income. The income figure that decides which of those you pay is MAGI, and [it is not one number](/blog/what-is-magi.html): the version Medicare uses differs from the one the ACA marketplace uses.
+The standard Part B premium in 2027 is $209.40 per month, up from $202.90 in 2026, and it is higher above certain income levels. Medicare.gov also says Part D premiums vary by plan and may be higher depending on income. The income figure that decides which of those you pay is MAGI, and [it is not one number](/blog/what-is-magi.html): the version Medicare uses differs from the one the ACA marketplace uses.
 
-Medicare sets IRMAA from your tax return two years earlier, so 2026 premiums are based on 2024 income.
+Medicare sets IRMAA from your tax return two years earlier, so 2027 premiums are based on 2025 income.
 
 That means retirement income planning can affect healthcare costs after age 65, and the income you have in the two years before 65 already counts. A Roth conversion, large IRA withdrawal, capital gain, pension start date, or required minimum distribution may raise income enough to increase Medicare premiums.
 
@@ -197,7 +199,7 @@ A practical workflow:
 8. Check the Balance tab for account balances before and after RMDs start.
 9. Keep different versions in Saved plans and use Compare to see them side by side.
 10. Review the Confidence tab after each change.
-11. If you are married, run the survivor scenario on What-if?. It taxes the surviving spouse as [a single filer](/blog/survivor-benefits-widows-tax-cliff.html), and the single IRMAA thresholds start at half the joint ones ($109,000 against $218,000 in 2026).
+11. If you are married, run the survivor scenario on What-if?. It taxes the surviving spouse as [a single filer](/blog/survivor-benefits-widows-tax-cliff.html), and the single IRMAA thresholds start at half the joint ones ($112,000 against $224,000 in 2027).
 
 The goal is not to chase a single perfect number. The goal is to understand tradeoffs before a tax year is over.
 
@@ -278,6 +280,7 @@ No. Avoiding income at all costs can be a poor planning goal. A higher-income ye
 
 ## Sources
 
+- CMS, 2027 Medicare Parts A & B Premiums and Deductibles: https://www.cms.gov/newsroom/fact-sheets/2027-medicare-parts-b-premiums-deductibles
 - Medicare.gov, Costs: https://www.medicare.gov/basics/costs/medicare-costs
 - Social Security Administration, Request to Lower an Income-Related Monthly Adjustment Amount: https://www.ssa.gov/medicare/lower-irmaa
 - Social Security Administration, Form SSA-44, Medicare Income-Related Monthly Adjustment Amount - Life-Changing Event: https://www.ssa.gov/forms/ssa-44.pdf

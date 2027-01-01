@@ -6,6 +6,8 @@
 
 **Published:** 2026-07-24
 
+**Updated:** 2027-01-01
+
 **Meta description:** In early retirement, where you draw income from decides your taxes, your ACA subsidies, and your Medicare costs. Here is how the AI Retirement Income Planner models MAGI, the ACA cliff, cost-sharing reductions, and IRMAA, phase by phase.
 
 **Suggested URL slug:** taxes-aca-healthcare-early-retirement
@@ -68,9 +70,9 @@ The planner calculates your MAGI in every phase and checks it against the thresh
 
 If you retire before 65, marketplace health insurance is likely your coverage until Medicare, and its cost depends heavily on your income. Two thresholds matter.
 
-**The subsidy cliff.** Premium subsidies phase out as income rises, and above roughly **400% of the federal poverty level** (in the mid-$60,000s for a single person, though the exact figure changes each year) the subsidy can disappear entirely. Going over that line even slightly can cost thousands of dollars a year. The temporary enhanced subsidies that softened this cliff from 2021 through 2025 expired at the end of 2025, so the cliff is back in effect for 2026, and Congress is currently debating whether to restore some relief. Because this is set by law and can change, confirm the current year's rules.
+**The subsidy cliff.** Premium subsidies phase out as income rises, and above roughly **400% of the federal poverty level** ($63,840 for a single person's 2027 coverage in most states, and it changes each year) the subsidy can disappear entirely. Going over that line even slightly can cost thousands of dollars a year. The temporary enhanced subsidies that softened this cliff from 2021 through 2025 expired at the end of 2025, so the cliff has applied since 2026 and applies to 2027 coverage too. The House passed a bill to bring the enhanced subsidies back in January 2026, but it had not become law when this page was updated. Because this is set by law and can change, confirm the current year's rules.
 
-**The cost-sharing sweet spot.** Separately, keeping MAGI below about **250% of the federal poverty level** with a Silver plan unlocks [cost-sharing reductions](/blog/aca-silver-plan-cost-sharing-reductions.html), which lower your deductibles, copays, and out-of-pocket maximums, with the strongest benefit at the lower end of that band. For many early retirees, deliberately keeping income in that band during the pre-Medicare phases is one of the highest-value optimizations available. The planner shows your cost-sharing band status on each relevant phase card.
+**The cost-sharing sweet spot.** Separately, keeping MAGI below about **250% of the federal poverty level** ($39,900 for one person in 2027) with a Silver plan unlocks [cost-sharing reductions](/blog/aca-silver-plan-cost-sharing-reductions.html), which lower your deductibles, copays, and out-of-pocket maximums, with the strongest benefit at the lower end of that band. For many early retirees, deliberately keeping income in that band during the pre-Medicare phases is one of the highest-value optimizations available. The planner shows your cost-sharing band status on each relevant phase card.
 
 One detail worth knowing: the marketplace uses the *prior* year's poverty-level figures when calculating subsidies for the current plan year, so if the planner's figures look a year behind, that is correct and deliberate. Getting this right is a big part of planning [health insurance before Medicare](/blog/health-insurance-before-medicare-retirement.html).
 
@@ -127,9 +129,9 @@ The running total of estimated tax at the top of the planner acts as a rough sco
 
 Modified adjusted gross income is the income figure used to determine your ACA subsidies before 65 and your Medicare IRMAA surcharges after. Because a lost subsidy or a surcharge can cost thousands of dollars, managing MAGI, mainly by choosing which accounts to draw from, is often the single most valuable tax skill in early retirement.
 
-### Is there really an ACA subsidy cliff in 2026?
+### Is there really an ACA subsidy cliff in 2027?
 
-Yes. The temporary enhanced subsidies that removed the cliff from 2021 through 2025 expired at the end of 2025, so for 2026 the subsidy can disappear entirely above roughly 400% of the federal poverty level. Congress is debating whether to restore some relief, so this is subject to change and you should confirm the current year's rules before relying on them.
+Yes. The temporary enhanced subsidies that removed the cliff from 2021 through 2025 expired at the end of 2025, so for 2027, as in 2026, the subsidy can disappear entirely above 400% of the federal poverty level, which is $63,840 for one person in most states. Bills to restore the larger subsidies have been proposed, so confirm the current year's rules before relying on them.
 
 ### How can I lower my MAGI without lowering my income?
 

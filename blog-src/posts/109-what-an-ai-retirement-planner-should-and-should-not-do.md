@@ -1,8 +1,8 @@
-# What an AI Retirement Planner Should and Should Not Do
+# AI Retirement Planner: What It Should and Should Not Do
 
-**SEO title:** What an AI Retirement Planner Should and Should Not Do  
-**Meta description:** Learn what an AI retirement planner should do, what it should avoid, and why verified calculations, privacy controls, human approval, and official sources matter.  
-**Primary keyword:** what an AI retirement planner should do  
+**SEO title:** AI Retirement Planner: What It Should and Should Not Do  
+**Meta description:** An AI retirement planner needs a real calculator underneath. See what the AI should do, what it should never do, and a checklist for comparing tools.  
+**Primary keyword:** AI retirement planner  
 **Secondary keywords:** AI retirement planner, AI financial planning limits, retirement planning with AI, safe AI retirement planning, AI retirement calculator, human approval AI planning  
 **Suggested URL slug:** what-an-ai-retirement-planner-should-and-should-not-do  
 **Target reader:** Retirement savers, near-retirees, and DIY planners comparing AI retirement tools and trying to understand which AI features are useful, risky, or overhyped.
@@ -10,6 +10,8 @@
 **Category:** AI & Retirement
 
 **Published:** 2026-07-12
+
+**Updated:** 2027-01-01
 
 **Image 1 alt:** Illustration of a retirement planning dashboard with a gear connecting tax, banking, healthcare, wallet, and account icons, feeding into an AI chat bubble, a human approval checkpoint, and final approved results.
 
@@ -28,35 +30,39 @@
 
 ## Quick Answer
 
-An AI retirement planner should explain verified numbers, organize assumptions, identify missing inputs, compare scenarios, and help users understand tradeoffs. It should not invent benefit amounts, replace tax rules, predict markets, choose investments, pressure users into action, or apply major numeric changes without human review.
+An AI retirement planner should be a real retirement calculator with an AI on top, not an AI on its own. The calculator works out taxes, health costs, Social Security, withdrawals and balances. The AI explains the result, points out what is missing, and suggests things to test.
 
-The best version of AI retirement planning is calculator-backed. The math engine runs the plan. AI helps the user understand the plan.
+It should not invent figures, predict markets, pick investments, rush you, or change your plan without asking. If a tool cannot show you how it reached a number, treat what it says as conversation, not a plan.
 
 ## Key Takeaways
 
-- AI should explain planner output, not replace the retirement calculator.
-- AI should ask for missing assumptions before producing confident explanations.
-- AI should keep user approval between any suggestion and any plan change.
-- AI should cite official sources for Social Security, tax, healthcare, Medicare, and retirement account rules.
-- AI should avoid market predictions, investment promises, privacy overreach, and unsupported certainty.
+- The calculator does the math. The AI explains it. Tools that reverse the order are guessing.
+- Every number should have an origin: you, the calculator, or an official source.
+- A good AI asks for what is missing before it answers.
+- You approve every change before it touches the plan.
+- Use the checklist below on any tool, including ours.
 
 [IMAGE 109-what-an-ai-retirement-planner-should-and-should-not-do 1]
 
-## The Basic Standard
+## Why There Has To Be A Calculator Underneath
 
-An AI retirement planner should be held to a higher standard than a general chatbot because retirement planning is a high-stakes topic. It can affect spending, taxes, healthcare, Social Security timing, Roth conversions, withdrawals, estate goals, and household confidence.
+Ask an AI whether a Roth conversion is a good idea and you will get a sensible paragraph. It might lower your required withdrawals later. It might raise this year's tax. It might affect your Medicare premium.
 
-OpenAI's own ChatGPT FAQ says model outputs can be inaccurate or misleading and that users should check whether responses are accurate. Investor.gov warns that AI can be used in investment fraud and cautions against relying only on AI-generated information for investment decisions.
+All true, and none of it tells you what happens to you. Words and numbers do different jobs:
 
-That does not make AI useless. It means AI should be placed in the right role, which is [why a general chatbot is a different tool than a retirement calculator](/blog/can-chatgpt-help-with-retirement-planning.html).
+| What AI text can say | What a calculator can show |
+| --- | --- |
+| Roth conversions may reduce future taxes | Tax in each year, with and without a $25,000 conversion |
+| Higher income can raise Medicare premiums | A couple at $224,001 pays $2,378.40 more in 2027 than a couple at $224,000 |
+| Delaying Social Security raises your benefit | How much more you withdraw while you wait, and what is left at 90 |
+| Health costs matter before 65 | Your premium at this income, and the income where the help stops |
+| Early losses do more damage than late ones | How the same plan ends if the first five years are poor |
 
-Good role:
+The Medicare line shows why this matters. One dollar of income separates those two couples. A paragraph cannot find that edge for you, because it does not know your income in that year. A tool that works through each year can.
 
-> Explain this retirement scenario and help me find assumptions to verify.
+Retirement planning is also a chain. Delay Social Security and you withdraw more early on. Withdraw more from an IRA and your income rises. Higher income can cost you help with health insurance. A calculator applies the same rules to the same facts every time, so you can change one link and see what moves. AI text has no such memory. Ask twice and you can get two answers.
 
-Bad role:
-
-> Decide what I should do with my money.
+[Whether ChatGPT can help with retirement planning](/blog/can-chatgpt-help-with-retirement-planning.html) covers what a general chatbot is good for and how to check what it tells you.
 
 ## What An AI Retirement Planner Should Do
 
@@ -111,7 +117,7 @@ An AI retirement planner should help compare:
 - Move abroad or stay in the United States.
 - Plan as a couple or survivor household.
 
-The AI's job is to explain the tradeoff. The planner's job is to calculate the result, which is [why a retirement calculator needs to sit underneath any AI explanation](/blog/why-ai-needs-a-retirement-calculator-underneath.html).
+The AI's job is to explain the tradeoff. The planner's job is to calculate the result.
 
 ### 4. Show The Source Of The Number
 
@@ -160,60 +166,23 @@ Human approval is not friction. It is the control layer.
 
 AI should ask for the minimum data needed. It should not request account numbers, passwords, Social Security numbers, full dates of birth, tax return uploads, or bank login details.
 
-A better AI planner lets users calculate locally, then share only sanitized summaries if they choose to use AI, a habit at the center of [how to use AI safely for retirement planning](/blog/how-to-use-ai-safely-for-retirement-planning.html).
+A better AI planner lets users calculate locally, then share only sanitized summaries if they choose to use AI, which is the same habit that keeps [using a chatbot for retirement questions](/blog/can-chatgpt-help-with-retirement-planning.html) safe.
 
 ## What An AI Retirement Planner Should Not Do
 
-### 1. It Should Not Invent Facts
+**Invent a missing fact.** If it does not have your filing status or your Social Security estimate, it should ask. Filling the gap with something plausible is how a wrong plan ends up looking finished.
 
-AI should not fill in missing Social Security benefits, tax filing status, healthcare costs, pension start dates, or account balances unless the user gives those assumptions.
+**Work out your benefit from a description.** Your Social Security figure comes from your own SSA statement. The AI can explain what claiming earlier or later does with it.
 
-If a value is missing, it should ask.
+**Predict the market.** No tool knows next year's return. Stress tests, historical backtests and Monte Carlo runs show a range, which is the honest version.
 
-### 2. It Should Not Predict The Market
+**Turn tax into a guess.** Tax results should come from stated brackets and limits that you can see and update, with the year shown.
 
-An AI retirement planner can explain risk. It should not claim to know next year's return, the next recession date, or which investment will win.
+**Hide the uncertainty.** Returns, inflation, tax law, health and how long you live are all unknown. An answer that sounds settled has left that out.
 
-Investor.gov's AI fraud alert warns investors to be careful with AI-related claims and to avoid relying only on AI-generated information for investment decisions.
+**Rush you.** Urgency is a sales tactic. Investor.gov lists pressure and unrealistic promises among the common signs of an investment scam.
 
-A better tool uses stress tests, historical backtesting, and Monte Carlo simulation to show ranges and vulnerabilities.
-
-### 3. It Should Not Replace Official Benefit Estimates
-
-AI should not calculate a user's Social Security benefit from vague work-history details. It should ask the user to get official SSA estimates and enter those into the planner.
-
-It can then explain how Social Security timing affects income, withdrawals, taxes, and survivor planning.
-
-### 4. It Should Not Turn Tax Planning Into A Guess
-
-AI can explain tax concepts. It should not make tax claims from incomplete facts.
-
-A retirement planner should use structured tax parameters and show the assumptions. The user should verify important tax issues with IRS sources and qualified professionals.
-
-### 5. It Should Not Hide Uncertainty
-
-Retirement planning has uncertainty:
-
-- Market returns.
-- Inflation.
-- Healthcare costs.
-- Tax law.
-- Life expectancy.
-- Long-term care needs.
-- Family changes.
-- Currency changes for international plans.
-
-AI should make uncertainty visible. It should not make uncertain outcomes sound settled.
-
-### 6. It Should Not Pressure The User
-
-AI should not use urgency, fear, or sales pressure. Investor.gov warns that high-pressure tactics and unrealistic claims are common warning signs in investment scams.
-
-A planning tool should help users compare choices calmly.
-
-### 7. It Should Not Ignore Data Privacy
-
-AI should not ask for more sensitive data than needed. It should not encourage full document uploads when a summary is enough. It should not treat chat history as a private vault unless the provider's settings and policies support that claim.
+**Ask for more than it needs.** A planner has no use for your account numbers, passwords or Social Security number.
 
 ## Buyer Checklist For AI Retirement Planners
 
@@ -226,6 +195,8 @@ Use this checklist when evaluating an AI retirement planning tool.
 - Does it run scenarios rather than giving one answer?
 - Does it include stress tests or confidence measures?
 - Does it show assumptions clearly?
+- Can it show how it got each result?
+- Does it treat cash, taxable, Roth and tax-deferred accounts separately?
 
 ### AI Behavior
 
@@ -310,9 +281,13 @@ This prompt puts AI in the right chair.
 
 ## FAQ
 
-### Should an AI retirement planner calculate the whole plan by itself?
+### What is an AI retirement planner?
 
-No. The better structure is a calculator-backed planner with AI explanation layered on top. The retirement engine should handle the math, assumptions, and scenarios.
+It is a retirement calculator with an AI assistant attached. The calculator works out taxes, health costs, Social Security, withdrawals and balances. The AI explains those results and suggests what to test next.
+
+### Can AI replace a retirement calculator?
+
+No. AI text can describe a tradeoff, but it does not keep a year-by-year model of your accounts that you can change and rerun. The calculator has to do the math, and the AI works from its results.
 
 ### What should AI be best at in retirement planning?
 
@@ -368,13 +343,7 @@ Suggested FAQ entities:
 - Can AI help with Social Security, Roth conversions, and withdrawals?
 - How can I tell if an AI retirement planner is overpromising?
 
-Suggested internal links:
-
-- AI Retirement Planning: What AI Can Help With and What It Should Not Do Alone
-- Why AI Needs a Retirement Calculator Underneath
-- Why AI Retirement Advice Needs Verified Numbers
-- How to Use AI Safely for Retirement Planning
-- Privacy Risks of AI Financial Planning
+Merged 2027-01-01 from post 095 (why-ai-needs-a-retirement-calculator-underneath); that address redirects here.
 
 ## Facebook Post Snippets
 

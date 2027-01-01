@@ -10,6 +10,8 @@
 
 **Published:** 2026-10-19
 
+**Updated:** 2027-01-01
+
 **Category:** Taxes & Roth
 
 **Primary keyword:** Roth conversion ACA subsidies
@@ -88,7 +90,7 @@ HealthCare.gov also says IRA or 401k withdrawals generally count as income.
 
 If a conversion changes the income estimate, it may change healthcare savings.
 
-Two lines matter most. Silver cost-sharing reductions stop at 250% of the federal poverty level. For 2026 coverage, the premium tax credit stops entirely at 400%, because the larger credits that had removed that cliff expired at the end of 2025. A conversion that carries income over either line can cost far more than its tax.
+Two lines matter most. Silver cost-sharing reductions stop at 250% of the federal poverty level. For 2027 coverage, as for 2026, the premium tax credit stops entirely at 400%, because the larger credits that had removed that cliff expired at the end of 2025. For one person, those lines are $39,900 and $63,840 in 2027. A conversion that carries income over either line can cost far more than its tax.
 
 ## The Common Mistake: Converting Without Checking The Subsidy
 

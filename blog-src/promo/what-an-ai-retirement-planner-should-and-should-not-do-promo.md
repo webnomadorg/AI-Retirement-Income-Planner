@@ -1,4 +1,4 @@
-# Promo material — What an AI Retirement Planner Should and Should Not Do
+# Promo material — AI Retirement Planner: What It Should and Should Not Do
 
 ## Schema Notes
 
@@ -18,13 +18,7 @@ Suggested FAQ entities:
 - Can AI help with Social Security, Roth conversions, and withdrawals?
 - How can I tell if an AI retirement planner is overpromising?
 
-Suggested internal links:
-
-- AI Retirement Planning: What AI Can Help With and What It Should Not Do Alone
-- Why AI Needs a Retirement Calculator Underneath
-- Why AI Retirement Advice Needs Verified Numbers
-- How to Use AI Safely for Retirement Planning
-- Privacy Risks of AI Financial Planning
+Merged 2027-01-01 from post 095 (why-ai-needs-a-retirement-calculator-underneath); that address redirects here.
 
 ## Facebook Post Snippets
 

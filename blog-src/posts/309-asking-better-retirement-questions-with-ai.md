@@ -79,7 +79,7 @@ What makes the built-in AI different from pasting a question into a generic chat
 
 ## The AI Reviews, You Decide
 
-An AI assistant is a reviewer, not a decision-maker. It can summarize, explain, compare, and propose changes, and it can also be wrong, incomplete, or too confident, and it may not know the latest rule change unless the current values are in front of it. A good way to hold it is simple: the planner calculates, the AI helps explain and propose, and you decide. Every suggestion should be checked against the actual numbers, current rules, and your own goals, which is the heart of [using AI safely for retirement planning](/blog/how-to-use-ai-safely-for-retirement-planning.html) and the reason a genuine [calculator underneath the AI](/blog/why-ai-needs-a-retirement-calculator-underneath.html) matters so much. AI that reasons over verified numbers is useful; AI that free-associates about retirement is not.
+An AI assistant is a reviewer, not a decision-maker. It can summarize, explain, compare, and propose changes, and it can also be wrong, incomplete, or too confident, and it may not know the latest rule change unless the current values are in front of it. A good way to hold it is simple: the planner calculates, the AI helps explain and propose, and you decide. Every suggestion should be checked against the actual numbers, current rules, and your own goals, which is the heart of [using AI safely for retirement planning](/blog/can-chatgpt-help-with-retirement-planning.html) and the reason a genuine [calculator underneath the AI](/blog/what-an-ai-retirement-planner-should-and-should-not-do.html) matters so much. AI that reasons over verified numbers is useful; AI that free-associates about retirement is not.
 
 ## How the Planner's AI Works
 

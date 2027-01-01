@@ -6,6 +6,8 @@
 
 **Published:** 2026-07-10
 
+**Updated:** 2027-01-01
+
 **Image 1 alt:** Infographic of three Social Security claiming options — age 62 (income sooner, lower monthly benefit), full retirement age (full benefit), and age 70 (highest monthly benefit and survivor protection).
 
 **Image 2 alt:** AI Retirement Income Planner Plan Health and resilience view with category-resilience bars, a plan-strength radar, and checks for income, taxes, ACA, IRMAA, RMDs, stress test, and survivor income.
@@ -105,10 +107,10 @@ Working before full retirement age can change the decision.
 
 SSA says you can work while receiving Social Security retirement benefits, but if you are younger than full retirement age and earn more than the yearly earnings limit, SSA may reduce your benefit amount.
 
-For 2026, SSA says:
+For 2027, SSA says:
 
-- If you are under full retirement age for the entire year, the earnings limit is $24,480, and SSA deducts $1 from benefits for every $2 earned above the limit.
-- In the year you reach full retirement age, the limit is $65,160 for earnings before the month you reach full retirement age, and SSA deducts $1 for every $3 earned above the limit.
+- If you are under full retirement age for the entire year, the earnings limit is $25,560, and SSA deducts $1 from benefits for every $2 earned above the limit.
+- In the year you reach full retirement age, the limit is $67,920 for earnings before the month you reach full retirement age, and SSA deducts $1 for every $3 earned above the limit.
 - Starting with the month you reach full retirement age, there is no limit on how much you can earn and still receive benefits.
 
 SSA also says it recalculates benefits at full retirement age to give credit for months when benefits were reduced or withheld due to excess earnings.

@@ -94,7 +94,7 @@ Inside, the plan is a working model:
 - The **Overview** tab shows retirement as a set of phase cards. Each card lays out that phase's income sources, withdrawals, estimated taxes and healthcare costs, net income, real income, and ending balance. Change a number and the affected phases recalculate.
 - You can **save up to three plan snapshots** and compare any one of them against your current plan in a side-by-side table (a baseline, an improved version, a conservative version), so you can see exactly what a change did. There is even an "Ask AI about this comparison" button that explains *why* two versions differ.
 - The **Confidence** tab reviews the plan from several angles at once (income adequacy, tax-bracket efficiency, ACA and IRMAA exposure, portfolio survival, RMD pressure, and more), so a single reassuring number never hides a weak spot.
-- If you add your own API key, an optional AI chat can read the plan you have entered and answer questions about it, but it works [on top of the planner's real calculations, not instead of them](/blog/why-ai-needs-a-retirement-calculator-underneath.html).
+- If you add your own API key, an optional AI chat can read the plan you have entered and answer questions about it, but it works [on top of the planner's real calculations, not instead of them](/blog/what-an-ai-retirement-planner-should-and-should-not-do.html).
 
 The planner does not make decisions for you. It gives you a structured way to review options, which is the whole point of a plan you can question.
 

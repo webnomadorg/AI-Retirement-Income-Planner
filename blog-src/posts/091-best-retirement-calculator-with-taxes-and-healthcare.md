@@ -11,6 +11,7 @@
 **Calendar priority:** Week 10 post  
 **Content type:** comparison
 **Published:** 2026-07-09
+**Updated:** 2027-01-01  
 **Image 1 alt:** Illustration of a retirement calculator dashboard connecting savings, taxes, healthcare, Social Security, and income projections.
 
 **Search intent:** The reader wants to find or evaluate a retirement calculator that includes taxes and healthcare costs, especially Social Security taxation, Roth conversions, RMDs, ACA coverage before Medicare, Medicare costs, and IRMAA.
@@ -167,7 +168,7 @@ A healthcare-aware calculator should include:
 
 HealthCare.gov says Marketplace savings are based on expected household income for the year of coverage. That means a retirement withdrawal can affect healthcare cost before Medicare.
 
-Medicare.gov explains that Medicare costs can include premiums, deductibles, coinsurance, copayments, and prescription drug costs. It also lists the standard 2026 Part B premium as $202.90.
+Medicare.gov explains that Medicare costs can include premiums, deductibles, coinsurance, copayments, and prescription drug costs. The standard Part B premium for 2027 is $209.40.
 
 The exact number changes over time.
 
@@ -232,18 +233,18 @@ IRMAA matters because it connects tax planning with Medicare premiums. Large Rot
 
 ### The IRMAA Brackets, In Full
 
-IRMAA is not one threshold. It is a six-step ladder. The figures below are CMS amounts for 2026, and they are surcharges added on top of the standard premium, per person, per month.
+IRMAA is not one threshold. It is a six-step ladder. The figures below are CMS amounts for 2027, and they are surcharges added on top of the standard premium, per person, per month.
 
 | MAGI, single | MAGI, married filing jointly | Part B surcharge | Part D surcharge |
 | --- | --- | --- | --- |
-| Up to $109,000 | Up to $218,000 | none | none |
-| Over $109,000 | Over $218,000 | $81.20 | $14.50 |
-| Over $137,000 | Over $274,000 | $202.90 | $37.50 |
-| Over $171,000 | Over $342,000 | $324.60 | $60.40 |
-| Over $205,000 | Over $410,000 | $446.30 | $83.30 |
-| Over $500,000 | Over $750,000 | $487.00 | $91.00 |
+| Up to $112,000 | Up to $224,000 | none | none |
+| Over $112,000 | Over $224,000 | $83.70 | $15.40 |
+| Over $141,000 | Over $282,000 | $209.40 | $39.70 |
+| Over $177,000 | Over $354,000 | $335.00 | $64.00 |
+| Over $212,000 | Over $424,000 | $460.60 | $88.30 |
+| $500,000 or more | $750,000 or more | $502.40 | $96.40 |
 
-The standard Part B premium is $202.90 a month in 2026, up from $185.00 in 2025. Part D depends on the drug plan you choose.
+The standard Part B premium is $209.40 a month in 2027, up from $202.90 in 2026. Part D depends on the drug plan you choose.
 
 One detail in that table is easy to miss. The top bracket, $500,000 single and $750,000 jointly, is fixed in statute rather than adjusted for inflation each year, at least through 2028. The other thresholds move with CPI. The top one does not, so it catches slightly more people every year, in the same way the Social Security provisional-income thresholds do.
 
@@ -251,11 +252,11 @@ One detail in that table is easy to miss. The top bracket, $500,000 single and $
 
 IRMAA has no phase-in. You are either below a threshold or you are in the next bracket, and the entire surcharge applies from the first dollar over.
 
-Take a married couple who are both on Medicare. Crossing the first threshold costs $81.20 plus $14.50 per person per month, which is $95.70 each, $191.40 for the couple, and **$2,296.80 over a year**.
+Take a married couple who are both on Medicare. Crossing the first threshold costs $83.70 plus $15.40 per person per month, which is $99.10 each, $198.20 for the couple, and **$2,378.40 over a year**.
 
-That is the difference between a MAGI of $218,000 and a MAGI of $218,001.
+That is the difference between a MAGI of $224,000 and a MAGI of $224,001.
 
-This is the single clearest reason a retirement calculator needs to model income year by year. A tool that applies one average tax rate across retirement cannot show you a cliff, because in its arithmetic no cliff exists. A tool that tracks MAGI in each year can show you that a Roth conversion sized $1,000 too large costs $2,296.80 in Medicare premiums two years later.
+This is the single clearest reason a retirement calculator needs to model income year by year. A tool that applies one average tax rate across retirement cannot show you a cliff, because in its arithmetic no cliff exists. A tool that tracks MAGI in each year can show you that a Roth conversion sized $1,000 too large costs $2,378.40 in Medicare premiums two years later.
 
 ### The Two-Year Lookback Is The Part People Miss
 
@@ -449,25 +450,25 @@ The second set of questions can change the answer.
 
 Take a single question from that list: what happens when Medicare begins.
 
-Both spouses enrolled, at 2026 rates, before anyone has filled a prescription or seen a specialist:
+Both spouses enrolled, at 2027 rates, before anyone has filled a prescription or seen a specialist:
 
 | | Per person, per month | Couple, per year |
 | --- | --- | --- |
-| Part B standard premium | $202.90 | $4,869.60 |
-| Part D, using the planner's default estimate | $40.79 | $978.96 |
-| Base cost, no IRMAA | $243.69 | $5,848.56 |
-| First IRMAA bracket adds | $95.70 | $2,296.80 |
-| Total, first IRMAA bracket | $339.39 | $8,145.36 |
+| Part B standard premium | $209.40 | $5,025.60 |
+| Part D, using the planner's default estimate | $41.33 | $991.92 |
+| Base cost, no IRMAA | $250.73 | $6,017.52 |
+| First IRMAA bracket adds | $99.10 | $2,378.40 |
+| Total, first IRMAA bracket | $349.83 | $8,395.92 |
 
 Part D is the soft figure in that table, because it depends on the drug plan chosen. Part B and the IRMAA surcharges are set by CMS and are the same for everyone in the bracket.
 
 Two things follow, and neither is visible in a savings-balance projection.
 
-The first is that healthcare is a five-figure annual cost for this couple from 65 onward, rising with healthcare inflation for the rest of the plan. It is not a rounding error against a $1,100,000 portfolio, and it arrives every year.
+The first is that premiums alone take about $6,000 a year from this couple from 65 onward, before a supplement, dental care or anything out of pocket, and the figure rises with healthcare inflation for the rest of the plan. It arrives every year.
 
-The second is that the couple controls which row they land on. Their MAGI at 63 decides whether they pay $5,848.56 or $8,145.36 at 65. That is what makes the ACA years and the Roth conversion decision the same decision, and it is why the two cannot sensibly be modeled in separate tools.
+The second is that the couple controls which row they land on. Their MAGI at 63 decides whether they pay $6,017.52 or $8,395.92 at 65. That is what makes the ACA years and the Roth conversion decision the same decision, and it is why the two cannot sensibly be modeled in separate tools.
 
-A calculator that reports only whether the money lasts will answer yes in both cases and never mention the $2,296.80.
+A calculator that reports only whether the money lasts will answer yes in both cases and never mention the $2,378.40.
 
 ## How To Compare Tools
 
@@ -587,6 +588,7 @@ No. The core planner can be used without optional AI. Optional AI/API features c
 - WebNomad product overview: https://webnomad.webflow.io/pages/ai-ready-retirement-income-planner
 - IRS: Required minimum distributions FAQs: https://www.irs.gov/retirement-plans/retirement-plan-and-ira-required-minimum-distributions-faqs
 - SSA: Retirement age and benefit reduction: https://www.ssa.gov/benefits/retirement/planner/agereduction.html
+- CMS, 2027 Medicare Parts A & B Premiums and Deductibles: https://www.cms.gov/newsroom/fact-sheets/2027-medicare-parts-b-premiums-deductibles
 - Medicare.gov: Medicare costs: https://www.medicare.gov/basics/costs/medicare-costs
 - HealthCare.gov: Saving money on health insurance: https://www.healthcare.gov/lower-costs/
 

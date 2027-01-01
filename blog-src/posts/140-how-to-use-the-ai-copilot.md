@@ -10,6 +10,7 @@
 **Suggested URL slug:** how-to-use-the-ai-co-pilot  
 **Image source base:** 140-how-to-use-the-ai-co-pilot  
 **Published:** 2026-07-17  
+**Updated:** 2027-01-01  
 **Calendar priority:** Post-calendar original 150-idea backlog  
 **Content type:** planner feature tutorial and AI workflow guide
 
@@ -43,7 +44,7 @@ The safest workflow is calculator first, AI explanation second, user approval th
 
 ## What The AI Co-Pilot Is For
 
-The AI Co-Pilot is for explanation, review, and structured planning support. It is the practical companion to [how an AI co-pilot can explain a retirement plan](/blog/how-an-ai-co-pilot-can-explain-a-retirement-plan.html).
+The AI Co-Pilot is for explanation, review, and structured planning support. It works on results the planner has already calculated, which is [what separates an AI retirement planner from a chatbot](/blog/what-an-ai-retirement-planner-should-and-should-not-do.html).
 
 It can help you ask better questions about:
 
@@ -62,6 +63,20 @@ It can help you ask better questions about:
 - Report notes.
 
 It should not be treated as the source of truth. The planner's calculations, official sources, contract documents, account records, and professional review still matter.
+
+## Results It Can Put Into Plain English
+
+Much of what the planner shows is accurate but dense. These are good things to ask about:
+
+| What the planner shows | What it means |
+| --- | --- |
+| IRMAA Not Triggered is flagged | Your income in some year is high enough to raise a later Medicare premium |
+| ACA Subsidy Protected is flagged | Your income before 65 puts your health insurance help at risk |
+| Portfolio Survives to End fails | The accounts you spend from run out before your plan ends |
+| Survivor Income Resilience fails | After one death, one Social Security check stops and the survivor pays tax as a single filer |
+| Scenario B ends with less money | Often just more years of withdrawals, such as retiring three years earlier |
+
+Survivor results deserve extra time. Spending rarely falls by half when one spouse dies, while income and tax brackets both shrink. Ask for a before-and-after explanation in plain words, then talk it through together.
 
 ## The Two Main AI Surfaces
 
@@ -93,7 +108,7 @@ The planner's AI setup works like this:
 
 If you use a cloud AI service, assume the prompt content you send to that service leaves the browser and is handled under that service's terms and data controls. If privacy is your main concern, review your provider settings and consider whether local Ollama better fits the task.
 
-Before using AI with sensitive information, follow the basics of [how to use AI safely for retirement planning](/blog/how-to-use-ai-safely-for-retirement-planning.html):
+Before using AI with sensitive information, follow the same basics as [using ChatGPT for retirement planning](/blog/can-chatgpt-help-with-retirement-planning.html):
 
 - Remove details that are not needed.
 - Avoid names, account numbers, passwords, and identifying notes.
@@ -276,6 +291,17 @@ You save the baseline, test each amount in the planner, and review the output yo
 That is the correct rhythm: calculate, explain, test, review.
 
 [IMAGE 140-how-to-use-the-ai-co-pilot 4]
+
+## Do Not Let It Talk You Out Of A Warning
+
+An AI can make a weak result sound comfortable. If Plan Health flags a risk, the co-pilot should help you understand it, not explain it away. Be careful when a reply:
+
+- Calls a failing check harmless without saying why.
+- Skips taxes, health costs or the surviving spouse.
+- Reaches a firm conclusion from incomplete inputs.
+- Suggests new numbers without telling you what they change.
+
+Ask it one more question: "What would have to be true for this warning to matter?"
 
 ## Common Mistakes
 

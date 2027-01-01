@@ -6,6 +6,8 @@
 
 **Published:** 2026-09-09
 
+**Updated:** 2027-01-01
+
 **Category:** Retirement Income
 
 **Primary keyword:** retire with debt  
@@ -194,7 +196,7 @@ Ask:
 - Would delaying Social Security improve survivor income?
 - Would a lump-sum payoff from cash change the claiming decision?
 
-SSA explains that people can receive Social Security retirement benefits while working, but earnings limits can reduce benefits before full retirement age. For 2026, SSA lists an annual earnings limit of $24,480 for people under full retirement age for the entire year, and a higher limit of $65,160 for the year someone reaches full retirement age, counting earnings before that month. Those numbers should be checked each year.
+SSA explains that people can receive Social Security retirement benefits while working, but earnings limits can reduce benefits before full retirement age. For 2027, SSA lists an annual earnings limit of $25,560 for people under full retirement age for the entire year, and a higher limit of $67,920 for the year someone reaches full retirement age, counting earnings before that month. Those numbers should be checked each year.
 
 ### 4. What Happens To The Surviving Spouse?
 

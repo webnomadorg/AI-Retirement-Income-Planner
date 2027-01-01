@@ -191,7 +191,7 @@
 <h2 id="what-the-button-does">What the Button Does</h2>
 <p>A side-by-side table is good at showing you <em>that</em> two plans differ. It is not good at telling you <em>why</em>.</p>
 <p>Say one plan ends with $1.39M and the other with $364k. The table shows the gap. It does not tell you whether that gap comes from the retirement age you changed, or from a larger starting balance, a spouse's Social Security, a different inflation assumption, and a Roth conversion you also changed at the same time. Those are very different conclusions, and only one of them is the decision you were actually testing.</p>
-<p><strong>Ask AI about this comparison</strong> is built for exactly that gap. It takes the comparison you are already looking at and asks the AI to separate the real drivers from the noise. The typical answer ranks the input differences by impact, ties each one to the outcome it moved, spells out the trade-offs, and lists the assumptions worth double-checking. This pairs naturally with the broader idea of <a href="/blog/how-an-ai-co-pilot-can-explain-a-retirement-plan.html">how an AI co-pilot can explain a retirement plan</a>: the calculator produces the numbers, and the AI translates them.</p>
+<p><strong>Ask AI about this comparison</strong> is built for exactly that gap. It takes the comparison you are already looking at and asks the AI to separate the real drivers from the noise. The typical answer ranks the input differences by impact, ties each one to the outcome it moved, spells out the trade-offs, and lists the assumptions worth double-checking. This pairs naturally with the broader habit of <a href="/blog/how-to-use-the-ai-co-pilot.html">asking the AI co-pilot to explain a result</a>: the calculator produces the numbers, and the AI translates them.</p>
 <h2 id="how-to-use-it">How to Use It</h2>
 <p>The button only appears once a comparison is on screen, so there are a few short steps to get there.</p>
 <ol>
@@ -214,7 +214,7 @@
 <li><strong>The saved plan, as figures in the prompt.</strong> The model cannot see your saved slot directly, so the prompt spells it out: the outcome metrics by phase (net income, tax, and ending balances, written as "current vs saved"), followed by a short diff of the input assumptions that differ between the two plans, each written as <code>current → saved</code>.</li>
 </ul>
 <p>That input diff is the important part. Instead of leaving the AI to guess why the numbers moved, the prompt hands it the exact levers that changed, such as <code>ssStartAge: 62 → 70</code>, <code>bal401k: 100000 → 300000</code>, or <code>filingStatus: single → mfj</code>. The prompt then asks the model to explain which of those differences most drive the outcome gap, to lay out the trade-offs, and to flag which assumptions you should verify, and it explicitly tells the model not to choose a plan for you.</p>
-<p>Because the real numbers come from the planner's deterministic engine and the AI only interprets them, the explanation starts from calculated results rather than made-up ones. That is the whole point of <a href="/blog/why-ai-needs-a-retirement-calculator-underneath.html">why AI needs a retirement calculator underneath</a> it.</p>
+<p>Because the real numbers come from the planner's deterministic engine and the AI only interprets them, the explanation starts from calculated results rather than made-up ones. That is the whole point of <a href="/blog/what-an-ai-retirement-planner-should-and-should-not-do.html">why AI needs a retirement calculator underneath</a> it.</p>
 <h2 id="a-worked-example">A Worked Example</h2>
 <p>Suppose you compare a plan named "Retire later (SS70)" against your current plan and the ending balances are $364k versus $1.39M. That is a big gap, and it would be easy to conclude that delaying Social Security to 70 is what created it.</p>
 <p>A good comparison answer pushes back on that. In a real example, the AI ranked the differences and found that the ending-balance gap was driven mostly by two things that had nothing to do with retirement timing: the saved plan started with three times the 401k balance, and it added a spouse's Social Security. Delaying Social Security to 70, the change you were actually testing, was real but smaller, and in the near term it made income <em>tighter</em>, not looser, because it removed eight years of benefits. The answer then flagged the assumptions to reconcile, including a different inflation rate and a Roth conversion that were changed at the same time, and offered to model the timing change on its own so the comparison would be apples-to-apples.</p>
@@ -305,9 +305,9 @@
         <nav class="related-posts" aria-label="Related articles">
   <h2>Related articles</h2>
   <ul>
-      <li><a href="/blog/how-an-ai-co-pilot-can-explain-a-retirement-plan.html">How an AI Co-Pilot Can Explain a Retirement Plan</a> <span class="post-meta">· AI & Retirement</span></li>
       <li><a href="/blog/how-to-use-the-ai-co-pilot.html">How to Use the AI Co-Pilot</a> <span class="post-meta">· AI & Retirement</span></li>
-      <li><a href="/blog/how-to-use-ai-safely-for-retirement-planning.html">How to Use AI Safely for Retirement Planning</a> <span class="post-meta">· AI & Retirement</span></li>
+      <li><a href="/blog/what-an-ai-retirement-planner-should-and-should-not-do.html">AI Retirement Planner: What It Should and Should Not Do</a> <span class="post-meta">· AI & Retirement</span></li>
+      <li><a href="/blog/can-chatgpt-help-with-retirement-planning.html">Can ChatGPT Help With Retirement Planning?</a> <span class="post-meta">· AI & Retirement</span></li>
   </ul>
 </nav>
       </div>

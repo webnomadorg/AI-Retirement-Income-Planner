@@ -6,6 +6,8 @@
 
 **Published:** 2026-10-17
 
+**Updated:** 2027-01-01
+
 **Category:** Retirement Income
 
 **Lead image:** 3
@@ -221,7 +223,7 @@ Before Medicare, HealthCare.gov says retirees who lose job-based coverage before
 
 That means retirement withdrawals can affect [healthcare costs before age 65](/blog/health-insurance-before-medicare-retirement.html). IRA and 401k withdrawals generally count as income for Marketplace purposes.
 
-After Medicare begins, costs still matter. Medicare.gov says what you pay for Medicare depends on coverage choices, services, and providers. For 2026, Medicare.gov lists the standard Part B premium as $202.90 per month, or [higher depending on income](/blog/medicare-irmaa-retirement-income-planning.html).
+After Medicare begins, costs still matter. Medicare.gov says what you pay for Medicare depends on coverage choices, services, and providers. For 2027, the standard Part B premium is $209.40 per month, or [higher depending on income](/blog/medicare-irmaa-retirement-income-planning.html).
 
 Your income-gap plan should show separate healthcare assumptions for:
 

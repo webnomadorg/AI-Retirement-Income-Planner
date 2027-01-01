@@ -6,6 +6,8 @@
 
 **Published:** 2026-07-10
 
+**Updated:** 2027-01-01
+
 **Image 1 alt:** Illustration of a retirement plan hub fed by part-time work, Social Security, portfolio withdrawals, healthcare, and taxes.
 
 **Image 2 alt:** Comparison illustration of three age 62 to 65 bridge strategies: claim Social Security with no part-time work, claim Social Security plus part-time work, and delay Social Security plus part-time work, showing income, taxes, net income, and ending balances.
@@ -76,11 +78,11 @@ If you claim Social Security before full retirement age and keep working, the ea
 
 SSA says you can work while receiving Social Security retirement or survivors benefits. But if you are younger than full retirement age and earn more than the yearly earnings limit, SSA may reduce your benefit amount.
 
-For 2026, SSA says:
+For 2027, SSA says:
 
-- If you are under full retirement age for the entire year, the annual earnings limit is $24,480.
+- If you are under full retirement age for the entire year, the annual earnings limit is $25,560.
 - SSA deducts $1 from benefits for every $2 earned above that limit.
-- In the year you reach full retirement age, the limit is $65,160 for earnings before the month you reach full retirement age.
+- In the year you reach full retirement age, the limit is $67,920 for earnings before the month you reach full retirement age.
 - SSA deducts $1 for every $3 earned above that higher limit.
 - Starting with the month you reach full retirement age, there is no limit on how much you can earn and still receive benefits.
 
@@ -290,9 +292,9 @@ Before relying on part-time work, answer:
 
 Yes. SSA says you can work while receiving Social Security retirement or survivors benefits. If you are younger than full retirement age and earn more than the annual earnings limit, SSA may reduce your benefit amount.
 
-### What is the Social Security earnings limit in 2026?
+### What is the Social Security earnings limit in 2027?
 
-SSA says the 2026 annual earnings limit is $24,480 if you are under full retirement age for the entire year. In the year you reach full retirement age, the 2026 limit is $65,160 for earnings before the month you reach full retirement age.
+SSA says the 2027 annual earnings limit is $25,560 if you are under full retirement age for the entire year. In the year you reach full retirement age, the 2027 limit is $67,920 for earnings before the month you reach full retirement age.
 
 ### Does the earnings test apply after full retirement age?
 
@@ -367,7 +369,7 @@ Snippet 2:
 
 If you plan to work while claiming Social Security before full retirement age, check the earnings test.
 
-For 2026, SSA says the limit is $24,480 if you are under full retirement age all year.
+For 2027, SSA says the limit is $25,560 if you are under full retirement age all year.
 
 That detail can change the plan.
 

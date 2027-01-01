@@ -6,6 +6,8 @@
 
 **Published:** 2026-09-01
 
+**Updated:** 2027-01-01
+
 **Meta description:** The million-dollar retirement target is an average of strangers. Here is why it moved $200,000 in a year, what it cannot know about your situation, and how to find the only number that matters: what your own savings pays per month after tax and healthcare.
 
 **Suggested URL slug:** do-you-need-a-million-dollars-to-retire
@@ -68,9 +70,9 @@ Four things sit entirely outside a portfolio balance, and each can move the answ
 
 ### Guaranteed income you already have
 
-The average Social Security retirement benefit is around $2,071 a month as of January 2026. For a couple with two average benefits, that is roughly $4,100 a month, or close to $50,000 a year, arriving for life and adjusted for inflation.
+The average Social Security retirement benefit is around $2,170 a month as of January 2027. For a couple with two average benefits, that is roughly $4,300 a month, or about $52,000 a year, arriving for life and adjusted for inflation.
 
-Consider what that means. If a household spends $70,000 a year, and $50,000 arrives from Social Security, the portfolio is being asked to produce $20,000, not $70,000. A pension changes it again. So does rental income, part-time work, or a spouse still earning.
+Consider what that means. If a household spends $70,000 a year, and $52,000 arrives from Social Security, the portfolio is being asked to produce $18,000, not $70,000. A pension changes it again. So does rental income, part-time work, or a spouse still earning.
 
 The million-dollar target assumes your savings has to do all the work. For most households it does not.
 
@@ -153,7 +155,7 @@ That figure is the honest version of "is a million enough," because it is comput
 
 Here is a sample plan built to the million-dollar figure, so you can see what it actually produces.
 
-A couple retires at 62 with $1,000,000 spread across four account types: $700,000 in a 401k, $150,000 in a Roth, $120,000 in a taxable equity account, and $30,000 in cash. They take Social Security at 67, two average benefits of $2,071 each. They plan through to age 90, with inflation at 3%. Their withdrawals are heavier in the bridge years from 62 to 67, when there is no Social Security and they are buying their own healthcare, then drop once the benefits start.
+A couple retires at 62 with $1,000,000 spread across four account types: $700,000 in a 401k, $150,000 in a Roth, $120,000 in a taxable equity account, and $30,000 in cash. They take Social Security at 67, two benefits of $2,071 each, the January 2026 average. They plan through to age 90, with inflation at 3%. Their withdrawals are heavier in the bridge years from 62 to 67, when there is no Social Security and they are buying their own healthcare, then drop once the benefits start.
 
 That plan currently spends about $5,673 a month net. Tested against the plain solvency gate, the maximum it sustains is about **$7,506 a month net**, which is roughly 169% of the withdrawals they had planned, and about **$5,774 a month in today's money** after inflation is stripped out.
 
@@ -256,7 +258,7 @@ Start with twelve months of actual spending, add healthcare and taxes, then subt
 
 ### Does Social Security count toward my retirement number?
 
-Yes, and it is usually the largest single item people leave out. The average retirement benefit is around $2,071 a month as of January 2026, and it is adjusted for inflation each year. Two average benefits come to roughly $50,000 a year, which is a large share of many households' spending, and it reduces what the portfolio has to cover by exactly that much.
+Yes, and it is usually the largest single item people leave out. The average retirement benefit is around $2,170 a month as of January 2027, and it is adjusted for inflation each year. Two average benefits come to roughly $52,000 a year, which is a large share of many households' spending, and it reduces what the portfolio has to cover by exactly that much.
 
 ### Why does the account type matter as much as the balance?
 
