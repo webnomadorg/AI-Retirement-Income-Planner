@@ -8,7 +8,7 @@
 
 **Image 1 alt:** Illustrated comparison titled Pension Choices. On the left, Pension Lump Sum is a golden egg marked with a dollar sign in a nest, beside stacks of coins and a book labeled Retirement Account. On the right, Monthly Pension is a desk calendar, a pension payment check and a mailbox. A row of icons below names six trade-offs: flexibility, guaranteed income, taxes, survivor benefits, inflation and investment risk.
 
-**Published:** 2026-10-21
+**Published:** 2027-01-01
 
 **Category:** Retirement Income
 
