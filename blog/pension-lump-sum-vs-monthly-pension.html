@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pension Lump Sum vs Monthly Pension: What Should You Model?</title>
+<!-- Google Analytics + Meta Pixel — on every page (visible here in the source).
+     Consent starts DENIED, except for a visitor who has ALREADY accepted: their saved
+     choice is read synchronously right here, BEFORE gtag('config') sends the page_view.
+     ⚠ This has to happen in <head> and nowhere else. consent.js is deferred, so until
+     2026-08-31 it restored a saved 'granted' AFTER the page_view had already gone out as
+     gcs=G100 (consent denied) — and gtag never re-sends a page_view. Every pageview by
+     every visitor, consenting or not, was reported as a cookieless denied ping, which GA4
+     only turns back into users through behavioural modelling this site is far too small to
+     qualify for. Measured that day: GA4 saw roughly a quarter of the traffic the cookieless
+     Vercel Web Analytics did. The Meta pixel never had this bug — fbq QUEUES events while
+     revoked and flushes them on grant, which is why Facebook's numbers looked right and
+     Google's did not. Keep this block byte-identical across every page; page_build.py
+     propagates it from partials/head-analytics.html and --check flags any page left behind. -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-6VX12DHPY3"></script>
+<script>
+  window.wnConsent = (function () {
+    try { return localStorage.getItem('wn-consent') === 'granted' ? 'granted' : 'denied'; }
+    catch (e) { return 'denied'; }
+  })();
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('consent', 'default', {
+    ad_storage: window.wnConsent,
+    ad_user_data: window.wnConsent,
+    ad_personalization: window.wnConsent,
+    analytics_storage: window.wnConsent
+  });
+  gtag('js', new Date());
+  gtag('config', 'G-6VX12DHPY3');
+</script>
+<!-- Meta Pixel. Revoked BEFORE init unless the visitor already accepted (Meta requires that
+     order); while revoked fbq queues events and flushes them when consent.js grants. -->
+<script>
+  !function(f,b,e,v,n,t,s)
+  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+  n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];
+  s.parentNode.insertBefore(t,s)}(window,document,'script',
+  'https://connect.facebook.net/en_US/fbevents.js');
+  if (window.wnConsent !== 'granted') fbq('consent', 'revoke');
+  fbq('init', '2106222783607307');
+  fbq('track', 'PageView');
+</script>
+<script src="/assets/js/consent.js" defer></script>
+<meta name="description" content="Choosing a pension lump sum or monthly pension can affect income, taxes, survivor benefits, inflation risk, liquidity, and retirement confidence. Learn what to compare.">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://airetirementincomeplanner.com/blog/pension-lump-sum-vs-monthly-pension.html">
+<!-- Open Graph / social -->
+<meta property="og:type" content="article">
+<meta property="og:title" content="Pension Lump Sum vs Monthly Pension: What Should You Model?">
+<meta property="og:description" content="Choosing a pension lump sum or monthly pension can affect income, taxes, survivor benefits, inflation risk, liquidity, and retirement confidence. Learn what to compare.">
+<meta property="og:image" content="https://airetirementincomeplanner.com/assets/img/blog/pension-lump-sum-vs-monthly-pension-1.webp">
+<meta property="og:url" content="https://airetirementincomeplanner.com/blog/pension-lump-sum-vs-monthly-pension.html">
+<meta property="article:published_time" content="2026-10-21">
+<meta property="article:modified_time" content="2026-10-21">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="application/rss+xml" title="AI Retirement Income Planner Blog" href="/blog/feed.xml">
+<link rel="stylesheet" href="/assets/css/styles.css">
+<script>!function(){var e=document.documentElement,t=localStorage.getItem('wn-theme'),d='1'===localStorage.getItem('wn-dark');t&&e.setAttribute('data-theme',t);d&&e.classList.add('dark')}();</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BlogPosting", "headline": "Pension Lump Sum vs Monthly Pension: What Should You Model?", "description": "Choosing a pension lump sum or monthly pension can affect income, taxes, survivor benefits, inflation risk, liquidity, and retirement confidence. Learn what to compare.", "datePublished": "2026-10-21", "dateModified": "2026-10-21", "mainEntityOfPage": "https://airetirementincomeplanner.com/blog/pension-lump-sum-vs-monthly-pension.html", "author": {"@type": "Organization", "name": "WebNomad Studio", "url": "https://airetirementincomeplanner.com"}, "publisher": {"@type": "Organization", "name": "WebNomad Studio", "url": "https://airetirementincomeplanner.com", "logo": {"@type": "ImageObject", "url": "https://airetirementincomeplanner.com/assets/img/og-cover.png"}}, "image": "https://airetirementincomeplanner.com/assets/img/blog/pension-lump-sum-vs-monthly-pension-1.webp"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://airetirementincomeplanner.com/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://airetirementincomeplanner.com/blog.html"}, {"@type": "ListItem", "position": 3, "name": "Retirement Income", "item": "https://airetirementincomeplanner.com/blog.html#cat=retirement-income"}, {"@type": "ListItem", "position": 4, "name": "Pension Lump Sum vs Monthly Pension: What Should You Model?", "item": "https://airetirementincomeplanner.com/blog/pension-lump-sum-vs-monthly-pension.html"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is a pension lump sum better than a monthly pension?", "acceptedAnswer": {"@type": "Answer", "text": "Not always. A lump sum gives control and liquidity, while a monthly pension gives predictable income. The better choice depends on taxes, health, survivor needs, inflation, investment risk, and spending."}}, {"@type": "Question", "name": "Is a monthly pension guaranteed?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on the plan. The Department of Labor says PBGC guarantees some benefits for participants in most private defined benefit plans if a plan terminates without enough money, subject to limits. Other plan types may have different protections."}}, {"@type": "Question", "name": "Is a pension lump sum taxable?", "acceptedAnswer": {"@type": "Answer", "text": "It can be. A lump sum sent directly to a traditional IRA is generally taxed only as you withdraw it. Paid to you, the taxable part is income that year unless you roll it over within 60 days, and the plan withholds 20%. Get personal tax advice before choosing."}}, {"@type": "Question", "name": "Should married retirees choose a survivor pension?", "acceptedAnswer": {"@type": "Answer", "text": "Often it deserves careful modeling. A joint-and-survivor option may reduce the starting payment but protect the surviving spouse. In most private plans it is also the default for married participants, and choosing anything else needs the spouse's written consent. Compare it with single-life and lump-sum options."}}, {"@type": "Question", "name": "Does inflation matter for pension choices?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. A pension without cost-of-living increases may lose purchasing power over time. A lump sum may have growth potential but carries investment risk."}}, {"@type": "Question", "name": "Can a lump sum be rolled into an IRA?", "acceptedAnswer": {"@type": "Answer", "text": "Some lump sums may be eligible for rollover, depending on the plan and facts. Check plan documents and speak with a tax professional before making the election."}}, {"@type": "Question", "name": "Should I compare pension choices with Social Security timing?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Pension income, Social Security timing, taxes, Medicare costs, survivor income, and withdrawals all interact."}}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="container nav">
+    <a class="brand" href="/" aria-label="WebNomad Studio — home">
+      <img class="logo" src="/assets/img/everwise-mark.svg" alt="" width="38" height="38">
+      <span><span class="brand-name">WebNomad</span><span class="brand-tagline">Confident today. Secure tomorrow.</span></span>
+    </a>
+    <!-- Outside .nav-panel on purpose. The panel collapses into the hamburger below 1500px, so a
+         search button inside it would be invisible on every laptop and phone — buried under two
+         taps. Here it sits beside the hamburger and stays reachable at every width. -->
+    <button class="nav-search" id="navSearch" aria-label="Search the site" aria-haspopup="dialog" aria-expanded="false" title="Search (Ctrl+K)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="16" height="16"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+    </button>
+    <button class="nav-toggle" aria-label="Open menu" aria-controls="nav-panel" aria-expanded="false"><span></span></button>
+    <div class="nav-panel" id="nav-panel">
+      <ul class="nav-links">
+        <li><a href="/">Home</a></li>
+        <li><a href="/products.html">Products</a></li>
+        <li><a href="/features.html">Features</a></li>
+        <li><a href="/how-it-works.html">How It Works</a></li>
+        <li><a href="/getting-started.html">Getting Started</a></li>
+        <li><a href="/sessions.html">1-on-1 Sessions</a></li>
+        <li><a href="/blog.html" aria-current="page">Blog</a></li>
+        <li><a href="/faq.html">FAQ</a></li>
+      </ul>
+      <div class="nav-theme">
+        <button class="dark-toggle" id="darkToggle" aria-label="Toggle dark mode" title="Toggle dark mode">
+          <svg class="icon-moon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg class="icon-sun" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        </button>
+        <select class="theme-select" id="themeSelect" aria-label="Choose color theme">
+          <option value="">Quiet Fintech</option>
+          <option value="soft">Soft Consumer</option>
+          <option value="editorial">Editorial</option>
+          <option value="pro">Pro Dashboard</option>
+          <option value="contrast">High Contrast</option>
+        </select>
+      </div>
+      <div class="nav-cta">
+        <a class="btn btn-primary btn-sm" href="/products.html" aria-label="Buy the planner"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="16" height="16"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>Buy now</a>
+      </div>
+    </div>
+  </div>
+  <!-- Sale bar. Empty until assets/js/sale.js fills it from /api/sale, so a promotion can start
+       and stop with no deploy.
+
+       ⚠ It must live INSIDE the site-header element. page_build.py rewrites pages by matching
+       that element with a non-greedy regex, so anything below the closing tag would not
+       propagate and would show as permanent --check drift. For the same reason, never write
+       that closing tag anywhere in here — not even inside a comment like this one. The regex
+       stops at the first one it sees, which truncates the header it writes into all 90 pages
+       and leaves the remainder loose in the body. Nothing errors; the check even goes green
+       again on the next run, because the first match is clean and the wreckage sits after it. -->
+  <div id="saleBar" class="sale-bar" hidden></div>
+  <!-- Reserve the 30px before first paint, exactly as the theme snippet in <head> restores dark
+       mode before first paint, and for the same reason: sale.js is deferred, so without this the
+       bar would arrive after the page had already been drawn and shove the hero down under the
+       reader's eyes. This only decides WHETHER to make room; sale.js remains the single source
+       of what the bar actually says. -->
+  <script>try{var s=JSON.parse(sessionStorage.getItem('wn-sale')||'null');if(s&&s.active&&s.id!==localStorage.getItem('wn-sale-dismissed')&&Date.parse(s.endsAt)>Date.now()){document.documentElement.classList.add('has-sale');document.getElementById('saleBar').hidden=false}}catch(e){}</script>
+</header>
+
+<!-- Reading progress. Driven entirely by a CSS scroll-timeline, so there is no scroll
+     listener and no JavaScript at all. Sits outside <main> because search_build.py reads
+     <main> and this element carries no content. -->
+<div class="read-progress" aria-hidden="true"></div>
+
+<main id="main">
+  <article class="section post-page">
+    <div class="container">
+      <div class="post-article">
+        <nav class="post-breadcrumb" aria-label="Breadcrumb">
+          <a href="/">Home</a> <span aria-hidden="true">›</span>
+          <a href="/blog.html">Blog</a> <span aria-hidden="true">›</span>
+          <a href="/blog.html#cat=retirement-income">Retirement Income</a>
+        </nav>
+        <header class="post-header">
+          <h1>Pension Lump Sum vs Monthly Pension: What Should You Model?</h1>
+          <p class="post-meta"><span class="cat-badge">Retirement Income</span> · Published October 21, 2026 · 15 min read</p>
+        </header>
+        <details class="post-toc">
+  <summary>On this page</summary>
+  <ul>
+      <li><a href="#short-answer">Short Answer</a></li>
+      <li><a href="#why-the-pension-election-is-usually-permanent">Why The Pension Election Is Usually Permanent</a></li>
+      <li><a href="#what-a-monthly-pension-gives-you">What A Monthly Pension Gives You</a></li>
+      <li><a href="#what-a-pension-lump-sum-gives-you">What A Pension Lump Sum Gives You</a></li>
+      <li><a href="#the-survivor-decision">The Survivor Decision</a></li>
+      <li><a href="#inflation-can-change-the-answer">Inflation Can Change The Answer</a></li>
+      <li><a href="#taxes-matter">Taxes Matter</a></li>
+      <li><a href="#who-carries-the-investment-risk">Who Carries The Investment Risk</a></li>
+      <li><a href="#what-happens-if-the-pension-plan-fails">What Happens If The Pension Plan Fails</a></li>
+      <li><a href="#liquidity-reaching-the-money-when-you-need-it">Liquidity: Reaching The Money When You Need It</a></li>
+      <li><a href="#a-lump-sum-vs-monthly-pension-example">A Lump Sum vs Monthly Pension Example</a></li>
+      <li><a href="#how-to-model-the-pension-decision-in-the-planner">How To Model The Pension Decision In The Planner</a></li>
+      <li><a href="#questions-to-ask-before-choosing-a-pension-option">Questions To Ask Before Choosing A Pension Option</a></li>
+      <li><a href="#when-the-monthly-pension-may-be-worth-favoring">When The Monthly Pension May Be Worth Favoring</a></li>
+      <li><a href="#when-the-lump-sum-may-be-worth-favoring">When The Lump Sum May Be Worth Favoring</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#sources">Sources</a></li>
+      <li><a href="#educational-disclaimer">Educational Disclaimer</a></li>
+  </ul>
+</details>
+        <div class="post-body">
+<h2 id="short-answer">Short Answer</h2>
+<p>A pension lump sum gives you control and flexibility. A monthly pension gives you predictable income, often for life.</p>
+<p>Neither choice is automatically better.</p>
+<p>The right answer depends on:</p>
+<ul>
+<li>Your health and life expectancy</li>
+<li>Your spouse or survivor needs</li>
+<li>Your spending needs</li>
+<li>Inflation risk</li>
+<li>Investment risk</li>
+<li>Tax treatment</li>
+<li>Liquidity needs</li>
+<li>Whether the pension has cost-of-living increases</li>
+<li>Whether the plan is financially protected</li>
+<li>How the choice affects the full retirement income plan</li>
+</ul>
+<p>The real question is:</p>
+<p>What happens to your retirement plan if you take the lump sum, compared with monthly income?</p>
+<figure class="shot post-img">
+<img src="/assets/img/blog/pension-lump-sum-vs-monthly-pension-1.webp" alt="Illustrated comparison titled Pension Choices. On the left, Pension Lump Sum is a golden egg marked with a dollar sign in a nest, beside stacks of coins and a book labeled Retirement Account. On the right, Monthly Pension is a desk calendar, a pension payment check and a mailbox. A row of icons below names six trade-offs: flexibility, guaranteed income, taxes, survivor benefits, inflation and investment risk." width="1400" height="875" loading="lazy">
+</figure>
+
+<aside class="cta-box cta-soft">
+  <p>The AI Retirement Income Planner lets you model the monthly pension, the survivor option and the lump sum as separate versions of your plan, then compare net income, tax and ending balances phase by phase.</p>
+  <p class="cta-box-action"><a class="btn btn-primary btn-sm" href="/demo.html">See it in the demo</a></p>
+</aside>
+<h2 id="why-the-pension-election-is-usually-permanent">Why The Pension Election Is Usually Permanent</h2>
+<p>Pension decisions can shape the rest of retirement.</p>
+<p>The U.S. Department of Labor says a defined benefit plan promises a specific monthly benefit at retirement. The benefit may be stated as a dollar amount or calculated using a formula based on salary, age, and years of service.</p>
+<p>Traditionally, these plans pay monthly annuity payments that continue for life. Some plans may offer other payment options, including a lump sum.</p>
+<p>That creates a difficult choice:</p>
+<ul>
+<li>Take steady monthly income.</li>
+<li>Take control of a lump sum.</li>
+</ul>
+<p>One choice may feel safer. The other may feel more flexible. The best answer depends on the whole household plan.</p>
+<p>There is rarely a second chance. The Consumer Financial Protection Bureau calls the lump sum a one-time choice, and a monthly election is usually just as final once payments begin. Check your plan's rules and its deadline before you sign.</p>
+<h2 id="what-a-monthly-pension-gives-you">What A Monthly Pension Gives You</h2>
+<p>A monthly pension can provide predictable income for life, which is the role <a href="/blog/gross-net-real-retirement-income.html">a retirement income floor</a> is meant to fill.</p>
+<p>That can help cover essential expenses such as:</p>
+<ul>
+<li>Housing</li>
+<li>Food</li>
+<li>Utilities</li>
+<li>Insurance</li>
+<li>Medicare premiums</li>
+<li>Transportation</li>
+<li>Basic taxes</li>
+</ul>
+<p>Monthly income can also reduce the pressure to sell investments during a weak market.</p>
+<p>The tradeoff is that a pension may have limited flexibility. Depending on the option you choose, the payment may stop at death, continue at a reduced amount for a spouse, or continue for a set period.</p>
+<p>If the pension has no cost-of-living adjustment, the payment may lose purchasing power over time.</p>
+<h2 id="what-a-pension-lump-sum-gives-you">What A Pension Lump Sum Gives You</h2>
+<p>A lump sum gives you control over the money.</p>
+<p>Potential advantages:</p>
+<ul>
+<li>Investment flexibility</li>
+<li>Liquidity</li>
+<li>Ability to leave remaining assets to heirs</li>
+<li>Ability to coordinate withdrawals with taxes</li>
+<li>More control over timing</li>
+<li>Potential for growth</li>
+</ul>
+<p>Potential risks:</p>
+<ul>
+<li>Investment losses</li>
+<li>Overspending</li>
+<li>Sequence risk early in retirement</li>
+<li>Tax mistakes</li>
+<li>Poor rollover decisions</li>
+<li>Less guaranteed income</li>
+<li>More responsibility for the retiree or surviving spouse</li>
+</ul>
+<p>A lump sum can be powerful in the right plan. It can also shift risk from the pension plan to you.</p>
+<!-- IMAGE PLACEHOLDER: App screenshot: Show the Saved plans panel after clicking Compare, with the current plan (lump sum rolled over) beside a saved version named "Monthly pension", so the net income, tax and ending balance rows for each phase are readable. Purpose: show readers that the pension choice should be compared as full plans, not only by monthly payment or lump sum size. Suggested alt text: "Saved plans comparison in the AI Retirement Income Planner, showing a lump-sum version beside a monthly pension version phase by phase." -->
+
+<h2 id="the-survivor-decision">The Survivor Decision</h2>
+<p>For married couples, the survivor option may be the most important part of the pension choice.</p>
+<p>A single-life pension may pay the highest monthly amount, but payments may stop when the pension holder dies. A joint-and-survivor option may pay less at first but continue to the surviving spouse.</p>
+<p>In most private plans, this is not one person's decision. The IRS says a defined benefit plan must pay a married participant a joint-and-survivor annuity, with at least 50% continuing to the surviving spouse, unless the couple agrees in writing to something else. A notary or plan representative has to witness the spouse's consent. Very small benefits are an exception, and government and church plans may follow different rules.</p>
+<p>The Department of Labor explains that plan information and payment options are found in plan documents, and retirees should understand when and how benefits can be paid.</p>
+<p>Before choosing, compare:</p>
+<ul>
+<li>Single-life monthly pension</li>
+<li>Joint-and-survivor pension</li>
+<li>Lump sum invested for both spouses</li>
+<li>Lump sum plus partial annuity</li>
+<li>Survivor Social Security income</li>
+<li>Survivor taxes</li>
+<li>Survivor healthcare costs</li>
+<li>Housing costs after the first death</li>
+</ul>
+<p>Taxes belong on that list because a surviving spouse usually files as single, so <a href="/blog/survivor-benefits-widows-tax-cliff.html">the same income can be taxed more heavily</a>.</p>
+<p>The pension choice should protect the household, not only maximize the first monthly check.</p>
+<h2 id="inflation-can-change-the-answer">Inflation Can Change The Answer</h2>
+<p>A monthly pension can feel strong at retirement and weaker years later if payments do not rise. That erosion is the subject of <a href="/blog/inflation-and-real-retirement-income.html">inflation and real income</a>: a fixed payment loses purchasing power every year even when the number on the statement never changes.</p>
+<p>Ask whether the pension includes:</p>
+<ul>
+<li>A cost-of-living adjustment</li>
+<li>A fixed annual increase</li>
+<li>No increase</li>
+<li>A capped increase</li>
+</ul>
+<p>Then model future buying power.</p>
+<p>For example, a $3,500 monthly pension with no inflation adjustment may cover a large share of spending at age 65. After 20 years of 3% inflation, at age 85, the same check buys about what $1,940 bought at the start.</p>
+<p>A lump sum may have investment growth potential, but it also has market risk. A monthly pension may reduce market risk, but it may carry inflation risk.</p>
+<p>The plan should compare both.</p>
+<h2 id="taxes-matter">Taxes Matter</h2>
+<p>Pension and lump-sum taxation can be complicated.</p>
+<p>IRS Publication 575 covers pension and annuity income. It explains that pension and annuity income can be fully or partly taxable depending on whether the taxpayer has a cost or investment in the contract.</p>
+<p>A monthly pension may create taxable income each year. A lump sum may be taxable if taken directly, or it may be eligible for rollover depending on the plan and the facts. Either way it lands in the same tax picture described in <a href="/blog/how-taxes-change-retirement-income.html">how taxes change the shape of retirement income</a>.</p>
+<p>How the lump sum is paid matters most. Sent directly to a traditional IRA, it is generally not taxed until you withdraw it. Paid to you instead, the taxable part counts as income that year unless you complete a rollover within 60 days, and the plan has to withhold 20% up front. Before age 59½, a 10% additional tax may apply as well. A single high-income year can also <a href="/blog/medicare-irmaa-retirement-income-planning.html">raise Medicare premiums two years later</a>.</p>
+<p>Tax issues to review:</p>
+<ul>
+<li>Is the pension payment fully taxable?</li>
+<li>Is any part a return of after-tax contributions?</li>
+<li>Is the lump sum eligible for rollover?</li>
+<li>What happens if the lump sum is paid directly?</li>
+<li>Will income affect Medicare IRMAA?</li>
+<li>Will income affect Social Security taxation?</li>
+<li>How does the choice affect RMDs later?</li>
+<li>What happens to the surviving spouse's tax picture?</li>
+</ul>
+<p>This is a place to involve a tax professional before signing election forms.</p>
+<!-- IMAGE PLACEHOLDER: App screenshot: Show one phase card from the monthly pension version of a sample plan, with the US pension / disability line, the federal income tax line and the net income block visible. Purpose: show that the pension amount is not the spendable amount. Suggested alt text: "Phase card in the AI Retirement Income Planner showing a monthly pension, the federal income tax on it, and net income after tax and healthcare." -->
+
+<h2 id="who-carries-the-investment-risk">Who Carries The Investment Risk</h2>
+<p>Taking the lump sum means you become responsible for investing and withdrawing the money.</p>
+<p>That may be fine if:</p>
+<ul>
+<li>You have a sound investment plan.</li>
+<li>You can tolerate market swings.</li>
+<li>You have cash reserves.</li>
+<li>You understand withdrawal risk.</li>
+<li>You have a spouse or trusted helper who can manage the plan if needed.</li>
+</ul>
+<p>It may be risky if:</p>
+<ul>
+<li>You need the money for essential spending.</li>
+<li>You are uncomfortable with market losses.</li>
+<li>You may overspend.</li>
+<li>You are vulnerable to sales pressure or fraud.</li>
+<li>You do not have a clear withdrawal plan.</li>
+</ul>
+<p>The monthly pension transfers some investment and longevity risk away from you. The lump sum gives you control but asks you to manage those risks.</p>
+<h2 id="what-happens-if-the-pension-plan-fails">What Happens If The Pension Plan Fails</h2>
+<p>The Department of Labor says the Pension Benefit Guaranty Corporation guarantees some amount of benefits for participants in most private defined benefit plans if the plan terminates without enough money to pay all promised benefits, subject to limits.</p>
+<p>That protection is not the same as saying every promised dollar is guaranteed in every case.</p>
+<p>Before deciding, review:</p>
+<ul>
+<li>Whether the plan is private, public, church, or another type</li>
+<li>Whether PBGC protection applies</li>
+<li>Plan funding notices</li>
+<li>Employer financial health</li>
+<li>Whether benefits exceed guarantee limits</li>
+<li>What happens if the plan changes or terminates</li>
+</ul>
+<p>If the pension is from a public employer or church plan, different protections may apply. Read the plan documents carefully.</p>
+<h2 id="liquidity-reaching-the-money-when-you-need-it">Liquidity: Reaching The Money When You Need It</h2>
+<p>Monthly pension income can be dependable, but it may not help with large one-time expenses.</p>
+<p>Lump sums can provide liquidity for:</p>
+<ul>
+<li>Home repairs</li>
+<li>Relocation</li>
+<li>Family support</li>
+<li>Long-term care planning</li>
+<li>Medical costs</li>
+<li>Emergency reserves</li>
+<li>Debt payoff</li>
+</ul>
+<p>But liquidity is only useful if it is managed well. A lump sum that is spent too quickly can leave the retiree with less income later.</p>
+<p>The right question is:</p>
+<p>Does the household need more guaranteed income or more flexible capital?</p>
+<h2 id="a-lump-sum-vs-monthly-pension-example">A Lump Sum vs Monthly Pension Example</h2>
+<p>Suppose a retiree can choose:</p>
+<ul>
+<li>$3,200 per month for life</li>
+<li>$2,700 per month with survivor protection</li>
+<li>$540,000 lump sum</li>
+</ul>
+<p>The highest monthly income is the single-life pension. But if the retiree is married, the survivor option may matter more. The lump sum may look appealing because it can be invested, but it must support withdrawals, taxes, market risk, inflation, and survivor needs.</p>
+<p>The decision should compare:</p>
+<ul>
+<li>Monthly income at age 65</li>
+<li>Income at age 85</li>
+<li>Survivor income</li>
+<li>Taxes</li>
+<li>Medicare premium exposure</li>
+<li>Investment risk</li>
+<li>Ending balances</li>
+<li>Spending flexibility</li>
+<li>Stress test results</li>
+</ul>
+<p>The best answer may change when the spouse, taxes, and inflation are included.</p>
+<!-- IMAGE PLACEHOLDER: Generated image: A three-column comparison chart labeled Single-Life Pension, Joint-and-Survivor Pension, Lump Sum. Rows include monthly income, survivor protection, liquidity, inflation risk, investment risk, and taxes. Prompt for ChatGPT Images 2: "Create a clean retirement planning comparison chart with three columns: Single-Life Pension, Joint-and-Survivor Pension, Lump Sum. Include rows for monthly income, survivor protection, liquidity, inflation risk, investment risk, and taxes. Professional white background, muted blue, green, and gold accents, no logos, no tiny text." Suggested alt text: "Comparison chart for single-life pension, joint-and-survivor pension, and lump sum pension choices." -->
+
+<h2 id="how-to-model-the-pension-decision-in-the-planner">How To Model The Pension Decision In The Planner</h2>
+<p>Use this workflow in the AI Retirement Income Planner:</p>
+<ol>
+<li>Build the baseline plan without the pension: balances, Social Security, filing status, and the withdrawals in each phase.</li>
+<li>For the monthly pension, open Edit values and go to the Income streams card. Enter the amount and start age in the US pension / disability fields, and leave the end age blank if it pays for life. If you have several benefits, this guide shows <a href="/blog/where-to-enter-retirement-income.html">which box each type of income belongs in</a>.</li>
+<li>Set the pension's COLA rate. If the payment never rises, enter 0. A blank box follows general inflation, which makes a level pension look far better than it is.</li>
+<li>If you are married, tick the survivor scenario under Filing status &amp; spouse SS and set the US pension to survivor percentage. Use 0 for a single-life pension, or the percentage in your plan documents for a joint-and-survivor one. The box starts at 100.</li>
+<li>Save that version in Saved plans. Change the amount and the survivor percentage to model the joint-and-survivor option, and save it as a second version.</li>
+<li>For the lump sum, set the pension back to 0 and add the money on the Lump sums tab as Money in. Paid into the 401k / IRA, it is treated as a rollover and taxed as you withdraw it. Paid into cash or a brokerage account, tick "Taxable income in the year it arrives."</li>
+<li>Raise the 401(k) withdrawals in each phase to replace the pension income, then save the third version. Without that step you would be comparing a paycheck with money nobody is spending.</li>
+<li>In Saved plans, use <a href="/blog/save-load-compare-retirement-scenarios.html">Compare to put a saved version beside the plan on screen</a>. It lists net income, tax and ending balances for every phase.</li>
+<li>Read the tax and net income lines on the phase cards, and use the Tax &amp; ACA tab to see where each phase sits against the ACA and IRMAA thresholds.</li>
+<li>Run the Stress test on each version. It combines four inflation rates with three levels of return. A pension with a COLA of 0 stays level in every row, so the high-inflation rows show what that costs. The low-return cells show what the lump sum risks.</li>
+<li>If you are married, open What-if? and read the survivor section, then check Survivor Income Resilience in Plan Health.</li>
+<li>Open Balance for the account totals over time, and Drawdown to see how different withdrawal strategies would use the lump sum.</li>
+<li>Finish on the Confidence tab, which puts the Plan Confidence score beside the Monte Carlo and historical results.</li>
+</ol>
+<p>If part of the appeal is turning the lump sum into income yourself, each Money in event has an Evaluate as annuity button. It opens the Annuities tab with the amount filled in, for a single-life or joint-life payout at a rate you enter.</p>
+<p>The planner cannot evaluate a specific pension contract for legal sufficiency. It can help you see how each election changes the retirement income plan.</p>
+<!-- IMAGE PLACEHOLDER: App screenshot: Show the Confidence tab for the lump-sum version of a sample plan, with the Plan Confidence score and the Checklist, Monte Carlo and Historical results visible. Purpose: show that the best pension option should improve full-plan durability, not only one metric. Suggested alt text: "Confidence tab in the AI Retirement Income Planner showing the score, Monte Carlo and historical results for a plan that takes the pension lump sum." -->
+
+<h2 id="questions-to-ask-before-choosing-a-pension-option">Questions To Ask Before Choosing A Pension Option</h2>
+<p>Before signing the pension election, ask:</p>
+<ul>
+<li>Is the election permanent?</li>
+<li>What are all available payment options?</li>
+<li>What is the single-life monthly amount?</li>
+<li>What are the survivor benefit options?</li>
+<li>Does the pension include inflation adjustments?</li>
+<li>What is the lump sum amount?</li>
+<li>Is the lump sum eligible for rollover?</li>
+<li>What taxes apply if I take cash directly?</li>
+<li>What happens if I die soon after retirement?</li>
+<li>What happens if my spouse outlives me by 20 years?</li>
+<li>What happens if inflation is higher than expected?</li>
+<li>What happens if markets fall after taking the lump sum?</li>
+<li>What plan protections apply?</li>
+<li>How strong is the rest of the household plan?</li>
+<li>Do I have enough liquid assets either way?</li>
+</ul>
+<h2 id="when-the-monthly-pension-may-be-worth-favoring">When The Monthly Pension May Be Worth Favoring</h2>
+<p>The monthly pension may deserve more weight if:</p>
+<ul>
+<li>You need predictable income for essential expenses.</li>
+<li>You are worried about outliving savings.</li>
+<li>You do not want investment responsibility.</li>
+<li>You have limited liquid assets but stable spending.</li>
+<li>You expect to live a long time.</li>
+<li>A survivor option protects your spouse.</li>
+<li>The pension has inflation protection.</li>
+</ul>
+<h2 id="when-the-lump-sum-may-be-worth-favoring">When The Lump Sum May Be Worth Favoring</h2>
+<p>The lump sum may deserve more weight if:</p>
+<ul>
+<li>You have a strong investment and withdrawal plan.</li>
+<li>You need flexibility or liquidity.</li>
+<li>You have other guaranteed income.</li>
+<li>You want more control over what your heirs receive.</li>
+<li>You have serious health concerns.</li>
+<li>The monthly pension has weak survivor protection.</li>
+<li>Your retirement plan still holds up under stress testing when you take the lump sum.</li>
+</ul>
+<p>These are reasons to model the option, not automatic rules.</p>
+<aside class="cta-box cta-demo">
+  <p>Open the live demo and read the net income block on the first and last phase cards. The sample plan has no pension, but it shows the effect to watch for: net income rises in dollars from the first phase to the last, while its value in today's money falls. A monthly pension that never increases loses ground faster.</p>
+  <p class="cta-box-action"><a class="btn btn-primary btn-sm" href="/demo.html">Try the live demo</a></p>
+</aside>
+<h2 id="faq">FAQ</h2>
+<h3 id="is-a-pension-lump-sum-better-than-a-monthly-pension">Is a pension lump sum better than a monthly pension?</h3>
+<p>Not always. A lump sum gives control and liquidity, while a monthly pension gives predictable income. The better choice depends on taxes, health, survivor needs, inflation, investment risk, and spending.</p>
+<h3 id="is-a-monthly-pension-guaranteed">Is a monthly pension guaranteed?</h3>
+<p>It depends on the plan. The Department of Labor says PBGC guarantees some benefits for participants in most private defined benefit plans if a plan terminates without enough money, subject to limits. Other plan types may have different protections.</p>
+<h3 id="is-a-pension-lump-sum-taxable">Is a pension lump sum taxable?</h3>
+<p>It can be. A lump sum sent directly to a traditional IRA is generally taxed only as you withdraw it. Paid to you, the taxable part is income that year unless you roll it over within 60 days, and the plan withholds 20%. Get personal tax advice before choosing.</p>
+<h3 id="should-married-retirees-choose-a-survivor-pension">Should married retirees choose a survivor pension?</h3>
+<p>Often it deserves careful modeling. A joint-and-survivor option may reduce the starting payment but protect the surviving spouse. In most private plans it is also the default for married participants, and choosing anything else needs the spouse's written consent. Compare it with single-life and lump-sum options.</p>
+<h3 id="does-inflation-matter-for-pension-choices">Does inflation matter for pension choices?</h3>
+<p>Yes. A pension without cost-of-living increases may lose purchasing power over time. A lump sum may have growth potential but carries investment risk.</p>
+<h3 id="can-a-lump-sum-be-rolled-into-an-ira">Can a lump sum be rolled into an IRA?</h3>
+<p>Some lump sums may be eligible for rollover, depending on the plan and facts. Check plan documents and speak with a tax professional before making the election.</p>
+<h3 id="should-i-compare-pension-choices-with-social-security-timing">Should I compare pension choices with Social Security timing?</h3>
+<p>Yes. Pension income, Social Security timing, taxes, Medicare costs, survivor income, and withdrawals all interact.</p>
+<h2 id="sources">Sources</h2>
+<ul>
+<li>U.S. Department of Labor, What You Should Know About Your Retirement Plan: https://www.dol.gov/agencies/ebsa/about-ebsa/our-activities/resource-center/publications/what-you-should-know-about-your-retirement-plan</li>
+<li>IRS, Qualified Joint and Survivor Annuity: https://www.irs.gov/retirement-plans/plan-participant-employee/retirement-topics-qualified-joint-and-survivor-annuity</li>
+<li>IRS Publication 575, Pension and Annuity Income: https://www.irs.gov/publications/p575</li>
+<li>IRS Topic 413, Rollovers From Retirement Plans: https://www.irs.gov/taxtopics/tc413</li>
+<li>Consumer Financial Protection Bureau, Key Tips If Choosing A Lump-Sum Pension Payout: https://www.consumerfinance.gov/about-us/blog/key-tips-to-consider-if-choosing-a-lump-sum-pension-payout/</li>
+<li>PBGC, Guaranteed Benefits: https://www.pbgc.gov/workers-retirees/learn/guaranteed-benefits</li>
+<li>Investor.gov, Annuities: https://www.investor.gov/introduction-investing/investing-basics/investment-products/annuities</li>
+<li>SSA, What Important Things To Consider When Planning For Retirement: https://www.ssa.gov/benefits/retirement/planner/otherthings.html</li>
+</ul>
+<h2 id="educational-disclaimer">Educational Disclaimer</h2>
+<p>This article is for general education only. It is not financial, tax, investment, legal, healthcare, insurance, Social Security, Medicare, estate, or retirement advice. Tax rules, benefit rules, healthcare costs and thresholds change over time, and any projection depends on assumptions that may not hold. Screenshots show a sample plan with invented figures and are illustrative only. Verify important figures with official sources such as IRS.gov, SSA.gov, Medicare.gov and HealthCare.gov, and confirm decisions with a qualified professional before acting.</p>
+        </div>
+        <!-- Free ask before the paid ask: a reader who just finished the article will trade an
+             email address long before they'll buy, and the offer is matched to the post's topic
+             (see CAPTURE_BY_CATEGORY in tools/blog_build.py). -->
+<aside class="post-capture">
+  <p class="post-capture-kicker">Free eBook</p>
+  <h2>Build a Retirement Plan You Can Question</h2>
+  <p class="post-capture-pitch">Thirteen short chapters on building a plan whose numbers you can actually check — free, straight to your inbox.</p>
+  <div class="form-notice" role="alert" data-nl-notice></div>
+  <form class="post-capture-form" novalidate data-newsletter data-magnet="ebook">
+    <div class="sr-only" aria-hidden="true">
+      <label for="pc-honey-pension-lump-sum-vs-monthly-pension">Leave this blank</label>
+      <input type="text" id="pc-honey-pension-lump-sum-vs-monthly-pension" name="_honey" tabindex="-1" autocomplete="off">
+    </div>
+    <label class="sr-only" for="pc-email-pension-lump-sum-vs-monthly-pension">Email address</label>
+    <input type="email" id="pc-email-pension-lump-sum-vs-monthly-pension" name="email" autocomplete="email" required
+           placeholder="you@example.com">
+    <button type="submit" class="btn btn-primary">Send me the eBook</button>
+  </form>
+  <p class="post-capture-fine">No spam. Unsubscribe anytime. Educational only &mdash; not financial advice.</p>
+  <div class="form-success" role="status" aria-live="polite" data-nl-success>
+    <p>Check your inbox &mdash; it&rsquo;s on its way.</p>
+  </div>
+</aside>
+        <div class="cta-band">
+          <h2 class="cta-band-title">Test this with your own numbers</h2>
+          <p>Before choosing a pension election, model the full household plan. The AI Retirement Income Planner gives you a private browser-based way to compare monthly income, lump sums, taxes, inflation, survivor outcomes, investment risk, and ending balances.</p>
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="/products.html">See the planner</a>
+            <a class="btn btn-outline" href="/demo.html">Try the live demo</a>
+          </div>
+          <p class="cta-trust">One-time purchase · No subscription · No account · Runs privately in your browser · Educational planning tool, not financial advice</p>
+        </div>
+        
+        <nav class="related-posts" aria-label="Related articles">
+  <h2>Related articles</h2>
+  <ul>
+      <li><a href="/blog/retirement-income-gap.html">How To Calculate Your Retirement Income Gap</a> <span class="post-meta">· Retirement Income</span></li>
+      <li><a href="/blog/should-i-retire-with-debt.html">Should I Retire With Debt? Retirement Income Planning Checklist</a> <span class="post-meta">· Retirement Income</span></li>
+      <li><a href="/blog/retirement-with-rental-income.html">How To Plan Retirement With Rental Income</a> <span class="post-meta">· Retirement Income</span></li>
+  </ul>
+</nav>
+      </div>
+    </div>
+  </article>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="/" aria-label="WebNomad Studio — home">
+          <img class="logo" src="/assets/img/everwise-mark.svg" alt="" width="38" height="38">
+          <span><span class="brand-name">WebNomad</span><span class="brand-sub" style="color:#7FB7AA;">Studio</span></span>
+        </a>
+        <p>Thoughtful, private financial tools you buy once and own forever.</p>
+        <div class="social" aria-label="Follow WebNomad Studio">
+          <a href="https://www.facebook.com/profile.php?id=61590506987795" target="_blank" rel="noopener" aria-label="WebNomad Studio on Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12.07C24 5.4 18.63 0 12 0S0 5.4 0 12.07c0 6 4.39 10.97 10.13 11.87v-8.4H7.08v-3.47h3.05V9.41c0-3.02 1.79-4.69 4.53-4.69 1.31 0 2.68.24 2.68.24v2.95h-1.51c-1.49 0-1.95.93-1.95 1.87v2.25h3.32l-.53 3.47h-2.79v8.4C19.61 23.04 24 18.07 24 12.07z"/></svg></a>
+          <a href="https://www.youtube.com/@webnomadstudio" target="_blank" rel="noopener" aria-label="WebNomad Studio on YouTube"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.12-2.12C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.53A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.12 2.12C4.5 20.45 12 20.45 12 20.45s7.5 0 9.38-.53a3 3 0 0 0 2.12-2.12A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.55 15.57V8.43L15.82 12l-6.27 3.57z"/></svg></a>
+          <a href="https://www.instagram.com/webnomadorg/" target="_blank" rel="noopener" aria-label="WebNomad Studio on Instagram"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.43.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.43.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41a3.72 3.72 0 0 1-1.38-.9 3.72 3.72 0 0 1-.9-1.38c-.16-.43-.36-1.06-.41-2.23-.06-1.27-.07-1.65-.07-4.85s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.43-.16 1.06-.36 2.23-.41C8.42 2.17 8.8 2.16 12 2.16zm0 1.44c-3.14 0-3.51.01-4.75.07-.99.05-1.53.21-1.89.35-.47.18-.81.4-1.17.76-.36.36-.58.7-.76 1.17-.14.36-.3.9-.35 1.89-.06 1.24-.07 1.61-.07 4.75s.01 3.51.07 4.75c.05.99.21 1.53.35 1.89.18.47.4.81.76 1.17.36.36.7.58 1.17.76.36.14.9.3 1.89.35 1.24.06 1.61.07 4.75.07s3.51-.01 4.75-.07c.99-.05 1.53-.21 1.89-.35.47-.18.81-.4 1.17-.76.36-.36.58-.7.76-1.17.14-.36.3-.9.35-1.89.06-1.24.07-1.61.07-4.75s-.01-3.51-.07-4.75c-.05-.99-.21-1.53-.35-1.89a3.15 3.15 0 0 0-.76-1.17 3.15 3.15 0 0 0-1.17-.76c-.36-.14-.9-.3-1.89-.35-1.24-.06-1.61-.07-4.75-.07zm0 2.45a5.95 5.95 0 1 1 0 11.9 5.95 5.95 0 0 1 0-11.9zm0 1.44a4.51 4.51 0 1 0 0 9.02 4.51 4.51 0 0 0 0-9.02zm6.18-.16a1.39 1.39 0 1 1-2.78 0 1.39 1.39 0 0 1 2.78 0z"/></svg></a>
+          <a href="https://www.linkedin.com/in/paul-hankin/" target="_blank" rel="noopener" aria-label="Paul Hankin on LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.35V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.22.79 24 1.77 24h20.45c.98 0 1.78-.78 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a>
+        </div>
+        <p class="footer-dev">Handcrafted by <a href="https://www.webnomad.org" target="_blank" rel="noopener">WebNomad</a> — independent developer &amp; tool builder.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="/products.html">Products</a></li>
+          <li><a href="/features.html">Features</a></li>
+          <li><a href="/how-it-works.html">How It Works</a></li>
+          <li><a href="/getting-started.html">Getting Started</a></li>
+          <li><a href="/private.html">Private by Design</a></li>
+          <li><a href="/technical.html">Technical</a></li>
+          <li><a href="/demo.html">Try the Demo</a></li>
+          <li><a href="/worked-example-retiring-at-62.html">Worked Example</a></li>
+          <li><a href="/blog.html">Blog</a></li>
+          <li><a href="/newsletter.html">Free eBook</a></li>
+        </ul>
+      </div>
+      <!-- The cross-border cluster gets its own column: it groups three pages that belong together,
+           it rebalances Explore (was 11 items against Buy's 4), and the short labels fit the narrower
+           column on one line — "Cross-Border Methodology" wrapped to two under the old layout. -->
+      <div class="footer-col">
+        <h4>Retire Abroad</h4>
+        <ul>
+          <li><a href="/retire-abroad.html">Comparison Tool</a></li>
+          <li><a href="/cross-border-retirement-data-study.html">Data Study</a></li>
+          <li><a href="/cross-border-methodology.html">Methodology</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Buy</h4>
+        <ul>
+          <li><a href="/products.html#us">Planner v7 US version</a></li>
+          <li><a href="/products.html#intl">Planner v7 International</a></li>
+          <li><a href="/sessions.html">1-on-1 Sessions</a></li>
+          <li><a href="/products.html">All versions</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Support</h4>
+        <ul>
+          <li><a href="/search.html">Search the site</a></li>
+          <li><a href="/faq.html">FAQ</a></li>
+          <li><a href="/updates.html">Updates &amp; Fixes</a></li>
+          <li><a href="/about.html">About the Developer</a></li>
+          <li><a href="/press.html">Press Kit</a></li>
+          <li><a href="/affiliates.html">Affiliates</a></li>
+          <li><a href="/contact.html">Contact Us</a></li>
+          <li><a href="/share.html">Share your experience</a></li>
+          <li><a class="eml" href="/contact.html" data-n="dev" data-h="webnomad.org">Email us</a></li>
+          <li><a href="/privacy.html">Privacy Policy</a></li>
+          <li><a href="/software-terms.html">Software Terms</a></li>
+          <li><a href="/terms.html">Session Terms</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="year">2026</span> WebNomad Studio. All rights reserved.</span>
+      <span>Made for planners, not subscribers.</span>
+    </div>
+    <p class="footer-disclaimer">The AI Retirement Income Planner is an educational planning tool. It is not financial, tax, or legal advice, and it does not provide personalized investment recommendations. Every figure is an estimate based on the values you enter. Always consult a qualified professional before making financial decisions.</p>
+  </div>
+  <!-- Sitewide search. It lives inside the footer because the header and footer regions are the
+       only ones page_build.py propagates — <head> and the tail of each page are hand-maintained,
+       so a script tag there would have to be pasted into 86 files and would drift. Deferred, and
+       it fetches nothing until someone actually searches. -->
+  <script src="/assets/js/search.js" defer></script>
+  <!-- Sale bar, here for the same reason as the line above: the footer propagates, the page
+       tail does not. Fills #saleBar in the header, and rewrites any price marked data-usd. -->
+  <script src="/assets/js/sale.js" defer></script>
+  <!-- Site assistant, here for the same reason as the two lines above: the footer
+       propagates and the page tail does not. ⚠ It renders NOTHING and fetches nothing
+       until the visitor shows some engagement, and even then it asks the server whether
+       it should appear on this page at all -- so a bounce costs one script parse and no
+       requests, and the owner can switch it off from the console with no deploy. -->
+  <script src="/assets/js/chat.js" defer></script>
+  <!-- Email addresses are assembled here rather than written into the HTML, so an address
+       harvester fetching the page source finds no address to take. The link works without
+       JavaScript too: it points at the contact form until this upgrades it.
+       ⚠ This runs LAST in the body, so it also upgrades any a.eml in the page above it —
+       which is why in-page mentions need no script of their own. ⚠ Pages with no footer
+       (the chrome-free /get/ landing pages) must carry their own copy; page_build --check
+       enforces that. -->
+  <script>/*eml*/(function(){var l=document.querySelectorAll('a.eml[data-n][data-h]');for(var i=0;i<l.length;i++){var a=l[i],e=a.getAttribute('data-n')+String.fromCharCode(64)+a.getAttribute('data-h'),s=a.getAttribute('data-s');a.href='mai'+'lto:'+e+(s?'?subject='+encodeURIComponent(s):'');if(!a.hasAttribute('data-keep'))a.textContent=e;}})();</script>
+</footer>
+
+<script src="/assets/js/main.js"></script>
+<!-- Vercel Web Analytics -->
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>
