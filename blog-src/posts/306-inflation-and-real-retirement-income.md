@@ -65,7 +65,7 @@ This is why healthcare deserves its own inflation assumption in a plan rather th
 
 ## Fixed Income Loses Ground
 
-Some retirement income is fixed. A pension may pay the same amount for life. Many annuities have no inflation adjustment. Withdrawals planned as flat dollar amounts behave the same way. Fixed income has real value because it is predictable, but predictability comes at the cost of purchasing power: a level $2,000 a month is comfortable early and tighter later.
+Some retirement income is fixed. [A pension may pay the same amount for life](/blog/pension-lump-sum-vs-monthly-pension.html). Many annuities have no inflation adjustment. Withdrawals planned as flat dollar amounts behave the same way. Fixed income has real value because it is predictable, but predictability comes at the cost of purchasing power: a level $2,000 a month is comfortable early and tighter later.
 
 This is where cost-of-living adjustments matter. Social Security includes a COLA, which makes it valuable as part of an inflation-protected income floor, and it behaves very differently from a level pension. A retiree whose reliable income is mostly inflation-linked carries less purchasing-power risk than one whose floor is mostly fixed. The [decision of when to claim Social Security](/blog/claim-social-security-at-62-or-wait.html) is partly a decision about how large that inflation-adjusted base will be. For UK State Pension income, the Triple Lock plays a similar role, and a retiree with both a US and a UK benefit is blending two different adjustment rules, sometimes in two different currencies.
 

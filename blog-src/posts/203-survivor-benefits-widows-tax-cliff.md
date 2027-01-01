@@ -91,7 +91,7 @@ The widow's tax cliff is foreseeable, so there are real levers, and a plan lets 
 
 - **Delay the higher earner's Social Security.** This is often the single most effective move. The larger benefit is exactly what the survivor keeps for life, so delaying it (up to age 70) raises the floor the survivor lands on. This is a core reason [when to claim Social Security](/blog/claim-social-security-at-62-or-wait.html) is a household decision, not an individual one.
 - **Do Roth conversions while still filing jointly.** The wider joint brackets are a limited-time resource. Converting traditional balances to Roth while both spouses are alive can shrink the pre-tax accounts (and future RMDs) that would otherwise be taxed at harsher single rates later. This connects directly to [which accounts you draw from and convert](/blog/which-retirement-account-withdraw-from-first.html).
-- **Choose the pension survivor election deliberately.** A single-life pension pays more now but stops at death; a joint-and-survivor election pays less now but continues to the survivor. Model both.
+- **Choose the pension survivor election deliberately.** [A single-life pension pays more now but stops at death](/blog/pension-lump-sum-vs-monthly-pension.html); a joint-and-survivor election pays less now but continues to the survivor. Model both.
 - **Build a reliable income floor.** The more of the survivor's essential spending covered by guaranteed income (the surviving Social Security benefit plus any continuing pension or annuity), the less the cliff hurts.
 - **Consider life insurance to bridge.** Especially earlier in retirement, coverage on the higher earner can offset the lost income for the survivor.
 

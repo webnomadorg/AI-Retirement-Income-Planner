@@ -200,7 +200,7 @@ SSA explains that people can receive Social Security retirement benefits while w
 
 Debt planning for couples should include survivor planning.
 
-If one spouse dies, household income may fall. One Social Security benefit may remain instead of two. A pension may drop depending on the survivor option. Tax filing status can change after the transition period, which is the [widow's tax cliff](/blog/survivor-benefits-widows-tax-cliff.html) working against a payment that has not changed at all.
+If one spouse dies, household income may fall. One Social Security benefit may remain instead of two. A pension [may drop depending on the survivor option](/blog/pension-lump-sum-vs-monthly-pension.html). Tax filing status can change after the transition period, which is the [widow's tax cliff](/blog/survivor-benefits-widows-tax-cliff.html) working against a payment that has not changed at all.
 
 Now add debt.
 
